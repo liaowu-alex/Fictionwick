@@ -4,7 +4,7 @@
 
 Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写起，和创作总监讨论人物与情节，边读边改，最后由你决定哪些句子留下来。界面和示例故事都可以切换中英文。
 
-[![海岸首页，点一下风景就能写下故事的第一句。](screens/coast-zh.png)](https://fictionwick.com/)
+[![海岸首页，点一下风景就能写下故事的第一句。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/coast-zh.png)](https://fictionwick.com/)
 
 ## 一封还没拆开的信
 
@@ -18,7 +18,14 @@ Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写�
 
 打开[创作过程](https://fictionwick.com/?view=process)，在第三步点「展开修改对照」，再[回到成稿原段](https://fictionwick.com/?view=sample&at=edit)。林夏能看到的是封口的蓝线。至于父亲那天到底去了哪里，留给读者往下读。
 
-[查看这次修改的界面截图](screens/revision.png)　·　[再读六篇短篇小说](README.md)
+<details>
+<summary>查看初稿、试读意见和定稿的对照截图</summary>
+
+![《迟到十年的信》创作过程，第三步展开修改对照。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/revision.png)
+
+</details>
+
+[再读六篇短篇小说](README.md)
 
 ## 自己写一个开头
 
@@ -28,7 +35,7 @@ Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写�
 
 选「一起构思」，和创作总监聊聊电话那头的人说了什么，才让你认出他。进入工作台后，左边找作品，中间讨论情节，右边读正文。选中一句话就能提出改写要求，读过对照再决定是否采纳。
 
-![工作台演示，左侧是作品列表，中间是创作对话和试读意见，右侧是等待作者采纳的正文。](screens/studio.png)
+![工作台演示，左侧是作品列表，中间是创作对话和试读意见，右侧是等待作者采纳的正文。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/studio.png)
 
 要保存作品或继续之前的稿件，请[登录网页版](https://fictionwick.com/#login)。**桌面安装包暂未发布**，后续可在 [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases) 下载。
 

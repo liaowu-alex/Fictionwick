@@ -4,7 +4,7 @@
 
 Fictionwick is an AI writing studio for **Chinese short fiction**. Bring a first line, work out a scene with your creative director, then read the draft and decide which changes to keep. The interface and the sample story are available in Chinese and English.
 
-[![The Fictionwick home page, with a writing box overlooking a sunlit coast.](examples/screens/coast-en.png)](https://fictionwick.com/)
+[![The Fictionwick home page, with a writing box overlooking a sunlit coast.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/coast-en.png)](https://fictionwick.com/)
 
 ## A revision you can read
 
@@ -26,7 +26,7 @@ Try this line on the [coast](https://fictionwick.com/).
 
 Choose **Brainstorm** to work through the scene. What could the caller say that would convince you it was him? In the studio, you can keep that conversation beside the manuscript, select a passage for revision, and compare the proposed text before accepting it.
 
-![The studio with a story shelf on the left, a conversation and review notes in the middle, and the candidate manuscript on the right. The screenshot uses a built-in Chinese demo.](examples/screens/studio.png)
+![The studio with a story shelf on the left, a conversation and review notes in the middle, and the candidate manuscript on the right. The screenshot uses a built-in Chinese demo.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/studio.png)
 
 [Sign in to the web studio](https://fictionwick.com/#login) to work on saved stories. You can also [read six earlier stories](examples/README.md) here on GitHub.
 
