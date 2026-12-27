@@ -1,0 +1,40 @@
+{
+  "name": "fictionwick-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src vite.config.ts --max-warnings 0 && node scripts/check-typography.mjs && node scripts/check-components.mjs",
+    "build": "npm run type-check && vite build --config vite.config.ts",
+    "preview": "vite preview --config vite.config.ts"
+  },
+  "dependencies": {
+    "@remixicon/react": "4.9.0",
+    "axios": "1.22.0",
+    "react": "19.2.8",
+    "react-aria-components": "^1.23.0",
+    "react-dom": "19.2.8",
+    "react-router": "7.18.7",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "esbuild": "0.28.2",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "postcss": "8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "7.3.6"
+  }
+}

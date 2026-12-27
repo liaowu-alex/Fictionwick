@@ -1,74 +1,53 @@
 # Fictionwick 中文短篇创作
 
-[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-en.svg)](../README.md#fictionwick "Switch to English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-zh-active.svg)](#fictionwick-中文短篇创作 "简体中文") &nbsp; ![Node.js 22.13+ · Python 3.10+ · 许可 AGPL-3.0-only](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/badges.zh-CN.svg)
+**[打开网页版](https://fictionwick.com/)**　·　[English](../README.md)　·　[读示例故事](https://fictionwick.com/?view=sample)　·　[预览新版前端](#预览新版前端)　·　[运行经典版](#快速开始)
 
-在本机写中文短篇小说。选中一段，让 AI 试写另一种版本，再逐句决定哪些修改留在稿子里。
+Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写起，和创作总监讨论人物与情节，边读边改，最后由你决定哪些句子留下来。界面和示例故事都可以切换中英文。
 
-**产品官网** · [fictionwick.com](https://fictionwick.com)
+[![海岸首页，点一下风景就能写下故事的第一句。](screens/coast-zh.png)](https://fictionwick.com/)
 
-[快速开始](#快速开始) · [反馈问题](https://github.com/liaowu-alex/talewick-community/issues)
+## 一封还没拆开的信
 
-![《雨停之前》样稿的原句、对比、修改稿和采纳选项](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/demo.zh-CN.gif)
+在[《迟到十年的信》](https://fictionwick.com/?view=sample)里，林夏收到自己十年前寄出去的信。作者想让她到第三章才拆信，第二章的初稿却先交代了信里的内容。
 
-[演示视频 · 8 秒 MP4](https://github.com/liaowu-alex/talewick-community/blob/aaaffae553370d6f031e9f66e384a90165c0519d/demo.zh-CN.mp4) · [视频和截图 ZIP](https://github.com/liaowu-alex/talewick-community/archive/aaaffae553370d6f031e9f66e384a90165c0519d.zip)
+> **初稿**　信里说，父亲没有上船。
+>
+> **试读意见**　“封口还在，她怎么知道？”
+>
+> **定稿**　她把信翻过来，封口那道蓝线还严丝合缝。父亲那天，真的上船了吗？
 
-原稿写的是「她把钥匙攥紧，指节渐渐发白。」建议稿改成「她把钥匙攥紧，又缓缓松开。」同一把钥匙，两个动作，人物的心境也变了。
+打开[创作过程](https://fictionwick.com/?view=process)，在第三步点「展开修改对照」，再[回到成稿原段](https://fictionwick.com/?view=sample&at=edit)。林夏能看到的是封口的蓝线。至于父亲那天到底去了哪里，留给读者往下读。
 
-## 文稿审阅
+[查看这次修改的界面截图](screens/revision.png)　·　[再读六篇短篇小说](README.md)
 
-![《雨停之前》第一章，红色删除线标出原句，绿色标出建议替换的句子。](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/workspace.zh-CN.jpg)
+## 自己写一个开头
 
-演示使用内置样稿的界面截图。红色是原句，绿色是建议。你可以保留原文、采纳修改，也可以打开版本记录。
+在[首页](https://fictionwick.com/)轻点风景，试试这一句。
 
-> 当前为开发预览版，主要界面为中文。请从源码启动。示例展示审阅操作，未调用在线模型。
+> 我替父亲接了一个电话，电话那头是二十岁的父亲。
 
-## 试着改写一段
+选「一起构思」，和创作总监聊聊电话那头的人说了什么，才让你认出他。进入工作台后，左边找作品，中间讨论情节，右边读正文。选中一句话就能提出改写要求，读过对照再决定是否采纳。
 
-先给助手一个故事开头。
+![工作台演示，左侧是作品列表，中间是创作对话和试读意见，右侧是等待作者采纳的正文。](screens/studio.png)
 
-> 写一篇中文短篇小说。退休前的最后一天，一名邮递员收到了一封寄给自己的信。邮戳是三十年前的，笔迹是他女儿的。
+要保存作品或继续之前的稿件，请[登录网页版](https://fictionwick.com/#login)。**桌面安装包暂未发布**，后续可在 [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases) 下载。
 
-等初稿写好，选中他拆信的那一段，再试试这条要求。
+## 预览新版前端
 
-> 删掉直接描写心情的那句话。让读者从他拿着信的动作里看出他的心情。
+准备 Node.js 24 或更新版本和 npm，运行以下命令。
 
-对照原稿和修改稿，逐句决定是否采纳。生成期间如果你改动了原文，Fictionwick 会单独保存建议。你可以恢复之前的版本，也可以将小说导出为 TXT 或 Markdown。
+```sh
+git clone https://github.com/liaowu-alex/Fictionwick.git
+cd Fictionwick/modules/product/fictionwick-web
+npm ci
+npm run dev
+```
 
-## 最近更新 · 2026-11-06
+打开 [127.0.0.1:5199](http://127.0.0.1:5199/)，即可体验新版首页、阅读和访客编辑器。[本机预览](../modules/product/fictionwick-web/)使用本地样例，无需密钥，不调用模型。关闭标签页前请复制想保留的文字。网页版不会自动接收本机草稿。线上后端、账号数据和部署配置不随仓库发布。
 
-新增公开v2[独立单稿阅读与差异辅助比较工具](../tools/isolated-anchor-reading/README.md)：两路分别阅读匿名单稿，第三路阅读两稿全文及中立逐字差异。通过显式有序chapterIds支持不同章节数量，A/B范围必须完全对应，拒绝旧版计划的静默转换。单稿不产生稿间偏好，第三路是差异辅助比较，不是三张盲评票。冻结锚点用于核对证据位置、来源和变化覆盖，不能自动判定引文支持了主张。
+## 经典版工作台
 
-[三路只读适配器](../tools/review-preview/ISOLATED-READING.md)分别保留原始返回、契约检查、人工语义复核和编辑决定。无效回包仍可读；机器通过可以与语义未通过同时存在。旧连续对读适配器新增逐章正文比对与明确的语义待核状态，空警告不等于事实正确。
-
-用[单文件离线报告](../tools/review-preview/ISOLATED-REPORT.md)可以直接打开三路结果；内置合成示例无需 API Key、安装依赖或启动服务。
-
-已登记的三路报告可从工作台的评阅历史打开，打开时会重新核对项目和整稿版本。离线构建提示、检查和合成测试不调用模型，不自动采纳或验收全稿。[运行与依赖](../tools/isolated-anchor-reading/DEPENDENCIES.md)
-
-## 上次更新 · 2026-11-04
-
-独立评阅可显式启用交付证据核验。第七阶段须先核验前六份封存，随后才接收全文差异。评阅运行时分别记录协议输入、实际提示与发送字节。旧发布版的重读和恢复记录可继续回放。[评阅接口说明](../modules/validation/runtime/independent-review-delivery-evidence.md)
-
-本机只读预览分别显示各来源的流程、引用、事实核查和采纳状态。构建与测试使用合成输入。[预览工具](../tools/review-preview/README.md)
-
-新增[三章连续匿名对读工具](../tools/continuous-review/README.md)：生成双顺序提示，校验逐字引用、稿别与证据范围，保留无效评阅的原始意见。预览可分别显示实际返回、校验失败和未送出状态，并检查引文是否覆盖修改段；这些结果不代替事实与文学判断。
-
-## 上次更新 · 2026-11-03
-
-- **可选评阅证据工具**：区分人物说法与已发生事实，澄清示例引用编号，记录实际发送提示词的独立哈希。
-- **全文逐字差异核验**：保留标题、空白和 Unicode 差异，仅在盲评结束后的目标核验阶段提供差异补充，不将改动存在视为质量改善。
-- **短引用定位**：冻结全文短锚点，逐字校验引用并在本机推导位置；错误锚点、重复歧义和跨段引用保留为失败。
-
-以上工具需显式接入，尚未改变默认界面评审流程。新增回归仅使用合成文本；程序通过不代表事实判断正确或文学质量通过。详见[工具说明](../modules/validation/runtime/independent-review-evidence-policy.md)与[验证记录](../VERIFICATION.md)。
-
-## 上次更新 · 2026-11-02
-
-- **评语依据复核**：将评语片段绑定到对应稿件原句，逐批核查事实前提和事件顺序，显示进度、待核实依据与原句跳转。
-- **场景与修订保护**：核对人物在场、对白归属、动作和物件交接；修订方案事实检查与候选独立场景检查保留失败，防止未核实结果进入采纳。
-- **材料采用**：保存采用材料上下文，区分完整参考与有限组件适用性，明确资料查询失败；旧任务按原请求保留原状。
-
-各次代码同步的验证范围见验证记录。流程完成、引文匹配和测试通过均不代表语义判断正确或全文文学质量通过。Full15 独立入口仍限 C01–C06，采纳由作者确认。
-
-公开版不包含私有稿件、分析样本、历史任务或真实模型回包；六篇既有[阅读示例](README.md)保持不变。内置资料库为空。部分内部回放测试未公开，场景依赖测试使用独立合成输入。验证范围见[验证记录](../VERIFICATION.md)。
+以下说明适用于配有本机服务的经典版。它保留了原有界面，可以接入自己的模型服务，作品与网页版分开存储。已克隆仓库的读者可直接从仓库根目录进入 `modules/product/talewick-gui/`。
 
 ## 可以做什么
 
@@ -81,7 +60,7 @@
 
 ## 快速开始
 
-Fictionwick 沿用原仓库名 `talewick-community`、目录名 `talewick-gui` 和环境变量前缀 `TALEWICK_`。
+为兼容已有配置，经典版保留目录名 `talewick-gui` 和环境变量前缀 `TALEWICK_`。
 
 ### 1. 准备环境
 
@@ -93,8 +72,8 @@ Fictionwick 沿用原仓库名 `talewick-community`、目录名 `talewick-gui` �
 使用 Git 时，可先执行：
 
 ```sh
-git clone https://github.com/liaowu-alex/talewick-community.git
-cd talewick-community
+git clone https://github.com/liaowu-alex/Fictionwick.git
+cd Fictionwick
 ```
 
 请保留整个仓库的目录关系，产品服务会引用同级的数据、创作和验证模块。以下命令从仓库根目录开始执行：
@@ -170,6 +149,7 @@ npm start
 
 ```text
 modules/
+  product/fictionwick-web/          # 新版前端访客预览
   product/talewick-gui/             # React 界面与 Node.js 本机服务
   creation/runtime/                # 需求、规划、正文、审稿与修订
   creation/novel-review/            # Python 辅助检查、公开规则与合成测试
@@ -181,7 +161,7 @@ examples/                          # 六篇作品，含最新两篇修订稿，�
 licenses/                          # 第三方许可声明
 ```
 
-当前开发入口是 `modules/product/talewick-gui/`，模块分工见 [模块说明](../modules/README.md)。数据处理代码随项目公开，内部数据集不公开；新安装的资料库为空。
+经典版开发入口是 `modules/product/talewick-gui/`，模块分工见 [模块说明](../modules/README.md)。数据处理代码随项目公开，内部数据集不公开；新安装的资料库为空。
 
 ## 参与开发
 

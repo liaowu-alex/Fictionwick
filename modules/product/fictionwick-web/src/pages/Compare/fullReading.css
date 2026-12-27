@@ -1,0 +1,163 @@
+/* The proposal is one sheet. Every row and the text use its two edges,
+   even as the conversation/reading divider moves. */
+.writing.split .proposalDesk {
+  --measure:var(--reading-measure,680px);
+  --sheet-inset:max(var(--margin), (100% - var(--measure)) / 2);
+}
+.writing.split .proposalDesk:has(.fullReading[data-view=compare]) {--measure:1120px}
+.studio .writing.split .desk.proposalDesk > :is(.fullOptions,.fullFooter),
+.studio .writing.split .proposalDesk .fullReading .page {
+  width:calc(100% - 2 * var(--sheet-inset));max-width:none;padding-inline:0;margin-inline:auto
+}
+.studio .writing.split .proposalDesk > :is(.pageTools,.fullOptions,.fullFooter) {
+  display:flex;align-items:center;flex:none;gap:10px;background:transparent
+}
+.studio .writing.split .desk.proposalDesk>.pageTools {
+  width:100%;padding:0 var(--sheet-inset);color:var(--muted)
+}
+.writing .proposalDesk .proposalName {
+  flex:1;min-width:0;font-size:var(--type-pane);font-weight:600;color:var(--ink);margin:0;line-height:1.5
+}
+.studio .writing.split .proposalDesk .pageTools .fileEntry,
+.studio .writing.split .proposalDesk .pageTools .versionEntry {
+  font-size:var(--type-hint);gap:5px;padding:0;color:inherit;max-width:none
+}
+.writing .proposalDesk .pageTools :is(.workTools,.readingSize) {margin:0}
+.writing .proposalDesk :is(.versionEntry,.fileEntry,.workTools>button,.proposalActions button) svg {width:17px;height:17px}
+.writing .proposalDesk .pageTools .workTools>button {padding-inline:5px}
+.studio .writing.split .proposalDesk .fullOptions {
+  height:42px;color:var(--muted);gap:6px
+}
+.writing .proposalDesk :is(.fullMode,.proposalActions) {display:flex;align-items:center;gap:16px}
+.writing .proposalDesk .proposalActions {margin-inline-start:auto;gap:10px}
+.writing .proposalDesk .fullOptions button {
+  font-size:var(--type-hint);font-weight:400;padding-inline:0;gap:5px;white-space:nowrap;
+  min-height:32px;color:inherit
+}
+.studio[data-writing-scene] .writing .proposalDesk .fullOptions .fullMode {background:transparent}
+.studio[data-writing-scene] .writing .proposalDesk .fullOptions .fullMode button[aria-pressed=true] {
+  background:transparent;box-shadow:none;font-weight:550;color:var(--ink);position:relative
+}
+.proposalDesk .fullMode button[aria-pressed=true]::after {
+  content:'';position:absolute;bottom:-1px;left:0;width:100%;height:4px;
+  background:var(--ribbon);pointer-events:none;
+  clip-path:polygon(0 67%,12% 32%,45% 5%,78% 14%,100% 61%,80% 55%,33% 86%,7% 100%)
+}
+.studio .writing .proposalDesk .fullOptions .chapterJump {
+  padding-inline-start:4px;padding-inline-end:24px;width:calc(4em + 40px);
+  border-color:transparent;background-color:transparent;box-shadow:none;
+  font-size:var(--type-hint);font-weight:400;color:inherit
+}
+.studio .writing .proposalDesk .fullOptions .chapterJump:lang(en) {width:calc(8em + 30px)}
+.studio .writing .proposalDesk .fullOptions :is(button:enabled,select):hover {color:var(--ink);background-color:var(--wash)}
+.studio .writing .proposalDesk :is(.pageTools,.fullOptions) :is(.icon,.readingSize>button,.versionEntry) {
+  flex:none;min-width:30px;width:30px;padding:0
+}
+.writing .proposalDesk :is(.proposalActions,.readingLayout)>button:last-child {margin-right:-6px}
+.studio .writing.split .proposalDesk .fullReading {padding:0;min-height:0;scroll-padding-block:12px}
+.writing .proposalDesk .fullReading .page {margin-block:18px 60px;gap:0}
+.proposalInfo {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;color:var(--muted);
+  font-size:var(--type-caption);margin:0 0 10px;line-height:1.65
+}
+.writing .proposalInfo .demoSource {margin-inline-start:auto;color:inherit}
+.writing .proposalDesk .fullReading .candidateChapter {padding:16px 0 30px;border:0;scroll-margin:10px}
+.writing .proposalDesk .candidateChapter:focus {outline:none;box-shadow:none}
+.writing .proposalDesk .candidateChapter .chapterTitle {
+  font:600 var(--type-chapter)/1.55 var(--paper-body);margin:0 0 20px;letter-spacing:.025em;color:var(--ink)
+}
+.proposalChapterTitle {display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.proposalChapterTitle>span {font-size:var(--type-hint);color:var(--tint);font-weight:500;white-space:nowrap}
+.writing .proposalDesk .proposalChapterTitle h2 {margin:0;min-width:0;flex:1}
+.studio .writing .proposalDesk .candidateChapter :is(input.chapterTitle,textarea.reading) {
+  display:block;width:100%;height:auto;max-height:none;margin:0;padding:0;resize:none;
+  background:transparent;border:0;border-radius:0;box-shadow:none;caret-color:var(--tint);cursor:text
+}
+.studio .writing .proposalDesk .candidateChapter input.chapterTitle {text-overflow:ellipsis;min-height:0;color:var(--ink)}
+.writing .fullReading[data-view=read] .compareText {display:block}
+.studio .writing .proposalDesk .fullReading[data-view=read] .candidateChapter .reading {
+  color:var(--copy);font:400 var(--type-prose)/var(--reading-leading,1.85) var(--paper-body);
+  letter-spacing:.035em;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:wrap
+}
+.studio[data-writing-scene=night] .proposalDesk {--night-prose:var(--night-text)}
+.studio .writing .proposalDesk .candidateChapter textarea.reading {min-height:2lh;field-sizing:content;overflow:hidden}
+.studio .writing .proposalDesk .candidateChapter :is(input.chapterTitle,textarea.reading):focus-visible {
+  box-shadow:none;outline:1px solid transparent
+}
+.writing .proposalDesk .proposalChapterTitle:focus-within>span {color:var(--ink)}
+.writing .proposalDesk .fullReading details {font-size:var(--type-hint);margin:18px 0 0;padding:0;background:transparent}
+.writing .proposalDesk .fullReading summary {color:var(--muted)}
+.studio .writing.split .desk.proposalDesk .fullFooter {
+  justify-content:space-between;min-height:60px;padding-block:10px max(10px,env(safe-area-inset-bottom));
+  border-top:1px solid var(--line)
+}
+.studio .writing.split .proposalDesk .fullFooter:empty {display:none}
+.proposalDesk .fullFooter>small {font-size:var(--type-caption);line-height:1.5;overflow-wrap:anywhere}
+.proposalDesk .fullFooter .row {margin-inline-start:auto;gap:12px;white-space:nowrap;flex:none}
+.proposalDesk .fullFooter button {font-size:var(--type-hint);min-height:34px}
+.proposalDesk .fullFooter:has(.unsentChoice) {flex-wrap:wrap}
+.proposalDesk .unsentChoice {display:flex;gap:6px;flex-wrap:wrap}
+.proposalDesk .unsentChoice button[aria-pressed=true] {color:var(--ink);box-shadow:inset 0 0 0 1px currentColor}
+.proposalDesk .reviewChanges {padding-block:12px;border-bottom:1px solid var(--line);font-size:var(--type-ui)}
+.proposalDesk .reviewColumns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;overflow-wrap:anywhere}
+.proposalDesk .reviewColumns h3 {font-size:var(--type-ui);font-weight:550}
+.proposalDesk .reviewColumns p {font-size:var(--type-hint);margin-block:6px;line-height:1.6}
+.proposalDesk .reviewColumns small {font-size:var(--type-caption);color:var(--muted)}
+@container book-page (max-width:600px) {
+  .writing .proposalDesk .reviewLink span,.writing .proposalDesk .pageTools .fileEntry span {display:none}
+  .writing .proposalDesk .proposalActions {gap:5px}
+  .writing .proposalDesk :is(.reviewLink,.fileEntry) {min-width:28px}
+  .studio .writing.split .desk.proposalDesk>.pageTools {gap:5px}
+  .writing .proposalDesk .pageTools .readingLayout {gap:0}
+}
+@container book-page (max-width:460px) {
+  .studio .writing.split .desk.proposalDesk>.pageTools {gap:2px}
+  .writing .proposalDesk .fullMode {gap:10px}
+  .writing .proposalDesk .fullFooter .row {gap:3px}
+  .writing .proposalDesk .proposalInfo {gap:4px 10px}
+  .writing .proposalDesk .fullReading .page {margin-top:12px}
+  .writing .proposalDesk .proposalInfo .demoSource {margin:0}
+}
+@container book-page (max-width:440px) {
+  .studio .writing .proposalDesk .fullOptions .chapterJump {
+    width:calc(4em + 34px);padding-inline:0 21px
+  }
+  .studio .writing .proposalDesk .fullOptions .chapterJump:lang(en) {width:calc(5em + 25px)}
+  .studio .writing.split .desk.proposalDesk .fullOptions {gap:3px}
+}
+@media(max-width:759px) {
+  .writing.split .proposalDesk {--margin:20px}
+}
+.proposalDesk .proposalStatus {
+  font-size:var(--type-caption);margin-inline-start:12px;white-space:nowrap
+}
+.writing .proposalDesk .proposalChapterTitle .proposalInfo {
+  flex:none;gap:10px;font-size:var(--type-caption);color:var(--muted);margin:0
+}
+.writing .proposalDesk .fullReading[data-view=read] .page {margin-top:10px}
+@container book-page (max-width:600px) {
+  .proposalDesk .proposalStatus {margin-inline-start:6px}
+  .proposalDesk .proposalChapterTitle .proposalInfo>span:first-child {display:none}
+}
+@container book-page (max-width:505px) {
+  .proposalDesk .proposalStatus {display:none}
+}
+.writing .proposalDesk .narrowProposal {display:none}
+.studio[data-writing-scene] .workspace.writing .desk.proposalDesk .fullOptions .fullMode {background:none}
+.writing .proposalDesk .proposalSummary {
+  display:flex;color:var(--muted);gap:8px 18px;flex-wrap:wrap;
+  margin:0 0 14px;font-size:var(--type-caption);align-items:baseline
+}
+.writing .proposalDesk .proposalSummary .proposalInfo {flex:auto;margin:0}
+@container book-page (min-width:350px) and (max-width:505px) {
+  .writing .proposalDesk .narrowProposal {display:block;white-space:nowrap;font-size:var(--type-caption);margin-inline:4px 8px}
+  .writing .proposalDesk .proposalName {flex:0 1 auto}
+  .writing .proposalDesk .pageTools .narrowProposal+button {margin-inline-start:auto}
+}
+.proposalDesk .revisionCopy { flex: none; white-space: nowrap }
+.proposalDesk .revisionVersion { display: none }
+@container book-page (max-width:505px) {
+  .proposalDesk .revisionVersion { display: inline }
+  .writing .proposalDesk .proposalChapterTitle:has(.revisionVersion) { flex-wrap: wrap; gap: 4px 12px }
+  .writing .proposalDesk .proposalChapterTitle .proposalInfo:has(.revisionVersion) { flex-wrap: wrap; max-width: 100% }
+}

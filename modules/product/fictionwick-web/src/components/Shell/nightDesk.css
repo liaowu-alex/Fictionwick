@@ -1,0 +1,199 @@
+/* The author shell owns the palette. Include its portals, but keep the
+   entrance, reviewer and administration screens independent. */
+body:has(.studio[data-writing-scene=night]) {
+  --ink:var(--night-ink);--line:var(--night-line);--muted:var(--night-muted);--wash:var(--night-selected);
+  --red:var(--night-danger);--ribbon:var(--night-warm);--focus:0 0 0 2px var(--night-accent);
+  color-scheme:dark;color:var(--night-text);background:var(--night-base);accent-color:var(--night-accent);
+  scrollbar-color:#4b6783 transparent;
+  & .scroll {scrollbar-color:#4b6783 transparent}
+  & :is(.top,dialog[open],[popover]:popover-open) {
+    background:var(--night-paper);color:var(--night-text);border-color:var(--line)
+  }
+  & dialog[open]::backdrop {background:#020b1a99}
+  & :is(.box,.note,.secondary,.notice,.grantInfo) {background:var(--night-surface);color:var(--night-text);border-color:var(--line)}
+  & .secondary {box-shadow:inset 0 0 0 1px var(--line)}
+  & :is(.pill,.notice) {background:var(--wash);color:var(--ink)}
+  & :is(.saved,.accent,a,.copyCandidate .copied) {color:var(--night-accent)}
+  & :is(.warning,.reviewWarning) {color:var(--night-warm)}
+  & [role=alert] {color:var(--red)}
+  & :is(input,select,textarea):not([type=radio],[type=checkbox]) {
+    color:var(--ink);background-color:var(--night-base);border-color:var(--night-line);caret-color:var(--night-accent)
+  }
+  & :is(input,textarea)::placeholder {color:var(--night-muted)}
+  & :is(input,select,textarea):enabled:hover {border-color:#64829b}
+  & :is(button,input,select,textarea,[tabindex]):focus-visible {outline-color:var(--night-accent)}
+  & :is(button,select):enabled:hover {background-color:var(--night-hover);color:var(--ink)}
+  & :is(button,select):enabled:active {background-color:var(--night-selected)}
+  & .primary {color:var(--night-base);background:var(--night-accent)}
+  & .primary:enabled:hover {color:var(--night-base);background:#ade6d8}
+  & .primary:enabled:active {color:var(--night-base);background:#71bba9}
+  & .primary:disabled {background:var(--night-raised);color:var(--muted)}
+  & .passageDialog.scroll {background:var(--night-paper);color:var(--night-text)}
+  & .passageDialog :is(header h2,.passageSummary span,.passageSummary button,.scopeOptions>span) {color:var(--ink)}
+  & .passageDialog :is(header small,header button,.passageSummary small,.scopeNote,.asideParagraph,.reading) {color:var(--muted)}
+  & .passageDialog :is(.scopeOptions button,.reading) {background:var(--night-surface);color:var(--night-text)}
+  & .passageDialog :is(.reading mark,.scopeOptions button[aria-pressed=true]) {background:var(--wash);color:var(--ink)}
+  & .passageDialog .asideParagraph::before {color:var(--night-accent)}
+  & dialog.fileViewer[open] {background:var(--night-paper);color:var(--night-text)}
+}
+
+/* Share the scene defined in deskScene across writing and tool pages. */
+.studio[data-writing-scene=night] {
+  & .workspace.writing {
+    --night-text:#e1ebf7;--muted:#c5d7ea;
+    --paper-faint:var(--night-surface);--paper-rust:var(--night-warm);--letter-rule:var(--line);
+    color:var(--night-text)
+  }
+  & :is(.storyRail,.letterDesk,.writing) :is(.muted,.noBooks,.localMode) {color:var(--muted)}
+  & .storyRail :is(.railPopover:popover-open,.fwSceneOptions,.bookPlacement),& .workOptions,
+  & .writing :is(.readingSize>div,.chapterNav .contentsSheet,.pathOptions,.ideaList) {
+    background:var(--night-surface);color:var(--ink);border-color:var(--line);
+    box-shadow:0 10px 32px #03091857,0 0 0 1px var(--edge)
+  }
+  & .welcome .paperbird button.welcomeSwallow:is(:hover,:active) {background:transparent}
+  & .storyRail .railMenuTitle,& .storyRail .railRestart p {color:var(--muted)}
+  & .storyRail .railPopover button:hover:enabled,
+  & .storyRail .railLinks .newProject:hover:enabled,& .workTools:has(:popover-open)>button,& .workOptions button:hover,
+  & .writing :is(.restorePaper,.guestKeep,.chapterPrompt button,.replyActions button,.outcomeActions button):hover:enabled {
+    background:var(--night-hover);color:var(--ink)
+  }
+  & .storyRail .railPrompt button[aria-pressed=true] svg {color:var(--night-accent)}
+  & .writing :is(.top .crumb,.top .icon,.crumb svg,.actions,.directorTop button,.chapterBar,.chapterSwitch span,
+      .fileEntry,.versionEntry,.readingSize,.pageTools,.wholeStory header,.outcomeTools,.outcomeFile>svg,
+      .wholeStart,.paperFooter,.fileEntry small,.writingSheet small,.chapterOrdinal,.manualActions small) {color:var(--muted)}
+  & .writing :is(.directorTop button,.top .icon,.pageTools button,.chapterTools button,.readingSize button):enabled:hover {
+    color:var(--ink);background:var(--night-hover)
+  }
+  & .writing :is(.readingSize button[aria-expanded=true],.chapterTools .accent,.chapterPrompt button,.guestKeep) {
+    background:var(--night-selected);color:var(--ink)
+  }
+  & .writing :is(.writingSheet .chapterTitle,.chapterDirectory,.readingSize button[aria-pressed=true],.versionEntry[aria-current]) {color:var(--ink)}
+  & .writing :is(.writingSheet .script,.wholeStory .reading,.inlineReview .reading,.revisionReading .reading,
+      .fullReading[data-view=read] .candidateChapter .reading,.outcomePanel,.chapterNav .contentsJump) {color:var(--night-text)}
+  & .workspace.writing :is(.writingSheet .script,.writingSheet .chapterTitle,.wholeStory textarea.reading,.wholeStory .chapterTitle,.composer textarea) {
+    background:transparent;caret-color:var(--night-accent)
+  }
+  & .writing :is(.wholeStory article,.fileEntry,.contentsSheet>header,.contentsSheet>footer,.candidateChapter blockquote,
+      .outcomeBar,.firstSheet) {border-color:var(--line)}
+  & .writing :is(.wholeStory,.writingSheet,.thread,.composer,.comparison,.passageEditor) ::selection,
+  & .writing :is(.writingSheet .script,.wholeStory .reading)::selection {background:#376378;color:#fff}
+  & .writing .editGrant {background:var(--page)}
+  & .writing :is(.reviewNotice,.draftCopies,.passageNotice) {background:var(--night-surface);color:var(--night-warm)}
+  & .writing .chapterNav .contentsJump[aria-current=true] {color:var(--ink)}
+  & .writing .chapterNav select.quickChapter:focus-visible {background:var(--night-surface)}
+  & .writing .desk .fullOptions .pill {background:var(--night-selected)}
+  & .writing :is(.fullReading[data-view=read] summary,.compareText>div:first-child .reading,.candidateChapter blockquote,
+      .compareText h3,.revisionReading .revisionModes button,.revisionJump) {color:var(--muted)}
+  & .writing .revisionChapter h2 {color:var(--ink)}
+  & .writing .alternativeList button[aria-pressed=true] {background:var(--wash);color:var(--ink)}
+  & .writing :is(.fullMode,.revisionModes,.readingSize) button[aria-pressed=true] {color:var(--ink)}
+}
+
+/* BoardUI controls, including the thumb, check and status surfaces. */
+body:has(.studio[data-writing-scene=night]) {
+  --color-background-primary-default:var(--night-surface);
+  --color-background-primary-hover:var(--night-hover);
+  --color-background-primary-active:var(--night-selected);
+  --color-background-secondary-default:var(--night-raised);
+  --color-background-inner-default:var(--night-base);
+  --color-text-primary:var(--ink);--color-text-secondary:var(--muted);
+  --color-text-tertiary:var(--muted);--color-text-placeholder:var(--muted);
+  --color-accent-500:var(--night-accent);--color-accent-800:var(--night-ink);
+  & [role=progressbar]>.relative {background:var(--night-line);color:var(--night-accent)}
+  & .boardCheck {
+    --color-background-primary-default:var(--night-base);--color-border-checkbox-default:#7994ad;
+    --color-accent-500:#32796d;--color-accent-600:#358778
+  }
+  & .boardCheck>input:focus-visible+[aria-hidden] {outline-color:var(--night-accent)}
+}
+.studio[data-writing-scene=night] {
+  & .writing :is(.contentsSheet .contentsJump small,.replyActions button,.messageTime,.deliveryBar time,
+      .suggestions button,.discussionLog>button,.trialHistory summary,.ideaList h3,.attachmentNote,.attachments small) {color:var(--muted)}
+  & .writing :is(.contentsSheet .hasFlags,.pendingCount,.deliveryTitle,.joinNote) {color:var(--night-warm)}
+  & .writing :is(.directorTop button[aria-expanded=true],.startPaths .pathLinks button[aria-expanded=true],
+      .writerTools .fullGrant [aria-expanded=true],.suggestions .secondary,.attachments .fileOpen>svg,
+      .sentList .sentNote[data-active=true]) {color:var(--ink);background:var(--wash)}
+  & .writing :is(.startPaths button,.writerTools small.row,.discussionLog>button:hover,
+      .pathOptions button svg,.attachments .fileOpen,.attachments .fileRemove,.sentNotes) {color:var(--night-text)}
+  & .writing :is(.talkContent .latestPlan,.talkContent .groupReply summary,.composer textarea) {color:var(--ink)}
+  & .writing :is(.talkContent .directions button,.pathLinks button svg,.sentHeading>button,.trialHistory summary:hover) {color:var(--night-accent)}
+  & .writing :is(.sentText .sentExcerpt,.sentText small,.sentText .sentAnswer,.sentHeading small,.sentHeading summary) {color:var(--muted)}
+  & .writing .talkContent :is(.sentNotes,.latestPlan,.progress,.planBeats,.inlineStage .note),
+  & .writing :is(.composer .grantInfo,.attachments .attachment,.talkContent .history,.talkContent .agreements) {
+    background:var(--night-surface);border-color:var(--line);color:var(--night-text)
+  }
+  & .writing :is(.latestPlan,.sentNote,.fillChoice,.readerRoutes label,.fillProgress summary,.styleChoice,.attachments .fileRemove):hover,
+  & .writing .startPaths .pathLinks button:hover:enabled {background:var(--night-hover);color:var(--ink)}
+  & .writing :is(.fillChoice:has(:checked),.readerRoutes label:has(:checked)) {background:var(--wash)}
+  & .writing .fillProgress summary {color:var(--night-accent)}
+  & .writing .deliveryBar:not(.sending),& .writing .deliveryActions button:first-child {
+    color:var(--night-ink);background:var(--night-note)
+  }
+  & .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box {
+    background:linear-gradient(105deg,#1a3049e8,#1b344ee0);border-color:#a4cdec38;
+    box-shadow:inset 0 1px #d2edff0d,0 10px 26px #06122a26
+  }
+  & .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box:focus-within {
+    border-color:#95cece96;box-shadow:0 0 0 2px #83c9bf12,0 10px 26px #06122a38
+  }
+  & .workspace .composer .disclosure,& .workspace .startPaths .pathLinks button {
+    background:none;text-shadow:none;color:var(--muted)
+  }
+  & .workspace .startPaths .pathLinks button {color:var(--ink)}
+  & .writing .deskTools :is(.writerTools button:not(.primary),.toolChoices button) {color:var(--night-text)}
+  & .writing .deskTools :is(.writerTools button:not(.primary),.toolChoices button):is(:enabled:hover,[aria-expanded=true]) {
+    background:var(--night-hover);color:var(--ink)
+  }
+  & .writing .deskTools .writerTools .primary {background:var(--night-accent);color:var(--night-base)}
+  & .writing .deskTools .writerTools .primary:hover:enabled {background:#ade6d8}
+  & .writing .deskTools .writerTools .primary:disabled {background:#b1cce324;color:var(--muted)}
+  & .writing .firstSheet .manual .spread:first-child button:not(.primary) {color:var(--night-text)}
+  & .writing .composer.manual>.box,& .writing .composer.manual textarea {background:transparent;color:var(--night-text)}
+  & .writing .composer.manual>.box {box-shadow:none}
+  & .writing .wholeTools .wholeSave {color:var(--night-accent)}
+  & .writing .wholeTools .wholeSave:enabled:hover {color:var(--ink)}
+}
+
+/* Changes and numbered passages remain legible on the dark sheet. */
+.studio[data-writing-scene=night] .writing {
+  --night-discussion:#a5caff;--night-pending:#ffce81;
+  & :is(.passageQueue .queueMode,.quoteComposer blockquote,.queueDetail blockquote,.spotRetry textarea) {
+    background:var(--night-base);border-color:var(--line)
+  }
+  & :is(.quoteComposer .quotePrompts button,.quoteComposer .quoteScope button,.inlineReview .reviewSpot .takeEdit,
+      .inlineReview .reviewSpot .sendAgain,.passageQueue .queueRow[data-active=true],.queueByNumber[aria-pressed=true]) {
+    background:var(--night-selected);color:var(--ink)
+  }
+  & :is(.quoteComposer .quotePrompts button:hover,.queueSummary:hover:enabled,.inlineReview .reviewSpot button:not(:disabled,.spotAnchor):hover,
+      .inlineReview .spotNav button:hover) {background:var(--night-hover);color:var(--ink)}
+  & :is(.queueByNumber,.queueDone,.inlineReview .reviewSpot .spotAnchor) {color:var(--night-accent)}
+  & :is(.queueJump,.queueSummary .queueNote,.queueRow .queuePosition,.queueSummary>svg,
+      .inlineReview .spotNav,.reviewChapterNumber,.inlineReview .spotChoices) {color:var(--muted)}
+  & .queueSummary .queueExcerpt {color:var(--ink)}
+  & .inlineReview .reviewSpot>small {color:var(--night-warm)}
+  & :is(.reviewFooter [role=alert],.passageQueue .removeQuote:hover) {background:var(--night-cut);color:var(--red)}
+  & .passageQueue .queueWriting textarea:focus {background:var(--night-base);box-shadow:inset 0 0 0 1px var(--night-accent)}
+  & .passageQueue .queueWriting .sharedInput:focus {background:transparent;box-shadow:none;border-color:var(--line)}
+  & .passageQueue .queueWriting textarea::placeholder {color:var(--muted)}
+  & .passageQueue footer .groupSend:disabled {background:var(--night-raised);color:var(--muted)}
+  & .quoteComposer .asideParagraph[data-reference=true]::before {color:var(--night-accent)}
+  & :is(.reviewPhrase mark,.editGrant mark,.passageReading mark) {background:var(--night-note);color:#ffdbad}
+  & :is(ins.revisionInk,.revisionLegend .inkNew,.compareText mark,.quoteComposer .editGrant:has([aria-expanded=true]) mark) {
+    background:var(--night-added);color:#bcf4dd
+  }
+  & :is(del.revisionInk,.revisionLegend .inkOld,.compareText>div:first-child mark) {
+    background:var(--night-cut);color:#ffbeae
+  }
+  & .passageInk {mix-blend-mode:screen}
+  & .passageInk:not(.pinnedInk) i {background:#14433e99}
+  & .selectionActions {background:#20584f;color:var(--ink)}
+  & .selectionActions button:enabled:hover {background:#ffffff24}
+}
+@media (prefers-reduced-transparency:reduce) {
+  .studio[data-writing-scene=night] > main:not(:has(>.workspace)),
+  .studio[data-writing-scene=night] .workspace.writing:is(.letterDesk,.bookDesk),
+  .studio[data-writing-scene=night] .workspace.writing .talkOnly {background:var(--night-base)}
+  .studio[data-writing-scene=night] .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box {
+    background:var(--night-surface);backdrop-filter:none
+  }
+}

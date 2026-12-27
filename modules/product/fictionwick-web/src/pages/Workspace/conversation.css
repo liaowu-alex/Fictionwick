@@ -1,0 +1,240 @@
+.letterDesk {
+  --letter-width:742px;
+  --letter-edge:clamp(16px,3.4vw,56px);
+  --letter-rule:#dce4dc;
+  position:relative;isolation:isolate;
+}
+.workspace.letterDesk {background:white}
+.letterDesk .desk>.top {
+  border:0;background:transparent;height:clamp(72px,9dvh,96px);
+  padding-inline:clamp(18px,2.8vw,52px);gap:14px
+}
+.letterDesk .top .icon {width:40px;height:40px;color:#335047;margin-left:-8px}
+.letterDesk .top .icon svg {width:22px;height:22px}
+.letterDesk .top button {font-weight:400;min-height:36px;border-radius:10px}
+.letterDesk .top .letterHome {
+  display:block;overflow:hidden;position:relative;width:121px;min-height:32px;flex:none;padding:0
+}
+/* The wordmark comes from the same lock-up as the swallow in the center. */
+.letterHome img {position:absolute;right:0;top:-30px;width:188px;max-width:none}
+.letterDesk .top .letterHome:hover {background:none}
+.letterDesk .top .crumb {
+  position:absolute;left:50%;transform:translateX(-50%);max-width:36%;
+  font-size:var(--type-ui);letter-spacing:.035em;line-height:1.65;color:#597168;font-weight:400
+}
+.letterDesk .top .crumb svg {width:14px;height:14px;color:#768981}
+.letterDesk .actions {gap:12px}
+.letterDesk .actions button {padding-inline:10px;font-size:var(--type-ui);white-space:nowrap}
+.letterDesk .actions .sheetToggle {
+  border:1px solid transparent;padding:0 16px;color:var(--ink);
+  min-height:38px
+}
+.sheetToggle i {width:6px;height:6px;background:#c8724e;border-radius:50%}
+.letterDesk .desk>.namebar {justify-content:center;border:0}
+.letterDesk .desk>.namebar input {padding:10px 15px;border-radius:var(--fw-control-radius)}
+.letterDesk .welcome {
+  padding:22px var(--letter-edge) clamp(72px,18dvh,220px);scrollbar-gutter:auto
+}
+.letterDesk .startInner {width:100%;max-width:var(--letter-width)}
+.letterDesk .welcome .paperbird {margin-bottom:14px}
+.letterDesk .welcome .paperbird img {width:clamp(82px,12dvh,126px);height:auto}
+.letterDesk .welcome h1 {
+  font:400 var(--type-invitation)/1.45 "Wing Note","Bradley Hand","Segoe Print","Kaiti SC",cursive;
+  color:#183c31;letter-spacing:.02em;text-wrap:balance;
+  margin:0 0 clamp(25px,3.7dvh,44px)
+}
+.letterDesk .composer:not(.manual)>.box {
+  background:#ffffffed;box-shadow:0 10px 40px #1d412c0a,0 2px 6px #1c382a05;
+  border:1px solid #dbe3dd;border-radius:var(--fw-dialog-radius);padding:19px 20px 16px 24px
+}
+.letterDesk .composer:not(.manual)>.box:focus-within {
+  border-color:#95b3a4;box-shadow:0 14px 48px #143c360d,0 2px 7px #143c3608
+}
+.letterDesk .composer:not(.manual)>.box>textarea {min-height:60px;font-size:var(--type-chat);line-height:1.75;letter-spacing:.015em}
+.letterDesk .welcome .composer:not(.manual)>.box>textarea {min-height:clamp(60px,8dvh,90px);font-size:var(--type-opening)}
+.letterDesk .composer:not(.manual) textarea::placeholder {font-size:var(--type-hint);color:#74857d}
+.letterDesk .writerTools {gap:12px;padding-top:6px}
+.letterDesk .writerTools small.row {display:flex;font-size:var(--type-caption);gap:7px;color:#244f41}
+.letterDesk .writerTools small.row svg {width:18px;height:18px}
+.letterDesk .writerTools .scopeButton {gap:6px;padding:3px;font-size:var(--type-caption)}
+.letterDesk .writerTools .scopeButton svg {display:block}
+.letterDesk .writerTools .send {margin-left:0;width:39px;height:39px}
+.letterDesk .writerTools .send:disabled {background:#e9efed;color:#758780;opacity:1}
+.letterDesk .writerTools .send svg {width:22px;height:22px}
+.letterDesk .starters {margin-top:21px;gap:clamp(12px,2vw,36px)}
+.letterDesk .starters button {color:#435e54;gap:8px;font-weight:400;white-space:nowrap}
+.letterDesk .starters button svg {width:18px;height:18px;color:#40705c}
+.letterDesk .starters button:first-child svg {color:#b08041}
+.letterDesk .starters button:last-child svg {color:#b4654a}
+.letterDesk .ideaList {border:0;margin-top:16px;background:#fffffff5;padding:14px;border-radius:var(--fw-panel-radius)}
+.letterDesk .ideaList h3 {font-size:var(--type-ui);color:#63746b}
+.letterDesk .ideaList button {font-size:var(--type-caption)}
+
+/* The conversation stays over the composer, including when a manuscript is open. */
+.writing .talkOnly {container:discussion / inline-size}
+/* The thread and input share a measure. Resolve units inside each column. */
+.writing:is(.split,.withSheet) .talkOnly {
+  --chat-gutter:clamp(16px,5cqi,32px);
+  --chat-measure:710px
+}
+.writing:is(.split,.withSheet) .talkOnly .thread {padding-inline:var(--chat-gutter)}
+.writing:is(.split,.withSheet) .talkOnly .talkContent {width:min(100%,var(--chat-measure))}
+.writing.withSheet .talkOnly .dock {padding-inline:0}
+.writing:is(.split,.withSheet) .talkOnly .dock .composer {
+  width:min(100%,var(--chat-measure) + 2 * var(--chat-gutter));padding-inline:var(--chat-gutter)
+}
+@container discussion (max-width:480px) {
+  .writing .talkOnly > * {
+    --type-pane:var(--type-lead);
+    --type-chat:var(--type-body);
+    --type-author:var(--type-ui);
+  }
+}
+.letterDesk .thread {padding:clamp(20px,6dvh,74px) var(--letter-edge) 18px;scrollbar-gutter:auto}
+.letterDesk .talkContent {width:min(100%,var(--letter-width));padding:0}
+:is(.letterDesk,.bookDesk) .discussionLog {margin:-16px 24px 10px 0}
+:is(.letterDesk,.bookDesk) .discussionLog:has(>button[aria-expanded=false]) {display:inline-block;vertical-align:middle}
+:is(.letterDesk,.bookDesk) .discussionLog>button,:is(.letterDesk,.bookDesk) .methodPicker>.spread button {
+  padding-inline:0;font-size:var(--type-hint);color:#62786f;font-weight:400;gap:5px
+}
+:is(.letterDesk,.bookDesk) .discussionLog>button:hover {color:#1c483d;background:transparent}
+:is(.letterDesk,.bookDesk) .discussionLog>button[aria-expanded=true] svg {transform:rotate(180deg)}
+:is(.letterDesk,.bookDesk) .discussionLog .progress {margin-top:6px}
+:is(.letterDesk,.bookDesk) .methodPicker:not(:has([aria-expanded="true"],.methodChoice,[role])) {
+  display:inline-block;vertical-align:middle;margin:-16px 0 10px;border:none;padding:0
+}
+:is(.letterDesk,.bookDesk) .talkContent>:not(.discussionLog)+.methodPicker:not(:has([aria-expanded="true"])) {margin-top:14px}
+:is(.letterDesk,.bookDesk) .discussionLog:has(>button[aria-expanded=true])+.methodPicker {margin-top:8px}
+:is(.letterDesk,.bookDesk) .methodPicker:not(:has([aria-expanded="true"],.methodChoice,[role])) h3 {display:none}
+:is(.letterDesk,.bookDesk) .welcome .methodPicker:not(:has([aria-expanded="true"],.methodChoice,[role])) {margin:12px 0 0}
+:is(.letterDesk,.bookDesk) .suggestions {gap:22px;align-items:center;margin-top:22px}
+:is(.letterDesk,.bookDesk) .suggestions button {font-weight:400;color:#466457;background:transparent;padding-inline:0}
+:is(.letterDesk,.bookDesk) .suggestions button.secondary {padding:7px 12px;border-radius:var(--fw-control-radius);background:#edf4ef}
+:is(.letterDesk,.bookDesk) .suggestions button:hover:enabled {text-decoration:underline;text-underline-offset:4px;background:transparent}
+:is(.letterDesk,.bookDesk) .suggestions button:disabled {opacity:.6}
+.letterDesk .dock {padding:0 var(--letter-edge)}
+.letterDesk .dock .composer {
+  width:min(100%,var(--letter-width));padding:12px 0 max(env(safe-area-inset-bottom),4.8dvh);
+  overflow:auto
+}
+
+/* Drafting by hand does not replace the conversation or the unsent message. */
+.letterDesk.withSheet {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(344px,44%);
+  grid-template-rows:auto minmax(0,1fr);
+}
+.withSheet .desk {grid-column:1/-1;grid-row:1}
+.withSheet :is(.welcome,.talkOnly) {grid-column:1;grid-row:2}
+.firstSheet {
+  display:flex;flex-direction:column;grid-column:2;grid-row:2;min-width:0;min-height:0;
+  background:white;border-left:1px solid var(--letter-rule);
+  padding:12px clamp(22px,3.2vw,56px) max(26px,4.8dvh)
+}
+.firstSheet .composer.manual {display:flex;flex:1;min-height:0;padding:0;max-width:680px}
+.firstSheet .manual>.box {
+  flex:1;display:flex;flex-direction:column;min-width:0;
+  padding:0;box-shadow:none;border:none;border-radius:0
+}
+.firstSheet .manual>.box:focus-within {box-shadow:none}
+.firstSheet .composer.manual textarea {flex:1;margin-block:18px;font-size:var(--type-prose);line-height:2;min-height:0;max-height:none}
+.firstSheet .manual strong {font-size:var(--type-section);font-weight:550}
+.firstSheet .manual button {font-size:var(--type-hint);border-radius:var(--fw-control-radius);font-weight:400;padding-inline:14px}
+.firstSheet .manual .spread:first-child button {color:#536e63}
+.firstSheet .draftCopies {max-height:30%;flex:none;margin-bottom:16px}
+.withSheet .starters {gap:6px}
+
+/* Put the reading surface on the right once the first page is saved. */
+@media (min-width:760px) {
+  .writing.split {grid-template-columns:var(--right) minmax(0,1fr)}
+  .writing.split.folded {grid-template-columns:0 minmax(0,1fr)}
+  .writing.split .desk {grid-column:2}
+  .writing.split .talkOnly {grid-column:1}
+  .writing.split:not(.folded) .talkOnly {box-shadow:inset -1px 0 var(--paper-rule)}
+}
+@media (min-width:1000px) and (max-width:1299px) {
+  .studio:not(.collapsed) .letterDesk .actions .pc {display:none}
+  .studio:not(.collapsed) .withSheet {--letter-edge:22px}
+  .studio:not(.collapsed) .withSheet .composer .writerTools {gap:5px}
+  .studio:not(.collapsed) .withSheet .writerTools small.row {font-size:var(--type-caption)}
+}
+@media (max-width:999px) {
+  .studio.gathering {--side:min(288px,86vw)}
+  .studio.gathering.drawer>nav {box-shadow:12px 0 60px #25342b17}
+  .letterDesk .actions {gap:4px}
+  .letterDesk .top .crumb {max-width:29%}
+  .letterDesk .actions .pc {display:none}
+  .letterDesk .top .letterHome {width:102px}
+  .letterHome img {width:159px;top:-23px}
+  .withSheet .composer .writerTools {gap:5px}
+  .withSheet .writerTools small.row {font-size:var(--type-caption)}
+}
+@media (max-width:759px) {
+  .letterDesk .desk>.top {height:66px;gap:7px;padding-inline:16px}
+  .letterDesk .actions button {padding-inline:6px}
+  .letterDesk .actions .sheetToggle {min-height:34px;padding-inline:10px}
+  .letterDesk .myWorks span {display:none}
+  .letterDesk .top .icon {width:34px}
+  .letterDesk .top .crumb {max-width:30%;font-size:var(--type-hint)}
+  .letterDesk.conversing .top .letterHome,.letterDesk .top:has(.actions [data-action="new-chat"]) .letterHome {display:none}
+  .letterDesk .top:has(.actions [data-action="new-chat"]) .crumb {max-width:calc(100% - 216px);position:static;transform:none}
+  .letterDesk .welcome {padding-block:16px 15dvh}
+  .letterDesk .welcome .paperbird img {width:80px}
+  .letterDesk .welcome h1 {margin-bottom:24px}
+  .letterDesk .composer:not(.manual)>.box {padding:15px 14px 12px;border-radius:var(--fw-dialog-radius)}
+  .letterDesk .composer:not(.manual)>.box>textarea {min-height:52px}
+  .letterDesk .writerTools {gap:6px}
+  .letterDesk .writerTools .send {width:35px;height:35px;min-width:35px;min-height:35px}
+  .letterDesk .writerTools small.row,.letterDesk .writerTools .scopeButton {font-size:var(--type-caption);gap:4px}
+  .letterDesk .writerTools .fullGrant>button {font-size:var(--type-caption);padding-inline:7px}
+  .letterDesk .starters {margin-top:16px;gap:6px}
+  .letterDesk .starters button {padding-inline:6px;font-size:var(--type-hint);gap:4px}
+  .letterDesk .starters button svg {width:16px;height:16px}
+  .letterDesk .thread {padding-top:22px}
+  .letterDesk .dock .composer {padding-bottom:max(env(safe-area-inset-bottom),16px)}
+  .letterDesk .suggestions {gap:6px 12px;margin-top:10px}
+  .letterDesk .suggestions button {font-size:var(--type-caption)}
+  .letterDesk .suggestions button.secondary {padding-inline:7px}
+  .letterDesk.withSheet {display:flex}
+  .firstSheet {position:fixed;inset:0;z-index:4;border:0;padding:18px max(16px,4vw) max(20px,env(safe-area-inset-bottom))}
+}
+@media (max-width:550px) {
+  .letterDesk .top .letterHome {width:83px}
+  .letterHome img {width:129px;top:-16px}
+  .letterDesk .top button.crumb {left:53%;font-size:var(--type-caption);gap:3px;padding-inline:3px}
+}
+@media (max-width:410px) {
+  .letterDesk .top .myWorks {display:none}
+  .letterDesk .top button.crumb {position:static;transform:none;margin-left:auto}
+  .letterDesk .top:has(button.crumb) .actions {margin-left:0}
+  .letterDesk .writerTools:has(.fullGrant) small.row {display:none}
+  .letterDesk .writerTools:has(.fullGrant) .scopeButton {margin-right:auto}
+}
+@media (max-width:365px) {
+  .letterDesk .starters {gap:4px}
+  .letterDesk .starters button {padding-inline:3px;font-size:var(--type-caption)}
+}
+@media (max-height:580px) {
+  .letterDesk .desk>.top {height:52px}
+  .letterDesk .welcome {padding-block:12px 30px}
+  .letterDesk .welcome .paperbird {margin-bottom:5px}
+  .letterDesk .welcome .paperbird img {width:51px}
+  .letterDesk .welcome h1 {margin-bottom:14px}
+  .letterDesk .welcome .composer:not(.manual)>.box>textarea {min-height:42px}
+  .letterDesk .composer:not(.manual)>.box {padding-block:12px 8px}
+  .letterDesk .starters {margin-top:7px}
+  .letterDesk .thread {padding-top:12px}
+  .letterDesk .dock .composer {padding-block:6px 10px}
+}
+@media (max-height:650px) {
+  .letterDesk .thread {padding-block:7px}
+  .letterDesk .discussionLog {margin:-10px 12px 0 0}
+  .letterDesk .methodPicker:not(:has([aria-expanded="true"],.methodChoice,[role])) {margin-block:-10px 0}
+  .letterDesk .suggestions {margin-top:0}
+}
+@media (max-height:480px) and (min-width:620px) {
+  .letterDesk:not(.withSheet) .directions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .letterDesk .dock .composer:not(.manual)>.box {padding:7px 13px;border-radius:var(--fw-dialog-radius)}
+  .letterDesk .dock .composer:not(.manual)>.box>textarea {min-height:30px}
+  .letterDesk .dock .writerTools {padding-top:0}
+  .letterDesk .dock .writerTools .send {height:32px;min-height:32px;width:32px}
+}

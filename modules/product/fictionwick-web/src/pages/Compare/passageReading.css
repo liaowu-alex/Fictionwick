@@ -1,0 +1,47 @@
+.writing .comparison .page:has(.passageReading) {max-width:var(--reading-measure,680px);margin-top:0}
+.revisionReading {max-width:var(--reading-measure,680px);margin-inline:auto;overflow-anchor:none;color:var(--paper-ink)}
+.revisionTools {
+  position:sticky;top:0;z-index:2;background:#fff;padding-block:12px;
+  display:grid;gap:10px;border-bottom:1px solid var(--paper-rule)
+}
+.revisionControls {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.revisionModes {display:flex;padding:3px;background:#eef3ef;border-radius:var(--fw-panel-radius);max-width:100%}
+.revisionReading .revisionModes button {
+  padding:4px 13px;min-height:31px;border-radius:var(--fw-control-radius);color:#547166;font-size:var(--type-hint);
+  white-space:nowrap;font-weight:400;transition:background-color .14s ease,color .14s ease
+}
+.revisionReading .revisionModes [aria-pressed=true] {
+  background:white;color:var(--ink);box-shadow:0 1px 4px #17352912;font-weight:500
+}
+.revisionJump {display:flex;align-items:center;color:#456457;font-variant-numeric:tabular-nums}
+.revisionReading .revisionJump button {
+  color:inherit;min-height:30px;padding:3px 7px;white-space:nowrap;
+  font-size:var(--type-hint);font-weight:400
+}
+.revisionJump svg {width:16px;height:16px}
+.revisionChapter {padding-block:25px 22px;overflow-wrap:anywhere}
+.revisionChapter+.revisionChapter {border-top:1px solid var(--paper-rule)}
+.revisionChapter .revisionInk[data-active=true],.revisionChapter h2[data-active=true] .revisionInk {
+  box-shadow:0 0 0 1px #2d655d88
+}
+.revisionChapter h2 {font-size:var(--type-title);font-weight:550;color:#18392f;line-height:1.55;margin:0 0 18px}
+.writing .revisionReading .reading {
+  line-height:var(--reading-leading,1.85);white-space:pre-wrap;letter-spacing:.035em;overflow-wrap:anywhere;
+  margin:0;color:#263630;min-height:1.85em
+}
+.passageReading {margin-bottom:18px;border-bottom:1px solid var(--paper-rule)}
+.passageReading .revisionNote {margin-bottom:12px;color:var(--muted);font-size:var(--type-hint)}
+.passageReading .joinNote {margin-bottom:12px;font-size:var(--type-ui);color:#8c4827}
+@container manuscript (max-width:455px) {
+  .revisionReading .revisionModes button {padding-inline:10px}
+  .revisionReading .revisionJump button {padding-inline:5px}
+  .revisionTools {gap:7px;padding-block:9px}
+  .revisionChapter h2 {font-size:var(--type-section)}
+}
+@container manuscript (max-width:355px) {
+  .revisionReading .revisionModes button {font-size:var(--type-caption);padding-inline:7px}
+  .revisionReading .revisionJump button {padding-inline:3px;font-size:var(--type-caption)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .revisionReading .revisionModes button {transition:none}
+}

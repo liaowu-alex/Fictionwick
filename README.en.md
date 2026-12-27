@@ -1,65 +1,10 @@
-# Fictionwick
+# Fictionwick · Classic workspace
 
-[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-en-active.svg)](#fictionwick "English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-zh.svg)](examples/README.zh-CN.md#fictionwick-中文短篇创作 "切换到简体中文") &nbsp; ![Node.js 22.13+ · Python 3.10+ · License AGPL-3.0-only](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/badges.svg)
+[Web studio](https://fictionwick.com/) · [Project overview](README.md) · [简体中文](examples/README.zh-CN.md#快速开始)
 
-A local workspace for writing **Chinese short fiction**. Select a passage, ask AI for a different take and decide which lines belong in your story.
+This guide covers the original local workspace. It runs a Node.js server and uses your own model provider. For the new interface, see the [web preview](modules/product/fictionwick-web/). Drafts and accounts are separate.
 
-**Product website** · [fictionwick.com](https://fictionwick.com)
-
-[Overview](README.md) · [Quick start](#quick-start)
-
-![Reviewing a line in a Chinese short story. Switch between the original, a comparison and the revision before deciding whether to accept it.](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/demo.gif)
-
-[Demo · 8 s MP4](https://github.com/liaowu-alex/talewick-community/blob/e3f615b2404f3501b3b30c5ed431096abe7729a2/demo.mp4) · [Video and screenshot ZIP](https://github.com/liaowu-alex/talewick-community/archive/e3f615b2404f3501b3b30c5ed431096abe7729a2.zip)
-
-**Original**  “She gripped the key, her knuckles turning white.”<br>
-**Suggestion**  “She gripped the key, then slowly relaxed her hand.”
-
-## Manuscript review
-
-![A sample chapter in review mode. The original sentence is crossed out in red and the suggested change appears in green.](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/workspace.jpg)
-
-Loosening her grip changes the mood of the scene. You can keep the original, accept the change or revisit an earlier version. The walkthrough uses screenshots of the built-in review sample. The lines above are translated from Chinese.
-
-Fictionwick separates the writing interface, reference library, writing workflow and validation tools so you can inspect each part independently.
-
-> This developer preview has a Chinese interface. Start from source using the instructions below. The review sample runs without a live model call. Generating new text requires a configured provider.
-
-## Latest update · 2026-11-06
-
-The public v2 [isolated reading and assisted comparison tool](tools/isolated-anchor-reading/README.md) prepares two independent anonymous single-manuscript readings and a third comparison with both texts and neutral literal differences. An explicit ordered chapterIds list supports different scope lengths; both manuscripts must match it exactly, and legacy plans are not silently migrated. Single-manuscript readers have no comparative preference; the third response is difference-assisted comparison, not three blind-review votes. Frozen anchors check location, source and change coverage, not whether a quotation supports a claim.
-
-The [three-route read-only adapter](tools/review-preview/ISOLATED-READING.md) separates original returns, contract validation, human semantic review and editorial decisions. Invalid originals remain readable. Mechanical success can coexist with failed semantic review. The existing continuous-reading adapter also exposes per-chapter body identity and explicit pending semantic review; an empty warning list does not establish factual correctness.
-
-The [offline reading report](tools/review-preview/ISOLATED-REPORT.md) renders the three routes as a single local HTML file. Its synthetic demo requires no API key, installation, or server.
-
-Registered reports open from the workbench review history after a project and full-manuscript version check. Offline prompt construction, checks and synthetic tests make no model calls and never adopt or accept a whole manuscript. [Running and dependencies](tools/isolated-anchor-reading/DEPENDENCIES.md)
-
-## Previous update · 2026-11-04
-
-Opt-in review delivery checks bind the protocol, delivered prompt and outgoing request bytes. The goal audit verifies six sealed stages before receiving the text differences. Retry and recovery records from the previous public release can be replayed. [Review interface](modules/validation/runtime/independent-review-delivery-evidence.md)
-
-The local read-only preview separates source-specific progress and citations from factual review and adoption. Its tests build and render a synthetic bundle. [Preview tool](tools/review-preview/README.md)
-
-The [continuous three-chapter review tool](tools/continuous-review/README.md) builds counterbalanced prompts and checks exact citations, version bindings and evidence coverage. The preview distinguishes rejected responses, unknown returns and stages not dispatched, while preserving raw opinions. Change coverage and valid citations do not establish semantic support or literary improvement.
-
-## Previous update · 2026-11-03
-
-- **Opt-in review evidence tools** distinguish dialogue from established facts, clarify example references, and hash the actual delivered prompt independently of the frozen protocol.
-- **Literal full-text comparison** preserves title, whitespace and Unicode differences. A separate difference supplement belongs only in the post-blind goal audit; a change is not evidence of improvement.
-- **Short quotation verification** freezes complete texts into short anchors and derives exact offsets locally. Wrong anchors, ambiguous quotations and cross-anchor quotes remain failures.
-
-These utilities require explicit integration and do not change the default GUI review flow. New regression fixtures are synthetic. Passing checks does not establish semantic correctness or literary quality. See the [utility guide](modules/validation/runtime/independent-review-evidence-policy.md) and [verification](VERIFICATION.md).
-
-## Previous update · 2026-11-02
-
-- **Review evidence audits**: bind review fragments to exact passages in the correct manuscript, audit factual premises and event order in batches, and show progress, unresolved evidence, and source navigation.
-- **Scene and revision safeguards**: check actor presence, dialogue attribution, actions, and object transfers. Plan fact checks and independent candidate scene checks retain failures and block unverified adoption.
-- **Material adoption**: preserve adopted material context, distinguish complete references from limited component applicability, and report retrieval failures. Saved tasks retain their original request policies.
-
-See the verification record for the scope of each code update. Completed workflows, exact quotations, and passing tests do not establish semantic correctness or whole-manuscript literary quality. The separate Full15 entry remains C01–C06; adoption remains author-controlled.
-
-Private manuscripts, analysis samples, historical tasks, and captured model responses are excluded. The six existing [reading examples](examples/README.md) remain unchanged and the built-in library stays empty. Private replay tests are excluded; scene-dependency controls use original synthetic input. See [verification](VERIFICATION.md) for the tested scope.
+[Quick start](#quick-start) · [Data and model calls](#data-and-model-calls) · [Local development](#local-development)
 
 ## What you can do
 
@@ -72,7 +17,7 @@ Private manuscripts, analysis samples, historical tasks, and captured model resp
 
 ## Quick start
 
-Fictionwick still uses the `talewick-community` repository, the `talewick-gui` directory, and the `TALEWICK_` prefix for environment variables.
+The classic workspace keeps the `talewick-gui` directory and the `TALEWICK_` prefix for existing configurations.
 
 ### 1. Prepare your environment
 
@@ -84,8 +29,8 @@ Fictionwick still uses the `talewick-community` repository, the `talewick-gui` d
 To clone with Git, run:
 
 ```sh
-git clone https://github.com/liaowu-alex/talewick-community.git
-cd talewick-community
+git clone https://github.com/liaowu-alex/Fictionwick.git
+cd Fictionwick
 ```
 
 Keep the repository structure intact: the product server imports the sibling data, creation, and validation modules. Run these commands from the repository root:
@@ -165,6 +110,7 @@ A completed task or passing engineering tests do not establish publication readi
 
 ```text
 modules/
+  product/fictionwick-web/          # Guest preview of the redesigned web studio
   product/talewick-gui/             # React interface and local Node.js server
   creation/runtime/                # Requirements, planning, writing, review, revision
   creation/novel-review/            # Python checks, public rules, and synthetic tests
@@ -176,7 +122,7 @@ examples/                          # Six stories, including two recent revised m
 licenses/                          # Third-party licenses
 ```
 
-Active product development lives in `modules/product/talewick-gui/`; see [module responsibilities](modules/README.md). Processing code is public, but the private dataset is not included. New installations start with an empty library.
+The classic workspace lives in `modules/product/talewick-gui/`. For the rest of the project, see [module responsibilities](modules/README.md). Processing code is public, but the private dataset is not included. New installations start with an empty library.
 
 ## Contributing
 

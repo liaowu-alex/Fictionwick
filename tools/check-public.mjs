@@ -46,7 +46,7 @@ for(const rel of new Set(files)){
  if(/(?:^|\/)\.env(?:\.|$)/.test(rel)&&!rel.endsWith('/.env.example'))errors.push([rel,'private environment file']);
  if(st.size>10*1024*1024){errors.push([rel,'over 10 MiB']);continue;}
  const extension=path.extname(rel);
- if(extension==='.json'&&!approvedReviewJSON.has(rel)&&!/^modules\/product\/talewick-gui\/(?:package(?:-lock)?|tsconfig)\.json$/.test(rel))errors.push([rel,'unreviewed JSON data']);
+ if(extension==='.json'&&!approvedReviewJSON.has(rel)&&!/^modules\/product\/(?:talewick-gui|fictionwick-web)\/(?:package(?:-lock)?|tsconfig)\.json$/.test(rel))errors.push([rel,'unreviewed JSON data']);
  if(rel.includes('/source-snapshots/')&&rel!=='modules/creation/novel-review/source-snapshots/public-check-rules.md')errors.push([rel,'unreviewed rule snapshot']);
  if(rel.includes('/migration-evidence/'))errors.push([rel,'private historical evidence']);
  if(extension==='.txt'&&!rel.startsWith('licenses/')&&!rel.startsWith('examples/'))errors.push([rel,'text outside examples/licenses']);

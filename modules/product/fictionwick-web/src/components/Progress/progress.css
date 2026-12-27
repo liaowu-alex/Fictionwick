@@ -1,0 +1,150 @@
+.jobTiming {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.jobTiming, .fw-timeline time.jobTiming, .fw-timeline .jobTiming > time { font-size: var(--type-hint) }
+.jobTiming > * { text-wrap: balance }
+.progress > .jobOutcome + .jobTiming { margin-block: 16px 0 }
+.progress > .jobTiming + .jobCostRow { margin-top: 8px }
+.history button.spread > .jobRecord {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.jobRecord .jobTiming { margin-top: 3px }
+.progress > .jobTiming { margin: 0 0 12px }
+.progress .fillProgress > p + p { margin-top: 6px }
+.progress .jobOutcome:not(:empty) {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  line-height: 1.75;
+}
+.progress .jobOutcome > button { justify-self: start }
+.progress > .jobCostRow {
+  margin-top: 16px;
+  gap: 10px 16px;
+}
+
+.writing .talkContent .progress {
+  & > .jobHeading { justify-content: flex-start; align-items: baseline; gap: 4px 12px }
+  & .jobHeading .pill { padding: 0; background: none; color: var(--tint) }
+  & .jobHeading .pill[data-state=failed] { color: var(--red) }
+  & .jobOutcome strong { color: var(--ink); font-weight: 600 }
+  & .jobOutcome .note { color: var(--muted) }
+  & > .row, & > .jobCostRow, & .draftActions { justify-content: flex-start; gap: 4px 16px }
+  & .draftActions { margin-block: 6px }
+  & .fillProgress .line > .accent, & .fillProgress details p > .accent { margin-inline-end: 12px }
+  & .accent, & .fillProgress summary { padding-inline: 0; color: var(--tint); text-align: left }
+  & .accent:enabled:hover, & .fillProgress summary:hover {
+    background: none; text-decoration: underline; text-underline-offset: 4px
+  }
+  & .progressCosts { padding-inline: 0 }
+}
+
+/* Only a running call draws the eye. The icon and text still distinguish
+   each state with reduced motion or forced colors. */
+.toolStepsRecap { margin-inline-start: 6px }
+.progress .toolSteps {
+  margin-block: 8px 12px;
+  font-size: var(--type-hint);
+  color: var(--secondary-copy, var(--muted));
+  line-height: 1.6;
+
+  & :is(.toolStepHeading, button.toolStepToggle) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    min-height: 32px;
+    height: auto;
+    white-space: normal;
+    color: var(--ink, inherit);
+    font-size: var(--type-ui);
+    font-weight: 600;
+    background: none;
+    text-align: start;
+  }
+  & button.toolStepToggle:enabled:hover { color: var(--tint, inherit); background: none }
+  & .toolStepToggle svg { transition: transform var(--fw-reveal) var(--fw-ease) }
+  & .toolStepToggle[aria-expanded=true] svg { transform: rotate(180deg) }
+  & small { font-size: var(--type-caption); color: var(--muted); font-weight: 400 }
+  & .toolStepRows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .toolStepRows:not([hidden]) {
+    display: grid;
+    grid-template-columns: 16px fit-content(24%) minmax(0, 1fr) fit-content(25%);
+    column-gap: 8px;
+  }
+  & .toolStepToggle[aria-expanded=true] + .toolStepRows {
+    max-block-size: min(38dvh, 22rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  & .toolStep {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding-block: 4px;
+    overflow-wrap: anywhere;
+    transition: color var(--fw-state) ease;
+  }
+  & .toolStep small { text-align: end }
+  & .toolStep svg { align-self: start; width: 16px; height: 16px; margin-block-start: calc(.8em - 8px) }
+  & .toolStepRole { color: var(--copy, inherit); font-weight: 600 }
+  & .toolStep[data-state=completed] svg,
+  & .toolStep[data-state=running] :is(svg, small) { color: var(--tint, inherit) }
+  & .toolStep[data-state=running] { color: var(--ink, inherit) }
+  & .toolStep[data-state=failed] :is(svg, small) { color: var(--red) }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .toolStep[data-state=running] svg { animation: toolStepPulse 1.6s ease-in-out infinite }
+  .toolStep[data-state=completed] svg { animation: toolStepCheck var(--fw-reveal) var(--fw-ease) }
+}
+@keyframes toolStepPulse { 50% { opacity: .58 } }
+@keyframes toolStepCheck { from { opacity: .6; transform: scale(.9) } }
+
+.writing .talkContent .progress .revisionProgress {
+  min-width: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  & strong { color: var(--ink); font-weight: 600 }
+  & .revisionBrief { white-space: pre-wrap }
+  & .revisionChapters {
+    display: grid;
+    grid-template-columns: repeat(2, max-content) minmax(0, 1fr) auto;
+    column-gap: 10px;
+    margin-block: 8px;
+    font-size: var(--type-hint);
+  }
+  & .revisionChapters > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding-block: 2px;
+  }
+  & .revisionChapters span:nth-child(2) { text-align: end }
+  & .revisionChapters span:nth-child(n+3) { color: var(--muted) }
+  & details + p { margin-block-start: 12px }
+  & details > button { margin-inline-end: 12px }
+  & .revisionConsent { scroll-margin-block: 12px }
+  & .commissionConsent, & > .primary { margin-block-start: 12px }
+  & .commissionConsent .primary, & > .primary {
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+    line-height: 1.5;
+    padding-block: 8px;
+  }
+  & .commissionConsent .accent { justify-self: start }
+}

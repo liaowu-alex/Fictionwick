@@ -1,0 +1,49 @@
+.fwHome .fwFoot small {margin-right:0;white-space:nowrap}
+.fwScenePicker {position:relative;flex:none;margin-right:auto}
+.fwScenePicker .fwSceneTrigger {gap:6px;white-space:nowrap}
+.fwSceneTrigger svg {width:16px;height:16px}
+.fwSceneTrigger svg:last-child {margin-left:-4px;width:14px;opacity:.85}
+.fwSceneTrigger[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+
+.fwSceneOptions {
+  position:absolute;z-index:5;bottom:calc(100% + 6px);left:-10px;
+  width:154px;padding:5px;border-radius:16px;border:1px solid #ffffff35;
+  background:#142824f5;color:#fffef4;box-shadow:0 8px 32px #07181a3d;
+  text-shadow:none
+}
+@supports (backdrop-filter:blur(1px)) {
+  .fwSceneOptions {background:#10231fbb;backdrop-filter:blur(18px) saturate(1.2)}
+  .fwHome[data-mood=night] .fwSceneOptions {background:#101937c9}
+}
+.fwFoot .fwSceneOptions button {
+  width:100%;padding:0 10px;min-height:42px;border-radius:11px;
+  justify-content:flex-start;gap:9px;white-space:nowrap;
+  font-size:var(--type-hint);opacity:1
+}
+.fwSceneOptions button[aria-checked=true] {background:#ffffff1c}
+.fwSceneOptions svg:nth-child(2) {margin-left:auto;width:16px}
+.fwHome .fwFoot .fwSceneOptions button:enabled:hover,
+.fwHome .fwFoot .fwSceneOptions button:focus-visible {
+  color:white;background:#ffffff25;text-shadow:none;text-decoration:none
+}
+@media (max-width:640px) {
+  .fwHome .fwFoot:has(.fwScenePicker) {gap:clamp(6px,2vw,11px)}
+  .fwHome .fwFoot .fwAboutName {display:none}
+  .fwFoot:has(a) .fwWide {margin-left:0}
+  .fwScenePicker .fwSceneTrigger {gap:4px}
+}
+@media (max-width:480px) {
+  .fwFoot .fwYear {display:none}
+}
+@media (max-width:430px) {
+  .fwFoot:has(.fwTune) .fwSceneTrigger span {display:none}
+}
+@media (max-width:389px) {
+  .fwSceneTrigger span {display:none}
+  .fwSceneTrigger svg:first-child {width:18px;height:18px}
+  .fwSceneTrigger svg:last-child {margin-left:-2px}
+}
+@media (max-width:360px) {
+  .fwHome .fwFoot:has(.fwTune) {flex-wrap:wrap;row-gap:0}
+  .fwFoot:has(.fwTune) small {flex-basis:100%}
+}

@@ -1,0 +1,21 @@
+/* This compact subset covers the Chinese invitation under the bird. */
+@font-face {
+  font-family:"Wing Note";src:url('../../assets/WingNote.woff') format('woff');
+  font-weight:400;font-display:swap
+}
+.welcome .paperbird button.welcomeSwallow {
+  display:block;position:relative;overflow:visible;padding:0;line-height:0;
+  background:transparent;transform:none;-webkit-tap-highlight-color:transparent
+}
+.welcome .paperbird .welcomeSwallow img {display:block}
+.welcome .paperbird:not([data-flight=still]) .welcomeSwallow img,
+.welcome .paperbird[data-flight=loading] .welcomeSwallow svg {visibility:hidden}
+.welcome .paperbird .welcomeSwallow svg {
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none
+}
+.studio[data-writing-scene] .welcome .paperbird .welcomeSwallow svg {
+  filter:drop-shadow(0 5px 10px #243c3910)
+}
+.studio[data-writing-scene=night] .arriving:not(.withSheet) .welcome .paperbird .welcomeSwallow svg {
+  filter:brightness(1.4) drop-shadow(0 0 7px #badcf773)
+}

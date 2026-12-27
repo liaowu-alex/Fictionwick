@@ -1,0 +1,12 @@
+:root[data-motion=reduced] *,
+:root[data-motion=reduced] *::before,
+:root[data-motion=reduced] *::after {
+  animation-duration:1ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;
+  transition-duration:90ms !important;transition-delay:0s !important;scroll-behavior:auto !important
+}
+:root[data-motion=off] *,
+:root[data-motion=off] *::before,
+:root[data-motion=off] *::after {
+  animation-duration:1ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;
+  transition-duration:0s !important;transition-delay:0s !important;scroll-behavior:auto !important
+}

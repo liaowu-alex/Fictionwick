@@ -1,0 +1,91 @@
+.versionPanel {
+  width:100%;flex:1;min-height:0;container:version / inline-size;
+  background:white;color:#263630;scrollbar-gutter:auto
+}
+.versionPaper {
+  width:min(var(--reading-measure,680px),100% - 2 * clamp(24px,7cqi,64px));margin-inline:auto;
+  padding-block:clamp(22px,4.8dvh,60px) 52px;animation:versionIn .18s ease-out;
+  overflow-wrap:anywhere
+}
+.versionHead {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--ink)}
+.versionHead h2 {font-size:var(--type-title)}
+.versionHead button {font-size:var(--type-ui);font-weight:400}
+.versionHead button:first-child {margin-left:-6px}
+.versionHead button:last-child {margin-right:-6px}
+.versionPaper .versionMeta {
+  display:block;color:var(--muted);font-size:var(--type-hint);
+  margin-top:8px;line-height:1.75;overflow-wrap:anywhere
+}
+.versionPaper .versionMeta[role=alert] {color:var(--red)}
+.versionPanel .versionBlocked {
+  padding:12px clamp(20px,7cqi,64px);font-size:var(--type-hint);
+  color:var(--ink);background:var(--wash)
+}
+.versionPaper .versionIntro {
+  margin-top:20px;line-height:var(--reading-leading,1.85);font-size:var(--type-prose);
+  text-wrap:wrap;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden
+}
+.versionPaper .versionLegend {margin:36px 0 4px;font-size:var(--type-section);color:var(--ink)}
+.versionPaper .versionRow {
+  width:100%;display:flex;gap:10px;align-items:center;text-align:left;border-radius:0;
+  padding:18px 2px;color:var(--ink);border-bottom:1px solid #e7ede9;font-weight:400
+}
+.versionPaper .versionRow>span {flex:1;display:grid;gap:4px;min-width:0}
+.versionRow .cut {font-size:var(--type-lead);font-weight:600}
+.versionRow small {color:var(--muted);font-size:var(--type-hint)}
+.versionRow>svg:first-child {color:#538373;width:20px;height:20px}
+.versionRow>svg:last-child {color:var(--muted);transition:transform .14s ease-out}
+.versionRow:hover>svg:last-child {transform:translateX(2px)}
+.versionPaper details {margin-top:24px}
+.versionPaper summary {
+  display:flex;align-items:center;gap:9px;padding:12px 0;cursor:pointer;
+  font-weight:600;color:var(--ink);font-size:var(--type-ui);list-style:none
+}
+.versionPaper summary::-webkit-details-marker {display:none}
+.versionPaper summary span {color:var(--muted);font-size:var(--type-caption);font-weight:400}
+.versionPaper summary svg {margin-left:auto;transition:transform .18s ease-out}
+.versionPaper details[open]>summary svg {transform:rotate(180deg)}
+.versionPaper .versionPast h2 {margin-top:22px;font-size:var(--type-title);color:var(--ink)}
+.versionChapter {
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:24px auto;
+  border-bottom:1px solid var(--line);padding-bottom:12px
+}
+.versionChapter select {
+  flex:1;min-width:min(100%,136px);color:var(--ink);font-size:var(--type-ui);text-overflow:ellipsis;
+  border:1px solid var(--line);background-color:white;cursor:pointer
+}
+.versionChapter button {color:var(--ink);font-size:var(--type-hint);font-weight:400}
+.versionChapter button[aria-pressed=true] {background:var(--wash)}
+.versionCompare {display:grid;gap:30px}
+.versionCompare h3 {font:600 var(--type-section)/1.6 var(--paper-body);color:var(--ink);margin-bottom:14px}
+.versionCompare p {
+  font:400 var(--type-prose)/var(--reading-leading,1.85) var(--paper-body);letter-spacing:.02em;
+  white-space:pre-wrap;text-wrap:wrap;overflow-wrap:anywhere
+}
+.versionCompare mark {color:#8b4234;background:#fbebe3;text-decoration:line-through}
+.versionCompare section+section mark {color:var(--ink);background:#d8ecdf;text-decoration:underline;text-underline-offset:.18em}
+.versionCompare section+section {border-top:1px solid var(--line);padding-top:24px}
+.versionPaper .versionNote {padding-block:20px;color:var(--muted)}
+@container version (min-width:800px) {
+  .versionPaper:has(.versionCompare section+section) {width:min(1390px,100% - 96px)}
+  .versionCompare:has(section+section) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .versionCompare section+section {border-top:0;padding-top:0}
+}
+@container version (max-width:600px) {
+  .versionPaper {--type-prose:var(--type-lead)}
+}
+[data-reading-size="16"] .versionPaper {--type-prose:var(--type-fixed-lead)}
+[data-reading-size="18"] .versionPaper {--type-prose:var(--type-fixed-section)}
+[data-reading-size="22"] .versionPaper {--type-prose:var(--type-fixed-title)}
+@container version (max-width:400px) {
+  .versionPaper {width:calc(100% - 40px)}
+  .versionPaper .versionCommands button {padding-inline:10px;min-height:38px}
+  .versionPaper .versionCommands svg {display:none}
+  .versionPaper summary {min-height:42px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .versionPaper {animation:none}
+  .versionRow>svg:last-child,.versionPaper summary svg {transition:none}
+  .versionRow:hover>svg:last-child {transform:none}
+}

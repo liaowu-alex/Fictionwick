@@ -1,0 +1,37 @@
+/* The upper right remains a target for More. The lower right never moves
+   on hover, even when the reply and the menu are visible together. */
+.studio {--new-result:#087b60;--activity-quiet:#547469}
+.studio[data-writing-scene=night] {--new-result:#85e6d0;--activity-quiet:#b2ccdc}
+.deliveryDot,.railGroupToggle[data-unread]::before,.railLauncher[data-unread]::after {
+  width:6px;height:6px;display:inline-block;flex:none;border-radius:50%;
+  background:var(--new-result);box-shadow:0 0 0 3px color-mix(in srgb,var(--new-result) 14%,transparent);
+  vertical-align:middle;pointer-events:none
+}
+.railGroupToggle[data-unread]::before,.railLauncher[data-unread]::after {content:"";position:absolute}
+.railGroupToggle[data-unread],.railLauncher[data-unread] {position:relative}
+.railGroupToggle[data-unread]::before {right:38px}
+.railLauncher[data-unread]::after {top:3px;right:3px}
+.railBook .deliveryDot {position:absolute;right:15px;bottom:15px}
+.railBook:has(.deliveryDot) .projectLabel small {padding-right:22px}
+.shelf-entry .shelf-info h2 {gap:12px;align-items:center}
+.shelf-entry .shelf-info h2 button {min-width:0}
+.deliveryDot[data-delivery=running] {
+  width:9px;height:9px;border:1.5px solid var(--activity-quiet);border-top-color:transparent;
+  box-shadow:none;background:none
+}
+.railBook .deliveryDot[data-delivery=running] {right:13.5px;bottom:13.5px}
+@media (prefers-reduced-motion:no-preference) {
+  .deliveryDot[data-delivery=running] {animation:storyWorking 1.4s linear infinite}
+  .deliveryDot[data-arrived=true] {animation:storyArrival .38s cubic-bezier(.22,.75,.32,1)}
+  .deliveryDot[data-arrived=true]::after {
+    content:"";position:absolute;inset:0;border:1px solid var(--new-result);border-radius:50%;
+    animation:storyEcho .7s ease-out both
+  }
+  .shelf-info .deliveryDot {position:relative}
+  @keyframes storyWorking {to{transform:rotate(360deg)}}
+  @keyframes storyArrival {from{opacity:0;transform:scale(.45)} 64%{transform:scale(1.22)} to{transform:scale(1)}}
+  @keyframes storyEcho {from{opacity:.5;transform:scale(.8)} to{opacity:0;transform:scale(3.6)}}
+}
+@media (forced-colors:active) {
+  .deliveryDot[data-delivery=unread] {background:Highlight;forced-color-adjust:none}
+}

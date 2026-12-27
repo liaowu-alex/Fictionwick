@@ -1,0 +1,100 @@
+/* One surface on the right, shared by the index, a plan and its working copy. */
+.outcomePanel {
+  display:flex;flex-direction:column;width:100%;height:100%;min-height:0;
+  container:outcome / inline-size;background:#fff;color:#263630
+}
+.outcomeBar {
+  flex:none;display:flex;align-items:center;gap:8px;padding-inline:var(--inset,24px);
+  height:var(--header-h,clamp(58px,8.4dvh,82px));border-bottom:1px solid #e9eee9;
+  font-size:var(--type-ui);white-space:nowrap;color:var(--muted)
+}
+.outcomeBar>button {position:relative;height:100%;padding-inline:9px;font-weight:400}
+.outcomeBar>button:enabled:hover {background:none;color:var(--ink)}
+.outcomeBar>button:last-child {height:34px;min-height:34px}
+.outcomeBar>button:last-child:enabled:hover {background:var(--wash)}
+.outcomeBar .activeFileTab {color:var(--ink);font-weight:600}
+.activeFileTab::after {
+  content:"";height:2px;position:absolute;inset:auto 9px -1px;background:var(--ink)
+}
+.activeFileTab small {font-weight:400;color:var(--muted)}
+.outcomeBar .readingSize {margin-left:auto}
+.outcomeScroll {flex:1;scrollbar-gutter:auto;outline:0;box-shadow:none}
+.outcomePage {
+  width:min(680px,100% - 2 * clamp(24px,7cqi,64px));margin:auto;
+  min-height:100%;padding:clamp(22px,4.8dvh,60px) 0 50px;
+  display:flex;flex-direction:column;animation:outcomeIn .18s ease-out
+}
+.outcomePage [role=alert] {margin:0 0 12px;font-size:var(--type-hint)}
+.outcomePage button {font-weight:400}
+.outcomeTools {
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:var(--type-ui);color:#46695e
+}
+.outcomeTools>button:first-child {margin-left:-5px}
+.outcomeTools>button:not(.primary):last-child {margin-right:-5px}
+.outcomeTools h2 {font-size:var(--type-title);font-weight:600}
+.outcomeLibrary>input {margin:19px 0 4px;border-radius:10px}
+.outcomeLibrary .outcomeTools {margin-bottom:12px}
+.outcomeLibrary>.outcomeInfo {margin-top:24px}
+.outcomeBlank {max-width:23em;margin:clamp(40px,16dvh,148px) auto;text-align:center}
+.outcomeBlank>svg {color:#7b9c8a;width:40px;height:40px;margin-bottom:10px}
+.outcomeBlank h3 {font-size:var(--type-lead);margin-bottom:10px}
+.outcomeBlank p {color:var(--muted);line-height:1.9}
+.outcomeLibrary .outcomeFile {
+  display:flex;width:100%;gap:12px;align-items:center;justify-content:flex-start;
+  border-radius:0;text-align:left;border-bottom:1px solid #e7ede9;padding:19px 4px;
+  transition:background-color .14s ease-out
+}
+.outcomeFile>span {min-width:0;flex:1;display:grid;gap:6px}
+.outcomeFile b {font-weight:600;font-size:var(--type-lead);color:var(--ink)}
+.outcomeFile small {color:var(--muted);font-size:var(--type-caption)}
+.outcomeFile .cut:not(b) {font-size:var(--type-hint)}
+.outcomeFile>svg:first-child {width:22px;height:22px;color:#538373}
+.outcomeFile>svg:last-child {color:var(--muted);transition:transform .14s ease-out}
+.outcomeFile:hover>svg:last-child {transform:translateX(2px)}
+.outcomePage article {margin-top:clamp(20px,4dvh,46px);overflow-wrap:anywhere}
+.outcomePage article h2 {font:600 var(--type-chapter)/1.5 var(--paper-body);letter-spacing:.025em}
+.outcomePage .outcomeInfo {color:var(--muted);font-size:var(--type-hint);margin-top:10px;line-height:1.8}
+.outcomeActions {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 12px}
+.outcomeActions button {background:var(--wash);color:var(--ink);border-radius:var(--fw-control-radius);padding:6px 12px;font-size:var(--type-hint)}
+.outcomeActions button:hover:enabled {background:#dfebe2}
+.outcomeActions svg {width:15px;height:15px}
+.outcomeContents {
+  display:flex;gap:clamp(15px,4cqi,32px);align-items:center;
+  margin:24px auto 0;border-bottom:1px solid var(--line)
+}
+.outcomeContents button {font-size:var(--type-ui);color:var(--muted);padding:10px 0 13px;border-radius:0}
+.outcomeContents button[aria-pressed=true] {color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
+.outcomeContents button:enabled:hover {background:transparent;color:var(--ink)}
+.outcomeSections {animation:outcomeIn .18s ease-out}
+.outcomeSections section {margin-top:28px}
+.outcomeSections h3 {font:600 var(--type-lead)/1.65 var(--paper-body);margin-bottom:9px}
+.outcomeSections p,.outcomePage .outcomeText,.outcomeEdit textarea {
+  font:400 var(--type-prose)/1.85 var(--paper-body);letter-spacing:.02em;
+  white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:wrap
+}
+.outcomeSections p+p {margin-top:10px}
+.outcomeText {margin-top:28px}
+.outcomeEdit {flex:1;display:flex;flex-direction:column;gap:18px}
+.outcomeEdit .outcomeInfo {margin:0}
+.outcomeEdit input {font:600 var(--type-section)/1.6 var(--paper-body);color:var(--ink)}
+.outcomeEdit textarea {flex:1;min-height:200px;resize:vertical;scrollbar-width:thin}
+.outcomeEdit input,.outcomeEdit textarea {padding:12px 14px;border-radius:10px}
+@container outcome (max-width:600px) {
+  .outcomePage {--type-prose:var(--type-lead);--type-chapter:var(--type-title)}
+  .outcomeBar {padding-inline:14px;gap:5px}
+  .outcomeLibrary .outcomeFile {gap:8px}
+  .outcomePage article {margin-top:20px}
+}
+@container outcome (max-width:400px) {
+  .outcomePage {width:calc(100% - 40px)}
+  .outcomeBar {padding-inline:8px;gap:2px}
+  .outcomeContents {justify-content:space-between;gap:4px}
+  .outcomeLibrary .outcomeFile {padding-inline:1px}
+}
+@keyframes outcomeIn {from{opacity:0;transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce) {
+  .outcomePage,.outcomeSections {animation:none}
+  .outcomeFile>svg:last-child {transition:none}
+  .outcomeFile:hover>svg:last-child {transform:none}
+}

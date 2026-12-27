@@ -1,0 +1,84 @@
+/* Shared by the empty desk, the conversation and guest preview. */
+.startPaths,.deskTools {container:desk-input / inline-size}
+.startPaths {margin:18px auto 0;max-width:590px}
+.startPaths .pathLinks {display:flex;align-items:center;justify-content:center;gap:clamp(5px,2.1vw,34px)}
+.startPaths button {
+  gap:7px;color:#436156;font:400 var(--type-ui)/1.7 var(--paper-body);white-space:nowrap;
+  border-radius:12px;min-height:36px;padding-inline:10px
+}
+.pathLinks button svg {width:17px;height:17px;color:#427662}
+.pathLinks button:first-child svg {color:#b47a42}
+.pathLinks button:last-child svg {color:#b25f47}
+.pathLinks button[aria-expanded=true],.pathLinks button:hover:enabled {background:#edf4f0}
+.pathOptions {background:#ffffffee;border-radius:var(--fw-panel-radius);text-align:left;margin-top:10px;padding:14px;animation:deskChoice .18s ease-out}
+.pathOptions strong {display:block;padding:0 9px 6px;font-size:var(--type-ui);font-weight:600}
+.pathOptions button {white-space:normal;justify-content:space-between;width:100%;text-align:left;font-size:var(--type-hint)}
+.pathOptions button svg {width:16px;color:#668277}
+.studio .deskTools {display:flex;flex-direction:column}
+.studio .deskTools .writerTools {display:flex;align-items:center;gap:8px;margin-top:0;padding-top:7px;flex-wrap:nowrap}
+.studio .deskTools .writerTools button:not(.primary),.studio .deskTools .toolChoices button {
+  font:400 var(--type-caption)/1.65 var(--paper-body);color:#2c5247;
+  min-height:32px;border-radius:9px;gap:6px;padding:5px 7px;white-space:nowrap
+}
+.studio .deskTools .writerTools button:not(.primary) svg,.studio .deskTools .toolChoices svg {width:16px;height:16px;flex:none}
+.studio .deskTools .writerTools .addText {width:30px;flex:none;min-width:0;padding:0}
+.studio .deskTools .writerTools .addText:not(.primary) svg {width:19px;height:19px}
+.studio .deskTools .writerTools .scopeButton:not(.primary) {color:var(--muted);margin-left:auto}
+.studio .deskTools .writerTools .scopeButton:not(.primary) svg {width:15px;height:15px}
+.studio .deskTools .writerTools button:is([aria-expanded=true],:hover:enabled) {background:#edf4f0}
+.studio .deskTools .writerTools :is(.trialIdeasToggle,.modeChoice) svg:last-child {
+  width:13px;height:13px;transform:rotate(0);transition:transform .18s ease-out
+}
+.studio .deskTools .writerTools :is(.trialIdeasToggle,.modeChoice)[aria-expanded=true] svg:last-child,
+.studio .deskTools[data-initial=false] .writerTools :is(.trialIdeasToggle,.modeChoice) svg:last-child {transform:rotate(180deg)}
+.studio .deskTools[data-initial=false] .writerTools :is(.trialIdeasToggle,.modeChoice)[aria-expanded=true] svg:last-child {transform:rotate(0)}
+.studio .deskTools .writerTools .primary {
+  padding:0;flex:none;min-width:34px;width:36px;min-height:36px;height:36px;border-radius:50%;
+  color:white;background:var(--ink);transition:background .18s ease-out,transform .12s ease-out
+}
+.studio .deskTools .writerTools .primary:disabled {background:#e9efed;color:#758780;opacity:1}
+.studio .deskTools .writerTools .primary:hover:enabled {background:#236052}
+.studio .deskTools .writerTools .primary:active:enabled {transform:scale(.94);transition-duration:80ms}
+.studio .deskTools .writerTools .primary svg {width:20px;height:20px;transition:translate .16s ease-out}
+.studio .deskTools .writerTools .primary:hover:enabled svg {translate:0 -2px}
+.studio .deskTools .toolChoices {
+  display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);
+  margin:10px 0 0;padding:9px 0 0;max-height:min(28dvh,224px);background:none;text-align:left;
+  animation:deskChoice .18s ease-out;transform-origin:top;scrollbar-gutter:auto
+}
+.deskTools[data-initial=false] .toolChoices {order:-1;transform-origin:bottom}
+.studio .deskTools .toolChoices button {width:100%;text-align:left;justify-content:flex-start;white-space:normal;padding:7px 10px}
+.studio .deskTools .toolChoices button:is(:hover,[aria-pressed=true]) {background:#edf4f0}
+.studio .deskTools .toolChoices button :is(svg:last-child,small) {margin-left:auto}
+.studio .deskTools .toolChoices[data-tool="add"] button > svg:first-child {margin-left:0}
+.studio .deskTools .toolChoices small {
+  display:block;font-size:var(--type-caption);line-height:1.65;color:var(--muted);margin:5px 8px 0
+}
+.studio .deskTools .toolChoices small[role=alert] {color:var(--red)}
+[data-guide=true] .trialIdeasToggle svg:first-child {animation:deskGuide .42s ease-out}
+@keyframes deskChoice {from {opacity:0;transform:scaleY(.96)}}
+@keyframes deskGuide {25%{transform:rotate(-11deg)}65%{transform:rotate(8deg)}}
+@container desk-input (max-width:474px) {
+  .studio .deskTools .writerTools {gap:4px}
+  .studio .deskTools .writerTools button:not(.primary) {padding-inline:4px;gap:4px}
+  .studio .deskTools .scopeButton span {display:none}
+  .startPaths .pathLinks {gap:4px}
+  .startPaths .pathLinks button {font-size:var(--type-hint);padding:4px 6px;gap:4px}
+}
+@container desk-input (max-width:364px) {
+  .studio .deskTools .writerTools button:is(.trialIdeasToggle,.modeChoice) svg:first-child {display:none}
+  .startPaths .pathLinks button {font-size:var(--type-caption);padding-inline:4px}
+  .startPaths .pathLinks button svg {width:15px;height:15px}
+}
+@container desk-input (max-width:285px) {
+  .studio .deskTools .writerTools {gap:2px}
+  .studio .deskTools .writerTools button:not(.primary) {padding-inline:2px;gap:2px}
+  .studio .deskTools .writerTools .addText {width:23px}
+  .startPaths .pathLinks button svg {display:none}
+}
+@media(max-height:565px) {
+  .startPaths {margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .deskTools *,.pathOptions {transition:none!important;animation:none!important}
+}

@@ -1,0 +1,487 @@
+@font-face {
+  font-family: "Valley Note";
+  src: url('../../assets/ValleyNote.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+.fwHome,.fwSample {
+  --paper:#fcfaf5;
+  height:100dvh; color:#20392f; background:var(--paper); scrollbar-gutter:auto
+}
+.fwHome {
+  --edge-limit:max(4.5vw, (100vw - 640px) / 2);
+  --air:clamp(15px,3.8dvh,50px);
+  height:var(--writing-height,100dvh)
+}
+.fwHome button,.fwSample button {font-weight:400; min-height:42px; padding:0; border-radius:4px}
+.fwHome button:enabled:hover,.fwSample button:enabled:hover {background:transparent; color:#9f402a}
+.fwValley {
+  position:relative;display:flex;flex-direction:column;
+  min-height:100%;padding-block:max(env(safe-area-inset-top),var(--air) + var(--mast-shift,0px)) max(env(safe-area-inset-bottom),1.55dvh);
+}
+.fwMast,.fwFoot {
+  margin-left:max(env(safe-area-inset-left),14px,min(var(--left-gap,4.5vw),var(--edge-limit)));
+  margin-right:max(env(safe-area-inset-right),14px,min(var(--right-gap,4.5vw),var(--edge-limit)))
+}
+.fwScene {position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+/* The build preloads just the selected preview. Match the full picture's
+   crop before React mounts and until the original is ready for the canvas. */
+html[data-scene] #root:empty::before {
+  content:"";position:fixed;inset:0;
+  background:var(--coast-preview) 63% bottom / max(100%,150dvh) 100% no-repeat
+}
+.fwScene picture {
+  display:block;position:absolute;bottom:0;left:63%;transform:translateX(-63%);
+  width:max(100%,150dvh);height:100%
+}
+.fwScene :is(img,canvas) {width:100%;height:100%;position:absolute;inset:0;user-select:none}
+.fwScene::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#fcfbf8de,#fcfbf89c 17%,#fcfbf800 33%,transparent 71%,#071e1c31 85%,#071c19ac)
+}
+@media (max-aspect-ratio:1/1) {
+  html[data-scene] #root:empty::before {background-size:100% 121%}
+  .fwScene picture {width:100%;height:121%;left:0;transform:none}
+}
+.fwMast,.sampleTop {display:flex;justify-content:space-between;align-items:center}
+.fwMast {position:relative;z-index:3;align-items:flex-start;gap:30px;flex:none;margin-bottom:auto}
+.fwIdentity {flex:none}
+.fwSignature {width:clamp(157px,13.5vw,222px);height:auto;display:block;margin-left:-.2vw}
+.fwIdentity h1 {
+  color:#1b392f;white-space:nowrap;margin:clamp(10px,1.7dvh,20px) 0 0;
+  font:400 clamp(31px,2.88vw,48px)/1.2 "Valley Note","Kaiti SC",cursive;
+  letter-spacing:.044em;-webkit-text-stroke:.006em
+}
+.fwIdentity :is(.fwComma,.fwStop) {
+  display:inline-block;position:relative;width:.51em;left:-.23em;top:.24em;
+  letter-spacing:0
+}
+.fwHome:lang(en) .fwIdentity {flex-shrink:1}
+.fwHome:lang(en) .fwLinks {flex-shrink:0;max-width:calc(100% - 170px)}
+.fwHome:lang(en) .fwColumns {gap:clamp(16px,2.5vw,64px)}
+.fwHome:lang(en) .fwGroup h2 {letter-spacing:0;max-width:100%}
+.fwHome:lang(en) .fwIdeaTools small {min-width:0}
+.fwHome:lang(en) :is(.fwMast,.fwAssist,.fwSheet) .cut {display:block;max-width:100%}
+.fwHome:lang(en) .fwIdentity h1 {
+  font-family:"Bradley Hand","Segoe Print","Snell Roundhand",cursive;
+  letter-spacing:0;-webkit-text-stroke:0
+}
+.fwLinks {display:flex;align-items:flex-start;gap:clamp(14px,1.65vw,32px)}
+.fwColumns {display:flex;align-items:flex-start;gap:clamp(22px,3.5vw,86px)}
+.fwGroup {display:flex;flex-direction:column;align-items:flex-start}
+.fwGroup h2 {font-size:var(--type-ui);letter-spacing:.08em;font-weight:600;color:#16392e;margin-bottom:8px}
+.fwLinks button {min-height:clamp(30px,4.2dvh,40px);color:#45534a;font-size:var(--type-ui);letter-spacing:.035em;white-space:nowrap;gap:4px}
+.fwLinks .fwMenu {display:none}
+.fwHome .fwLinks :is(.fwEnter,.fwLanguage) {
+  flex:none;min-height:36px;min-width:36px;padding:0;letter-spacing:0;
+  color:var(--ink);font-size:var(--type-ui);font-weight:500;background:transparent;border:0;box-shadow:none
+}
+.fwHome .fwLinks :is(.fwEnter,.fwLanguage,.writerEntry):hover:enabled {
+  color:#9f402a;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px
+}
+.fwEnter span:nth-child(2) {display:none}
+.fwResume svg {width:15px;height:15px;flex:none}
+.fwResume .cut {max-width:8em}
+.fwStart[data-state=closed] {visibility:hidden;pointer-events:none}
+.fwStart[data-state=waking] {opacity:0;pointer-events:none}
+.fwHome .fwBegin {
+  color:#fffef6;text-shadow:0 1px 5px #172919,0 1px 12px #172919,0 0 20px #111e12;
+  position:absolute;left:50%;bottom:clamp(78px,13.3dvh,180px);transform:translateX(-50%);
+  font-size:var(--type-ui);letter-spacing:.095em;gap:9px;padding-inline:10px;white-space:nowrap
+}
+.fwBegin svg {width:18px;height:18px}
+.fwHome .fwBegin:hover:enabled,.fwHome .fwBegin:focus-visible {color:white;outline-color:#fff}
+.fwHome .fwBegin:hover:enabled {text-decoration:underline;text-underline-offset:6px}
+.fwHome:lang(en) :is(.fwGroup button,.fwBegin,.fwAssist button,.fwAssist small,.fwLine textarea,.fwFoot button,.fwFoot a) {letter-spacing:0}
+.fwSample:lang(en) .sampleProse {letter-spacing:normal;line-height:1.85}
+
+/* Keep the foreground in normal flow so that multi-line edits can grow upwards. */
+.fwStart {
+  position:relative;align-self:center;flex:none;width:min(100% - max(32px,9vw),clamp(570px,48vw,750px));
+  padding:clamp(15px,2.2dvh,23px) 18px 13px 24px;
+  color:var(--glass-ink);
+  margin-top:24px;margin-bottom:max(-1dvh,min(var(--card-lift,0px),12dvh))
+}
+/* The sign-in dialog is portalled next to the home page. Both surfaces
+   take their colour from the same glass over different parts of the painting. */
+.fwHome,.homeAuth {
+  --glass-radius:24px;
+  /* The landscape provides all hue. Day scenes differ in white opacity,
+     while the moonlit glass darkens the same refracted view. */
+  --glass-left:#ffffff96;--glass-middle:#ffffff8a;--glass-right:#ffffff7d;
+  --glass-solid:#e4e4e4;--glass-menu:#ffffff45;
+  --glass-ink:#1c1c1c;--glass-muted:#353535;--glass-accent:#090909;
+  --glass-field:#ffffff54;--glass-active:#ffffff87;
+  --glass-filter:blur(8px) contrast(.80) brightness(1.08);
+  --glass-shadow:none;--glass-scheme:light
+}
+:is(.fwHome,.homeAuth)[data-mood=clear] {
+  --glass-left:#ffffffa6;--glass-middle:#ffffff99;--glass-right:#ffffff8c;
+  --glass-solid:#f1f1f1
+}
+:is(.fwHome,.homeAuth)[data-mood=night] {
+  --glass-left:#1515158f;--glass-middle:#15151575;--glass-right:#15151566;
+  --glass-solid:#242424;--glass-menu:#10101050;
+  --glass-ink:#fafafa;--glass-muted:#e6e6e6;--glass-accent:#fff;
+  --glass-field:#0808083d;--glass-active:#08080855;
+  --glass-filter:blur(8px) brightness(.84);
+  --glass-shadow:0 1px 4px #0000004d;--glass-scheme:dark
+}
+.fwStart,.homeGlass {
+  border-radius:var(--glass-radius);
+  border:1px solid rgb(255 255 255 / var(--rim,18%));
+  background:var(--glass-solid);
+  box-shadow:inset 0 1px 0 #fff2,0 10px 36px #0000002b;
+  transition:box-shadow .18s ease-out,border-color .18s ease-out,background-color .2s ease-out
+}
+@media (min-resolution:2dppx) { .fwStart,.homeGlass {border-width:.5px} }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not (prefers-reduced-transparency:reduce) {
+    .fwStart,.homeGlass {
+      background:
+        linear-gradient(113deg,#ffffff10,transparent 26% 76%,#ffffff14),
+        linear-gradient(100deg,var(--glass-left),var(--glass-middle) 65%,var(--glass-right));
+      -webkit-backdrop-filter:var(--glass-filter);
+      backdrop-filter:var(--glass-filter)
+    }
+    .fwStart:has(.fwExtend:not([inert])) {background-color:var(--glass-menu)}
+  }
+}
+.fwStart:focus-within,.homeAuthCard:focus-within .homeGlass {
+  border-color:rgb(255 255 255 / calc(var(--rim,18%) * 1.6));
+  box-shadow:inset 0 1px 0 #fff3,0 0 0 3px #ffffff0f,0 12px 40px #00000038
+}
+.fwStart .fwLine {--suggestion:color-mix(in srgb,var(--glass-muted) 77%,transparent)}
+.fwStart .fwLine .ghostText {text-shadow:var(--glass-shadow)}
+.fwStart .ghostText button.ghostAccept:hover:enabled {color:var(--glass-ink)}
+.fwLine textarea,.fwLine textarea:focus,.fwHome .fwLine textarea:focus-visible {
+  padding:0 5px 0 0;margin:0;line-height:1.7;font-size:var(--type-opening);font-weight:400;
+  display:block;max-height:min(19dvh,170px,calc(var(--writing-height,100dvh) * .25));resize:none;color:var(--glass-ink);
+  border:0;background:transparent;border-radius:0;outline:none;box-shadow:none;
+  letter-spacing:.045em;text-shadow:var(--glass-shadow);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 40%,transparent) transparent
+}
+.fwLine textarea::placeholder{font-size:var(--type-hint);font-weight:400;color:var(--glass-muted);opacity:1;letter-spacing:.02em}
+.fwAssist {
+  display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  align-items:center;column-gap:18px;margin-top:clamp(10px,1.85dvh,20px)
+}
+.fwMode {display:contents}
+.fwMode>button {grid-area:2/1}
+.fwIdeas {grid-area:2/2}
+.fwAssist .fwSend {grid-area:2/3}
+.fwAssist :is(button,small) {font-size:var(--type-caption);letter-spacing:.015em}
+.fwAssist button {gap:4px}
+.fwAssist svg {width:17px;height:17px}
+.fwAssist [aria-expanded] svg:first-child,.fwAssist .fwModes svg {width:14px;height:14px}
+.fwAssist .fwSend {
+  --send-size:34px;position:relative;width:var(--send-size);height:var(--send-size);min-width:0;min-height:0;
+  flex:none;border-radius:50%;margin-left:auto;
+  color:#252525;background:#fff;box-shadow:0 3px 10px #00000026;
+  transition:color .18s ease-out,background-color .18s ease-out,box-shadow .18s ease-out,transform .12s ease-out
+}
+/* Keep the surrounding glass clickable as the visible disk gets smaller. */
+.fwAssist .fwSend::before {content:"";position:absolute;inset:-4px}
+.fwAssist .fwSend svg {width:18px;height:18px;transition:transform .16s ease-out}
+.fwAssist .fwSend:disabled {
+  opacity:1;cursor:not-allowed;color:color-mix(in srgb,var(--glass-muted) 63%,transparent);background:color-mix(in srgb,var(--glass-ink) 12%,transparent);
+  box-shadow:inset 0 0 0 1px #ffffff33
+}
+.fwAssist .fwSend[aria-busy=true] {cursor:progress;color:white;background:#262626bc;box-shadow:inset 0 0 0 1px #ffffff59}
+.fwSending {animation:fwSending .85s linear infinite}
+@keyframes fwSending {to {transform:rotate(1turn)}}
+@media (hover:hover) {
+  .fwHome .fwAssist .fwSend:enabled:hover {color:#131313;background:#fff;box-shadow:0 0 0 4px #fff3}
+  .fwSend:enabled:hover svg {transform:translateY(-2px)}
+}
+.fwHome .fwAssist .fwSend:enabled:active {transform:scale(.94);transition-duration:80ms}
+.fwHome .fwAssist .fwSend:enabled:active svg {transform:none}
+.fwStart[data-send=guide] .fwIdeas svg:first-child {color:var(--glass-accent);animation:fwIdeaCue .42s ease-out}
+@keyframes fwIdeaCue {42% {transform:translateY(-2px) rotate(-10deg);filter:drop-shadow(0 0 4px #ffffffa6)}}
+.fwStart[data-send=retry] .fwSend {background:#efefef}
+.fwStart [role=status]{font-size:var(--type-hint);margin:9px 0 0;color:var(--glass-ink)}
+/* The tools share the card's glass. Their first grid row grows into the
+   space above the controls, so the button and footer stay under the pointer. */
+.fwAssist [aria-expanded] svg:last-child {width:12px;height:12px;transition:transform .2s ease-out}
+.fwAssist [aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.fwExtend {
+  grid-area:1/1/2/-1;align-self:end;min-width:0;
+  display:grid;grid-template-rows:1fr;opacity:1;
+  transition:grid-template-rows .23s ease-out,opacity .17s ease-out,visibility 0s;
+}
+.fwExtend[inert] {
+  grid-template-rows:0fr;visibility:hidden;opacity:0;pointer-events:none;
+  transition:grid-template-rows .18s ease-out,opacity .12s ease-out,visibility 0s .18s
+}
+.fwClip {overflow:hidden;min-height:0}
+.fwIdeaPanel {grid-column:2/-1}
+.fwModes,.fwIdeaList {
+  max-height:min(36dvh,265px);overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 40%,transparent) transparent;
+  padding:4px 0;border-block:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  text-shadow:var(--glass-shadow)
+}
+.fwModes {width:min(175px,100%)}
+.fwHome .fwModes button {
+  width:100%;justify-content:space-between;padding:0 10px;min-height:40px;
+  border-radius:10px
+}
+.fwModes [aria-pressed=true] {background:color-mix(in srgb,currentColor 12%,transparent)}
+.fwHome .fwExtend button:hover:enabled {background:color-mix(in srgb,currentColor 10%,transparent);color:var(--glass-ink)}
+.fwHome .fwExtend button:focus-visible {outline-offset:-3px}
+.fwIdeaTools {display:flex;align-items:center;gap:8px}
+.fwIdeaTools small {margin-right:auto;color:var(--glass-muted)}
+.fwHome .fwIdeaTools button {flex:none;min-height:34px;padding:0 5px}
+.fwHome .fwIdeaTools svg {width:15px;height:15px}
+.fwHome .fwIdeaList .fwPrompt {padding:1px 0;gap:3px;border:0}
+.fwHome .fwIdeaList .fwPrompt button {line-height:1.6;min-height:39px;border-radius:9px;color:inherit}
+.fwHome .fwIdeaList .fwPrompt button:first-child {padding:6px 7px}
+.fwHome .fwIdeaList .fwPrompt button:last-child {width:38px}
+.fwHome .fwIdeaList .fwPrompt button[aria-pressed=true] {color:var(--glass-accent)}
+.fwFoot {
+  position:relative;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:25px;margin-top:clamp(10px,3.35dvh,46px);
+  color:#fffef4;text-shadow:0 1px 6px #111e1699
+}
+.fwFoot :is(small,button,a) {font-size:var(--type-caption);letter-spacing:.04em;opacity:.95}
+.fwFoot > a {
+  display:inline-flex;align-items:center;min-height:42px;line-height:1.4;border-radius:4px;
+  color:inherit;text-decoration:none;touch-action:manipulation
+}
+@media (prefers-reduced-motion:no-preference) {
+  .fwFoot > a {transition:var(--fw-control-transition),transform 220ms var(--fw-ease)}
+  .fwFoot > a:active {transform:scale(.98);transition-duration:90ms}
+}
+.fwFoot small {margin-right:auto}
+.fwScene+.fwFoot {margin-top:auto}
+.fwFoot .fwWide {width:42px;margin-inline:-12px}
+.fwWide svg {width:18px;height:18px}
+.fwAdjust {
+  position:fixed;inset:45% max(14px,2vw) auto auto;transform:translateY(-50%);margin:0;
+  width:min(324px,100vw - 28px);max-height:calc(100dvh - 32px);overflow:auto;
+  padding:8px 18px 6px;border-radius:18px;border:1px solid #fff9;color:var(--ink);
+  background:#fffef8f2;backdrop-filter:blur(16px);box-shadow:0 12px 50px #11241a38;font-size:var(--type-hint)
+}
+.fwAdjust label {display:grid;grid-template-columns:70px 1fr 48px;gap:8px;align-items:center;min-height:35px}
+.fwAdjust label span {text-align:right;font-size:var(--type-caption)}
+.fwAdjust input[type=range] {cursor:pointer;margin:0;border:0;padding:0;background:transparent;min-width:0;height:24px}
+.fwAdjust .spread {flex-wrap:nowrap}
+.fwAdjust .spread:last-of-type {border-top:1px solid #16392e1a;margin-top:9px;gap:13px}
+.fwAdjust small {margin-right:auto;color:#597169}
+.fwAdjust p {font-size:var(--type-caption);user-select:all;padding-bottom:10px}
+.fwHome .fwAdjust button {font-size:var(--type-caption)}
+.fwAdjust .spread:first-child button {margin-right:-7px}
+@media (max-width:760px) {
+  .fwFoot .fwTune span {display:none}
+  .fwFoot .fwTune {margin-inline:-4px}
+}
+@media (max-width:460px) {
+  .fwFoot:has(.fwTune) .fwAboutName {display:none}
+  .fwFoot:has(.fwTune) {gap:2.5vw}
+}
+@media (max-height:560px) {
+  .fwAdjust {top:50%}
+}
+.fwHome .fwFoot :is(button,a):focus-visible {outline-color:#fff}
+.fwHome .fwStart button:focus-visible {outline-color:var(--glass-ink)}
+.fwHome .fwFoot :is(button:enabled,a):hover {color:#fff;text-shadow:0 0 6px #fff6;text-decoration:underline;text-underline-offset:4px}
+.fwHome .fwAssist :is(.fwIdeas,.fwMode>button):enabled:hover {color:var(--glass-ink);text-decoration:underline;text-underline-offset:4px}
+.fwNotes {padding-bottom:12px}
+.fwNotes h3 {margin-top:21px;font-weight:600;font-size:var(--type-body)}
+.fwNotes p {font-size:var(--type-body);line-height:1.95;margin-top:15px;color:#45584e}
+.fwNotes h3+p {margin-top:4px}
+.fwSheet{background:var(--paper);color:#143c36;padding:0;border:0;border-radius:16px;width:min(92vw,525px);max-height:82dvh;box-shadow:0 20px 80px #11241a30}
+.fwSheet::backdrop{background:#1022194d;backdrop-filter:blur(4px)}
+.fwSheet>div{padding:20px clamp(18px,4vw,32px)}
+.fwSheet h2 {font-size:var(--type-title)}
+.fwSheet small{color:#616f64}
+.fwPrompt{display:flex;align-items:center;gap:16px;border-bottom:1px solid #213f3020;padding:14px 0}
+.fwPrompt button:first-child {text-align:left;flex:1;justify-content:flex-start;line-height:1.8}
+.fwSheet .fwPrompt button:first-child {font-size:var(--type-ui)}
+.fwPrompt button:last-child {color:#9f402a}
+.fwEmpty {margin:26px 0;line-height:1.8}
+.fwSheet .spread:last-child{margin-top:11px}
+.fwSheet .fwDiscard{color:var(--red)}
+.fwSample {background:#fffefb}
+.sampleTop{padding:20px 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1;background:#fffefb}
+.sampleTop img{width:139px; position:absolute; left:50%; transform:translateX(-50%)}
+.sampleStart{color:#9f402a}
+.fwSample article {max-width:714px; margin:auto; padding:clamp(32px,6vh,76px) 26px 88px}
+.fwSample article>small {color:#8d5542;letter-spacing:.12em}
+.fwSample h1 {font:550 var(--type-page)/1.45 var(--paper-body);letter-spacing:.05em;margin:9px 0 19px}
+.sampleTabs,.samplePager,.sampleChap{display:flex;align-items:center;justify-content:space-between}
+.sampleTabs {justify-content:start;gap:30px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.sampleTabs button{border-radius:0;color:var(--muted);border-bottom:2px solid transparent;min-height:48px}
+.sampleTabs button[aria-pressed=true]{color:#143c36;border-color:currentColor;font-weight:600}
+.sampleProse{font-size:var(--type-prose);line-height:2.08;color:#212e26;letter-spacing:.025em;padding:25px 0}
+.sampleChap select {color:#345146;font:inherit;background:transparent;border:1px solid var(--line);border-radius:7px;padding:9px}
+.sampleProse p{margin-bottom:16px}
+.sampleProse mark {background:#e2efe2;color:inherit}
+.samplePager {border-top:1px solid var(--line);padding:16px 0}
+.sampleProcess{list-style:none;padding:0;margin:42px 0}
+.sampleProcess li{position:relative;padding:0 0 36px 38px;border-left:1px solid var(--line);margin-left:14px}
+.sampleProcess li:last-child {border:0}
+.sampleProcess li>span {position:absolute;left:-16px;top:-2px;display:grid;place-items:center;background:#e6efe9;border-radius:100%;width:32px;height:32px;font-size:var(--type-caption)}
+.sampleProcess p{margin-top:7px;color:#526159;font-size:var(--type-body);line-height:1.9}
+.sampleProcess summary {margin:12px 0;cursor:pointer; color:#a63e2d; font-weight:500}
+.sampleEdit {padding:20px 24px 10px;background:#f2f6f2;border-radius:10px}
+.sampleEdit small{color:#69756c}
+.sampleEdit p {margin:5px 0 14px;color:#19362a}
+/* The sample is reached from both the author rail and the home navigation. */
+html[data-scene=night] .fwSample {
+  color-scheme:dark;--line:var(--night-line);--muted:var(--night-muted);
+  background:var(--night-paper);color:var(--night-ink);scrollbar-color:#4b6783 transparent;
+  & .sampleTop {background:var(--night-paper)}
+  & .sampleTop img {filter:brightness(0) invert(.94)}
+  & :is(.sampleStart,article>small,.sampleProcess summary,button:enabled:hover) {color:var(--night-warm)}
+  & .sampleTabs button[aria-pressed=true] {color:var(--night-accent)}
+  & :is(.sampleProse,.sampleProcess p,.sampleChap select) {color:var(--night-text)}
+  & .sampleChap select {background-color:var(--night-surface)}
+  & :is(.sampleEdit,.sampleProcess li>span,.sampleProse mark) {background:var(--night-selected)}
+  & .sampleEdit small {color:var(--muted)}
+  & .accent {color:var(--night-accent)}
+}
+@media (max-width:1080px) {
+  .fwColumns {gap:3.35vw}
+  .fwIdentity h1 {font-size:clamp(27px,3.15vw,34px)}
+}
+@media (min-width:761px) and (max-width:1090px) {
+  .fwHome .fwMast {gap:12px}
+  .fwHome:lang(en) .fwMast .fwColumns {gap:1.85vw}
+  .fwMast .fwLinks {gap:10px}
+  .fwMast .fwLinks .fwColumns {gap:1.8vw}
+  .fwResume .cut {max-width:5em}
+}
+@media (min-width:761px) {
+  /* Align the centres of the three actions with the heading row. */
+  .fwHome .fwLinks {max-width:calc(100% - 170px);padding-top:clamp(0px,1.8dvh - 8px,17px)}
+  .fwGroup h2 {display:flex;align-items:center;height:36px;margin-bottom:0}
+  .fwHome .fwLinks .writerEntry {min-height:36px;min-width:36px;border-radius:4px;letter-spacing:0}
+  .fwHome .fwLinks .writerGuest {display:none}
+  .fwHome .fwLinks .writerLabel {display:block}
+  .fwColumns,.fwGroup,.fwIdentity {min-width:0}
+  .fwGroup button {max-width:100%}
+  .fwHome .fwGroup button .cut {min-width:0}
+  .fwIdentity {flex-shrink:1}
+  .fwIdentity h1 {overflow:hidden;text-overflow:ellipsis;padding-bottom:.25em}
+}
+@media (max-width:940px) {
+  .fwEnter span:first-child {display:none}
+  .fwEnter span:nth-child(2) {display:block}
+}
+@media (max-width:760px) {
+  .fwHome {--edge-limit:10vw;--air:23px}
+  .fwHome .fwMast {gap:0}
+  .fwSignature {width:147px}
+  .fwIdentity h1 {font-size:clamp(26px,7.7vw,37px);margin-top:16px}
+  .fwLinks {position:absolute;right:0;top:4px;align-items:center;gap:10px}
+  .fwLinks .fwLanguage {order:-1}
+  .fwLinks .fwEnter {order:-2}
+  .fwHome .fwLinks :is(.fwEnter,.fwLanguage) {min-height:44px;min-width:40px}
+  .fwLinks .fwMenu {display:flex;width:44px;min-height:44px;margin-right:-9px}
+  .fwLinks .fwMenu svg {width:23px;height:23px}
+  .fwColumns {display:none}
+  .fwColumns.isOpen {
+    position:absolute;top:100%;right:-5px;display:flex;flex-direction:column;
+    gap:16px;width:min(290px,89vw);max-height:calc(100dvh - 105px);overflow:auto;
+    padding:22px 24px;border-radius:12px;background:#fffefa;box-shadow:0 8px 42px #143c362b,0 0 0 1px #143c360b
+  }
+  .fwGroup {width:100%;flex:none}
+  .fwGroup+.fwGroup {border-top:1px solid #e5e9e4;padding-top:17px}
+  .fwGroup h2 {font-size:var(--type-caption);font-weight:500;letter-spacing:.1em;color:#63786c;margin-bottom:4px}
+  .fwGroup button {width:100%;justify-content:space-between;min-height:40px;font-size:var(--type-ui);color:var(--ink)}
+  .fwResume .cut {max-width:100%}
+  .fwHome,.homeAuth {--glass-radius:21px}
+  .fwStart {padding:16px 13px 10px 18px}
+  .fwAssist {column-gap:14px;margin-top:14px}
+  .fwIdeaPanel {grid-column:1/-1}
+  .fwAssist .fwSend {--send-size:32px}
+  .fwAssist .fwSend svg {width:16px;height:16px}
+  .fwFoot {gap:4vw;margin-top:max(12px,2.5dvh)}
+  .fwFoot :is(small,button,a) {letter-spacing:0}
+  .fwFoot .fwWide {margin-inline:-8px;width:36px}
+  .sampleTop{padding:15px 5vw}.sampleTop img{width:104px}
+  .sampleTop button{font-size:var(--type-hint);gap:3px}
+  .fwSample article{padding-inline:6vw}
+}
+@media (max-width:430px) {
+  .fwHome .fwLinks,.fwHome:lang(en) .fwLinks {gap:5px;max-width:none}
+}
+@media (max-width:380px) {
+  .sampleTop img{width:88px}
+  .fwSample:lang(en) .sampleTop img {width:76px}
+  .fwHome:lang(en) .fwAssist {column-gap:8px}
+  .fwHome:lang(en) .fwAssist button {gap:3px}
+  .fwMast .fwSignature{width:135px}
+  .fwFoot {gap:11px}
+  .fwFoot .fwAboutName {display:none}
+  .fwAssist {column-gap:12px}
+  .fwStart {padding-inline:13px}
+}
+@media (max-width:350px) {
+  .fwMast .fwSignature {width:119px}
+}
+/* Leave space for a full draft above the footer. */
+@media (max-height:720px) {
+  .fwIdeaList {max-height:26dvh}
+}
+@media (max-height:640px) {
+  .fwHome {--air:max(env(safe-area-inset-top),14px)}
+  .fwHome,.homeAuth {--glass-radius:18px}
+  .fwStart {padding-block:11px 7px;margin-top:10px}
+  .fwAssist {margin-top:6px}
+  .fwFoot {margin-top:7px}
+  .fwValley {padding-bottom:max(env(safe-area-inset-bottom),3px)}
+}
+@media (max-height:510px) and (orientation:landscape) {
+  .fwHome {--air:10px}
+  .fwSignature,.fwMast .fwSignature {width:118px}
+  .fwIdentity h1 {font-size:clamp(21px,2.9vw,26px);margin-top:6px}
+  .fwHome .fwBegin {bottom:15dvh}
+  .fwScene::after {background:linear-gradient(#fcfbf8e0,#fcfbf8ab 21%,transparent 39%,transparent 64%,#071c19ab)}
+  .fwGroup h2 {font-size:var(--type-caption);margin-bottom:3px}
+  .fwColumns:not(.isOpen) .fwGroup h2 {margin-bottom:0}
+  .fwColumns:not(.isOpen) .fwGroup button {min-height:25px;font-size:var(--type-caption)}
+  .fwHome,.homeAuth {--glass-radius:16px}
+  .fwStart {width:min(88%,505px);padding:7px 10px 7px 16px;margin-bottom:0}
+  .fwLine textarea,.fwHome .fwLine textarea:focus {max-height:52px;line-height:1.45}
+  .fwModes,.fwIdeaList {max-height:clamp(76px,100dvh - 244px,120px);padding-block:1px}
+  .fwHome .fwModes button {min-height:36px}
+  .fwHome .fwIdeaTools button {min-height:28px}
+  .fwHome .fwIdeaList .fwPrompt button {min-height:36px}
+  .fwHome .fwIdeaList .fwPrompt button:first-child {padding-block:3px}
+  .fwAssist {margin-top:1px}
+  .fwAssist button {min-height:34px}
+  .fwAssist .fwSend {--send-size:30px}
+  .fwAssist .fwSend::before {inset:-2px}
+  .fwAssist .fwSend svg {width:16px;height:16px}
+  .fwStart [role=status] {margin:3px 0;font-size:var(--type-caption)}
+  .fwFoot {margin-top:1px}
+  .fwFoot :is(button,a) {min-height:32px}
+}
+
+
+/* The sea can change light without remounting the title, forms or draft. */
+.fwScene picture + picture {z-index:-1}
+.fwScene .fwNextSky {opacity:0}
+.fwScene .fwNewSky {animation:fwSky .74s ease both}
+@keyframes fwSky {from {opacity:0} to {opacity:1}}
+.fwHome[data-mood=monet] .fwScene::after {
+  background:linear-gradient(#fffbf39e,#fff9ed61 16%,transparent 31%,transparent 70%,#04142644 86%,#081929bc)
+}
+.fwHome[data-mood=night] {background:#0b1430}
+.fwHome[data-mood=night] .fwScene::after {
+  background:linear-gradient(#05092285,#0916304a 17%,transparent 29%,transparent 75%,#030f2899)
+}
+.fwHome[data-mood=night] .fwIdentity h1,
+.fwHome[data-mood=night] .fwLinks :is(.fwMenu,.fwLanguage,.fwEnter),
+.fwHome[data-mood=night] .fwColumns:not(.isOpen) :is(h2,button) {
+  color:#fff8e6;text-shadow:0 1px 6px #09102aa1;outline-color:#ffe6b7
+}
+.fwHome[data-mood=night] .fwColumns:not(.isOpen) .writerGuest {
+  color:#fffae9;background:#bacdef14;border-color:#fdf2df62
+}
+.fwHome[data-mood=night] .fwSignature svg>use:last-of-type {filter:brightness(0) invert(1) sepia(.14)}
+.fwHome[data-mood=night] .fwSignature svg {fill:#fffae8}
+.fwHome[data-mood=night] .fwSignature svg>use:first-of-type:not(:last-of-type),
+.fwHome[data-mood=night] .fwArrival {filter:brightness(1.45) drop-shadow(0 0 4px #b5e5f040)}
+.fwHome[data-mood=night] .fwLinks :is(.fwEnter,.fwLanguage):hover:enabled,
+.fwHome[data-mood=night] .fwColumns:not(.isOpen) button:hover:enabled {color:#ffda87}

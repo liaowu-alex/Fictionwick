@@ -1,0 +1,17 @@
+.prefDialog .prefScenes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 12px}
+.prefScenes button[data-theme] {
+  display:grid;grid-template-columns:1fr auto;min-width:0;width:100%;align-content:start;gap:6px 0;padding:0;
+  font-size:var(--type-hint);text-align:left;color:var(--pref-muted);background:none;border:0
+}
+.prefScenes button[data-theme] img {grid-column:1/-1;width:100%;height:80px;object-fit:cover;border-radius:7px;transition:filter .16s,outline-color .16s}
+.prefScenes button[data-theme][aria-pressed=true] {color:var(--pref-accent);font-weight:600}
+.prefScenes button[aria-pressed=true] img {outline:2px solid var(--pref-accent);outline-offset:2px}
+.prefScenes button[data-theme] svg,.prefDialog .prefLink svg {width:16px;height:16px}
+.prefDialog .prefChoices {display:flex;align-items:stretch;gap:2px;padding:3px;border-radius:7px;background:var(--pref-soft);max-width:100%}
+.prefChoices button {
+  font-size:var(--type-hint);color:var(--pref-muted);font-weight:400;min-height:28px;min-width:40px;
+  border-radius:5px;padding:4px 12px;justify-content:center
+}
+.prefChoices button[aria-pressed=true] {
+  background:var(--pref-surface);color:var(--pref-accent);font-weight:600;box-shadow:0 1px 4px #0c2f371a
+}

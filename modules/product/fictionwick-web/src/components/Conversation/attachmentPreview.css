@@ -1,0 +1,54 @@
+.writing .passageQueue :is(.commonTitle,.attachmentCheck,.queueRefCount) {
+  color:var(--muted);font-size:var(--type-caption);line-height:1.5;flex:none
+}
+.writing .passageQueue .attachmentCheck {
+  display:flex;align-items:center;justify-content:space-between;gap:6px
+}
+.writing .passageQueue .attachmentPreviewToggle {
+  padding:3px 0;min-height:32px;color:var(--tint);gap:5px;font-size:var(--type-hint)
+}
+.writing .passageQueue .attachmentCheck svg {width:14px;height:14px}
+.writing .passageQueue .attachmentPreviewToggle[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.writing .passageQueue .queueRefCount {display:inline-flex;align-items:center;gap:2px;color:var(--tint)}
+.writing .passageQueue .queueRefCount svg {width:14px;height:14px;transform:none}
+.writing .dock .composer.passageQueue>.editGrant:is([data-preview=true],:has(.attachmentCheck)) {
+  max-height:min(56dvh,510px);overflow:auto;overscroll-behavior:contain
+}
+.writing .passageQueue .attachmentPreview {
+  flex:1 1 auto;list-style:none;padding:0;margin:0;min-height:64px;overflow:auto;overscroll-behavior:contain
+}
+.writing .attachmentPreview li {padding:6px 0 10px;border-top:1px solid var(--paper-rule)}
+.writing .attachmentPreview .reviewSelection {
+  justify-content:flex-start;width:100%;padding:2px 0;min-height:30px;gap:8px;
+  font-size:var(--type-ui);color:var(--ink);text-align:left;font-weight:400
+}
+.writing .attachmentPreview .reviewSelection strong {font-size:var(--type-hint);flex:none;color:var(--pin-kind,var(--tint))}
+.writing .attachmentPreview .reviewSelection .cut {flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.writing .attachmentPreview .reviewSelection>svg {width:15px;height:15px;flex:none;color:var(--muted)}
+.writing .attachmentPreview .plannedRefs {padding-inline:26px 4px}
+.writing :is(.plannedRefs,.sentInstruction,.proposalReceipt) :is(.ownRefs,.commonRefs),
+.writing .plannedRefs small {
+  display:block;font-size:var(--type-hint);font-weight:400;line-height:1.7;overflow-wrap:anywhere;color:var(--muted)
+}
+.writing .plannedRefs small>span {margin-right:6px;font-size:var(--type-caption);color:var(--tint)}
+.writing .passageQueue .commonAttachments {margin:2px 0 0}
+.writing .passageQueue .commonAttachments .commonTitle {padding-right:4px}
+.writing .spotRetry>.passageAttachments {flex-basis:100%}
+@media (max-height:710px) {
+  .writing .dock .composer.passageQueue>.editGrant:is([data-preview=true],:has(.attachmentCheck)) {max-height:62dvh}
+}
+.writing .passageQueue .queueRefCount[data-inactive=true] {color:var(--muted)}
+.writing .passageQueue .queueByNumber span {min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@container discussion (max-width:440px) {
+  .writing .passageQueue header .proposalPrefix {display:none}
+  .writing .passageQueue header strong {flex-shrink:0}
+  .writing .passageQueue header .queueTitle {visibility:hidden}
+}
+@container discussion (max-width:375px) {
+  .writing .passageQueue header .queueByNumber span {display:none}
+  .writing .passageQueue header .queueByNumber svg {display:block}
+  .writing .passageQueue header {gap:3px}
+}
+@container discussion (max-width:340px) {
+  .writing .passageQueue .attachmentCheck {flex-wrap:wrap;gap:0 4px}
+}

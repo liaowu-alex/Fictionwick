@@ -1,0 +1,148 @@
+.authorAuth { color:var(--ink); text-align:left; }
+.authorAuth #loginTitle:focus { outline:none; box-shadow:none }
+.authorAuth .loginIntro strong { color:#275244; font-weight:500; overflow-wrap:anywhere }
+.authorAuth .authorLink {
+  min-width:0; min-height:30px; padding:3px 2px; color:#256452; font:500 var(--type-ui)/1.6 var(--paper-body);
+}
+.authorAuth .authorLink:enabled:hover { background:transparent; color:var(--ink); text-decoration:underline; text-underline-offset:4px }
+.authorAuth .authorLink:disabled { opacity:1; color:var(--muted) }
+.authorAuth .authorFieldTop {
+  display:flex; align-items:center; justify-content:space-between; margin:19px 0 5px; min-height:30px;
+}
+.loginScene .authorAuth .authorFieldTop label { margin:0 }
+.authorFieldTop .authorLink { font-size:var(--type-hint); padding-right:0 }
+.loginScene .authorAuth form { margin-top:26px }
+.loginScene .authorAuth form input { font-weight:400 }
+.loginScene .authorAuth form input:focus { border-color:#407963 }
+.loginScene .authorAuth form .loginAction { margin-top:26px }
+.loginScene .authorAuth form [role=alert] + .loginAction { margin-top:14px }
+.authorSwitch {
+  display:flex; justify-content:center; align-items:center; margin:14px 0 0; gap:6px;
+  font-size:var(--type-ui); color:var(--muted)
+}
+.authorSwitch .authorLink { font-weight:600 }
+.authorTrial {
+  margin-top:24px; border-top:1px solid var(--line); padding:14px 0 0; display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:0 4px; font-size:var(--type-caption); color:var(--muted);
+}
+.authorTrial .authorLink { font-size:var(--type-hint); font-weight:400 }
+.authorSuccess { display:block; width:40px; height:40px; color:#437b66; margin:20px 0 10px }
+.authorAuth[data-stage=success] form { margin-top:0 }
+.authorAuth .authorMailCode {
+  display:flex; width:100%; margin-top:14px; min-height:48px; padding:7px 14px; gap:9px;
+  color:#426759; font-size:var(--type-hint); border-radius:10px; background:var(--wash)
+}
+.authorMailCode strong { font-size:var(--type-lead); letter-spacing:.12em; font-weight:600; color:var(--ink) }
+.authorMailCode span { margin-left:auto }
+.authorMailTip { display:block; margin-top:10px; color:var(--muted) }
+.authorAuth #author-code:not(:placeholder-shown) { font-size:var(--type-section); letter-spacing:.35em }
+.authorCompact {
+  position:relative; padding:32px 40px 23px; color:var(--ink); font-family:var(--paper-body); background:#fff
+}
+.authorCompact .authorClose {
+  position:absolute; top:13px; right:13px; height:36px; width:36px; border-radius:50%; color:#4a685f
+}
+.authorCompact .authorClose svg { width:20px; height:20px }
+.authorCompact .authorBird { display:block; width:54px; height:54px; object-fit:contain; margin:0 auto 9px }
+.authorCompact .loginBody #loginTitle { margin:6px 0; font-size:var(--type-title); letter-spacing:.02em; text-align:center }
+.authorCompact .loginBody .loginIntro { font-size:var(--type-ui); text-align:center; line-height:1.75; text-wrap:balance }
+.authorCompact .authorSuccess { margin:8px auto 16px }
+.authorCompact .authorTrial { margin-top:16px; padding-top:12px }
+.authorCompact .authorFieldTop { margin-top:12px }
+.authorCompact .loginBody .authorAuth form { margin-top:20px }
+.authorCompact .loginBody .loginAction { min-height:46px }
+.authorCompact .loginBody input { height:47px }
+.authorCompact .loginBody label { margin:16px 0 7px }
+.authorCompact button:focus-visible { outline:2px solid #437a68; outline-offset:2px }
+.authorCompact[lang=en] .authorAuth form .loginAction { letter-spacing:normal; padding-inline:32px }
+.authorCompact[lang=en] .authorAuth form .loginAction svg { right:12px }
+
+@media (max-width:760px), (max-height:740px) {
+  .loginScene .authorAuth form { margin-top:18px }
+  .loginScene .authorAuth form .loginAction { margin-top:20px }
+  .authorTrial { margin-top:15px; padding-top:10px }
+  .authorSwitch { margin-top:11px }
+  .authorAuth .authorFieldTop { margin-top:12px }
+  .authorAuth .authorMailCode { padding:7px 10px; gap:6px }
+}
+@media (max-width:480px), (max-height:620px) {
+  .authorCompact { padding:26px clamp(18px,6vw,30px) 18px }
+  .authorCompact .authorClose { top:8px; right:8px }
+  .authorCompact .authorBird { width:42px; height:42px }
+}
+@media (max-height:560px) {
+  .authorCompact .authorBird { display:none }
+}
+@media (max-width:380px) {
+  .authorCompact[lang=en] .loginBody #loginTitle { letter-spacing:normal }
+  .authorCompact[lang=en] .authorMailCode { padding-inline:8px; gap:4px; flex-wrap:wrap }
+  .authorCompact[lang=en] .authorMailCode strong { letter-spacing:.08em }
+}
+
+.studioSignIn {
+  display:flex;align-items:center;justify-content:space-between;padding:24px clamp(18px,4vw,48px);
+  min-height:100dvh;flex-direction:column;background:var(--desk-image) center/cover no-repeat
+}
+.studioSignIn img {width:160px}
+.publicSignIn .mailPrivacy,.publicSignIn .mailNote,.publicSignIn .loginBody [role=alert],
+.publicSignIn .mailPrivacy p,.publicSignIn .mailRetry,.publicSignIn .mailRetry .authorLink {
+  font-size:var(--type-hint);overflow-wrap:anywhere;line-height:1.6;text-wrap:pretty
+}
+.publicSignIn .mailPrivacy,.publicSignIn .mailNote {margin-block:12px;color:var(--muted)}
+.publicSignIn .mailPrivacy {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:12px;margin-bottom:0
+}
+.publicSignIn .mailPrivacy > :is(p,div) {flex-basis:100%;min-width:0}
+.publicSignIn .mailPrivacy > p {margin-top:0}
+.publicSignIn .mailPrivacy p {margin-block:6px}
+.publicSignIn .mailPrivacy .authorLink {padding:2px 0}
+.publicSignIn .mailPrivacy + .authorEmailTop {margin-top:16px}
+.publicSignIn .accountChoice {margin-top:6px;flex-wrap:wrap}
+.homeAuth .publicSignIn .accountChoice {justify-content:flex-start;color:var(--ink)}
+.publicSignIn .loginBody .loginAction {white-space:normal;text-wrap:balance}
+.publicSignIn .loginBody .authorEmailTop {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:0 0 5px
+}
+.publicSignIn .loginBody .authorEmailTop label {margin:0}
+.publicSignIn .authorEmailTop .authorLink {padding-inline:0;font-size:var(--type-hint)}
+.publicSignIn .loginBody .googleChoice {display:flex;width:100%;margin-top:12px;min-height:36px}
+.publicSignIn .loginBody .mailForm:has(#mail-code) ~ .googleChoice,
+.publicSignIn .loginBody .accountChoice:has(~ .mailForm[aria-busy=true]),
+.publicSignIn .loginBody .mailForm[aria-busy=true] ~ :is(.googleChoice,.authorSwitch) {display:none}
+.mailForm .mailRetry {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:8px;
+  font-variant-numeric:tabular-nums;color:var(--muted);font-size:var(--type-hint)
+}
+.mailForm #mail-code:not(:placeholder-shown) {letter-spacing:.24em;font-variant-numeric:tabular-nums}
+.publicSignIn button:disabled {cursor:not-allowed;opacity:.55}
+.publicSignIn .authorLink:enabled:active,.publicSignIn .loginBody input:enabled:active {
+  background:color-mix(in srgb,var(--ink) 9%,transparent)
+}
+.publicSignIn .authorAuth .authorLink:disabled {opacity:.7}
+.publicSignIn :is(button,input):focus-visible {
+  outline:0;box-shadow:0 0 0 1px var(--ink),0 0 0 4px color-mix(in srgb,var(--ink) 14%,transparent)
+}
+.publicSignIn .loginBody input:disabled {opacity:.6}
+.publicSignIn #loginTitle {text-wrap:balance}
+.railPopover .signOutNotice {display:block;white-space:normal;font-size:var(--type-hint);line-height:1.5;padding:4px 10px}
+.draftWarning {
+  position:fixed;inset:auto 12px 12px;margin:auto;width:fit-content;max-width:calc(100% - 24px);
+  font-size:var(--type-hint);padding:6px 10px;border-radius:8px;color:#fff;background:#282828de;
+  text-wrap:pretty;pointer-events:none;z-index:10
+}
+.publicSignIn .mailMethods {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px
+}
+.publicSignIn .mailMethods .authorLink {
+  white-space:normal;text-wrap:balance;line-height:1.4;padding-block:6px
+}
+.publicSignIn .mailMethods .authorLink:last-child:nth-child(odd) {grid-column:1/-1}
+.publicSignIn .mailMethods:empty {display:none}
+.publicSignIn .loginBody .authorAuth input,.publicSignIn .loginBody .authorAuth form .loginAction {min-height:48px}
+.publicSignIn .loginBody form .authorEmailTop,.publicSignIn .loginBody form .authorFieldTop {margin-bottom:4px}
+.publicSignIn .loginBody .mailPassword label,.prefIdentity .mailPassword label {
+  display:block;font-size:var(--type-ui);margin:16px 0 4px;font-weight:500
+}
+.publicSignIn .loginBody .authorAuth .mailForm .loginAction {margin-top:20px}
+.publicSignIn .mailForm .loginSecret button {top:4px}
+.publicSignIn .loginBody .mailPassword p:last-child {margin-bottom:0}

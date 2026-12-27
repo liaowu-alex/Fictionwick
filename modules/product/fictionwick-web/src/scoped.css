@@ -1,0 +1,12 @@
+html[data-masked] #root { visibility: hidden; pointer-events: none }
+.exitPrompt {
+  display: flex;
+  height: 100dvh;
+  padding: 24px;
+  background: #fefdfc;
+  scrollbar-gutter: stable both-edges;
+}
+.exitPrompt > section { margin: auto }
+.exitPrompt { position: fixed; inset: 0; background: #1a202750; z-index: 20 }
+.exitPrompt > section { width: min(100%, 480px); padding: 24px; box-shadow: 0 16px 52px #19212a26 }
+.management { flex: 1; padding-top: 16px }

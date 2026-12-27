@@ -1,0 +1,23 @@
+.ghostText {
+  box-sizing:border-box;position:absolute;pointer-events:none;user-select:none;
+  overflow:hidden;z-index:1;color:var(--suggestion,#788582);
+  animation:ghostAppear 150ms ease-out
+}
+.ghostText>span:first-child {visibility:hidden}
+.ghostText .ghostEnd {white-space:nowrap}
+.ghostText .ghostEnd button.ghostAccept {
+  display:inline;vertical-align:baseline;min-height:0;min-width:0;line-height:inherit;
+  padding:0;margin:0;pointer-events:auto;background:none;color:inherit;box-shadow:none
+}
+.ghostText button.ghostAccept kbd {
+  display:inline-block;vertical-align:baseline;margin-inline-start:6px;
+  padding:0 4px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);
+  border-radius:4px;font:400 var(--type-caption)/1.25 var(--paper-body, sans-serif);
+  letter-spacing:0;white-space:nowrap
+}
+.ghostText button.ghostAccept:is(:hover,:active) kbd {border-color:currentColor}
+.fwLine {position:relative;--suggestion:#d4dfdfcf}
+.fwLine .ghostText {text-shadow:0 1px 4px #13201966}
+@keyframes ghostAppear {from {opacity:0} to {opacity:1}}
+@media (prefers-reduced-motion:reduce) {.ghostText {animation:none}}
+@media (forced-colors:active) {.ghostText {color:GrayText}}

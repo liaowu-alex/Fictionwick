@@ -1,0 +1,67 @@
+/* All app entries, including portals and the scoped admin workspace, import
+   this once. More specific local transitions (e.g. opening the home scene)
+   are kept. Hit boxes and type sizes do not animate. */
+:root {
+  --fw-control-radius:8px;
+  --fw-panel-radius:10px;
+  --fw-dialog-radius:12px;
+  --fw-state:150ms;
+  --fw-reveal:180ms;
+  --fw-ease:cubic-bezier(.22,1,.36,1);
+  --button-transition-ms:var(--fw-state);
+  --input-transition-ms:var(--fw-state);
+  --fw-control-transition:
+    background-color var(--fw-state) ease, color var(--fw-state) ease,
+    border-color var(--fw-state) ease, box-shadow var(--fw-state) ease,
+    opacity var(--fw-state) ease
+}
+[data-board-button] {
+  transition:var(--fw-control-transition), transform 220ms var(--fw-ease);
+  touch-action:manipulation
+}
+[data-board-button]:where(:active:not(:disabled,[aria-disabled=true],[aria-busy=true])) {
+  transition-duration:90ms
+}
+[data-board-field],:where([data-input-size]) :is(input,textarea),
+[data-board-trigger],a[href],[role=tab],[role=switch],[role=menuitem],
+[role=separator][tabindex],[data-board-status] {
+  transition:var(--fw-control-transition)
+}
+[data-board-status] {white-space:normal;overflow-wrap:anywhere}
+[data-board-trigger] {color:inherit;cursor:pointer}
+:is([data-board-trigger],a[href],[role=tab],[role=menuitem],[role=switch]):focus-visible {
+  outline:2px solid var(--color-accent-500);outline-offset:2px
+}
+@media (hover:hover) {
+  [data-board-trigger]:hover {color:var(--color-accent-500)}
+}
+[data-board-trigger]:active {color:var(--color-accent-800)}
+[data-board-button]:is(:disabled,[aria-disabled=true]),[data-board-field]:disabled {
+  cursor:not-allowed
+}
+[data-board-button][aria-busy=true],form[aria-busy=true] button:disabled {cursor:progress}
+[data-board-field][aria-invalid=true] {border-color:var(--red)}
+/* Fixed labels/handles must not move even for an instant during activation. */
+button[data-board-button]:is(.spotNumber,.pinBadge,.queueJump,.spotAnchor,.sentNote):active {
+  transform:none
+}
+/* Use the native opening state so initial paint, focus and dismissal still
+   work without animations. The liquid login has its own entrance. */
+@media (prefers-reduced-motion:no-preference) {
+  :where(dialog[data-board-surface][open]:not(.homeAuth),[role=dialog],[popover]:popover-open) {
+    transition:opacity var(--fw-reveal) var(--fw-ease)
+  }
+  @starting-style {
+    :where(dialog[data-board-surface][open]:not(.homeAuth),[role=dialog],[popover]:popover-open) {opacity:0}
+  }
+  [data-board-surface=disclosure]::details-content {
+    opacity:0;transition:opacity var(--fw-reveal) var(--fw-ease)
+  }
+  [data-board-surface=disclosure][open]::details-content {opacity:1}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {--fw-state:0ms;--fw-reveal:0ms}
+  [data-board-button]:active {transform:none}
+  [data-board-button]::before,[data-board-button]::after,
+  [data-board-surface]::backdrop {transition:none!important;animation:none!important}
+}

@@ -1,0 +1,114 @@
+/* Selection tools follow the text without reflowing the page. */
+.passageEditor { position:relative }
+.passageEditor:has(.script:active) .selectionActions { pointer-events:none }
+.selectionActions {
+  position:absolute;z-index:2;display:flex;align-items:center;
+  padding:5px;gap:1px;background:#16483e;border:1px solid #164137;border-radius:var(--fw-panel-radius);color:white;
+  box-shadow:0 7px 24px #193e3233;
+  max-width:calc(100% - 16px);font-size:var(--type-hint);white-space:nowrap
+}
+.selectionActions button {
+  color:inherit;font-weight:400;padding:7px 12px;min-height:34px;gap:6px;border-radius:9px
+}
+.selectionActions button:first-child {background:#ffffff17}
+.selectionActions button:enabled:hover {background:#ffffff2c;color:inherit}
+.selectionActions button:focus-visible {outline:2px solid white;outline-offset:-2px}
+/* This toolbar has a dark background in all scenes. Keep the text distinct on narrow screens without icons. */
+.writing .selectionActions button[data-mode=auto] {color:#ffda91}
+.writing .selectionActions button[data-mode=discuss] {color:#bedfff}
+.writing .selectionActions button[data-mode=edit] {color:#aeefd6}
+.writing .selectionActions button[data-mode] svg {color:inherit}
+.selectionActions button svg {width:16px;height:16px}
+.selectionActions small {padding:0 12px;color:#daebe2}
+.passageNotice {
+  order:1;flex:none;padding:6px var(--inset);font-size:var(--type-hint);line-height:1.6;
+  color:#295c4b;background:#f0f6f1
+}
+.writing .paperFooter .pendingCount {color:#915332;gap:5px}
+@container manuscript (max-width:350px) {
+  .selectionActions {font-size:var(--type-caption);padding:4px;gap:0}
+  .selectionActions button {gap:4px;padding-inline:7px}
+  .selectionActions button svg {width:14px;height:14px}
+}
+@container book-page (max-width:560px) {
+  .writing .paperFooter:has(.pendingCount) .pc {display:none}
+}
+@container book-page (max-width:375px) {
+  .writing .paperFooter:has(.pendingCount) > .row:first-child {display:none}
+  .writing .paperFooter:has(.pendingCount) > .row:last-child {width:100%}
+  .writing .paperFooter .pendingCount {margin-right:auto}
+}
+
+.passageDialog.scroll {
+  --edge:clamp(18px,3vw,32px);
+  width:min(600px,100vw - 32px);margin:auto;max-height:calc(100dvh - 32px);
+  border:none;border-radius:var(--fw-dialog-radius);background:white;color:#1c3930;
+  padding:var(--edge);scrollbar-gutter:auto;box-shadow:0 20px 80px #142d252b
+}
+.passageDialog::backdrop {background:#0d2d2848;backdrop-filter:blur(3px)}
+.passageDialog > header {
+  display:flex;align-items:center;gap:14px;margin-bottom:20px
+}
+.passageDialog > header h2 {font-weight:600;font-size:var(--type-title);white-space:nowrap;color:#143c36}
+.passageDialog > header small {
+  white-space:nowrap;color:#657b71;overflow:hidden;text-overflow:ellipsis;font-size:var(--type-hint)
+}
+.passageDialog > header button {margin-left:auto;margin-right:-6px;color:#526a61}
+.writing .passageDialog :is(.editGrant,.memoryMark) {
+  margin:0;display:grid;gap:14px;padding:0;max-height:none;border:0;
+  background:transparent;box-shadow:none;grid-template-columns:minmax(0,1fr)
+}
+.passageSummary {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.passageSummary span {font-weight:550;font-size:var(--type-ui);color:#1f5e4b}
+.passageSummary small,.passageDialog .scopeNote {font-size:var(--type-hint);color:#64766d;line-height:1.7}
+.passageSummary button {min-height:24px;font-size:var(--type-hint);color:#266952;padding:2px 6px}
+.writing .passageDialog .reading {
+  position:relative;margin:0;max-height:clamp(110px,21dvh,220px);padding:16px 20px;
+  border-radius:12px;background:#f5f7f4;white-space:pre-wrap;line-height:1.95;
+  font-size:var(--type-lead);color:#62736a;scrollbar-gutter:auto;text-wrap:wrap
+}
+.passageDialog .reading mark {
+  color:#113a2a;background:#d6ebda;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  padding-block:2px
+}
+.passageDialog .asideParagraph {display:block;color:#677770;font-size:var(--type-ui)}
+.passageDialog .asideParagraph::before {content:"邻段";margin-right:8px;font-size:var(--type-caption);color:#65796e}
+.scopeOptions {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.scopeOptions > span {color:#4a6256;font-size:var(--type-hint);margin-right:5px}
+.scopeOptions button {
+  font-weight:400;color:#315649;font-size:var(--type-hint);padding:7px 12px;gap:4px;
+  border-radius:var(--fw-control-radius);background:white;box-shadow:inset 0 0 0 1px #dce7df
+}
+.scopeOptions button svg {width:14px;height:14px}
+.scopeOptions button[aria-pressed=true] {background:#e6f3e9;color:#174838;box-shadow:none}
+.passageDialog label {display:grid;gap:8px;font-size:var(--type-ui);font-weight:550}
+.passageDialog :is(.memoryMark input,.memoryMark select,.instruction textarea) {
+  width:100%;font-weight:400;font-size:var(--type-body);line-height:1.7;padding:10px 14px;
+  border:1px solid #cfdcd3;border-radius:12px;resize:vertical
+}
+.studio .passageDialog :is(input,select,textarea):focus-visible {
+  border-color:#427a66;outline:none;box-shadow:0 0 0 3px #47846518
+}
+.passageDialog .passageButtons {
+  display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #e8eee9;padding-top:16px
+}
+.passageButtons button {border-radius:var(--fw-control-radius);padding:10px 18px;min-height:40px}
+@media (max-width:540px) {
+  .passageDialog.scroll {width:calc(100vw - 18px);max-height:calc(100dvh - 18px);border-radius:var(--fw-dialog-radius)}
+  .passageDialog > header {margin-bottom:14px}
+  .writing .passageDialog :is(.editGrant,.memoryMark) {gap:11px}
+  .writing .passageDialog .reading {font-size:var(--type-body);padding:12px 14px}
+  .passageDialog :is(.memoryMark input,.memoryMark select,.instruction textarea) {font-size:var(--type-lead)}
+  .scopeOptions button {padding-inline:9px;font-size:var(--type-caption)}
+  .scopeOptions:not(.prompts)>span {font-size:var(--type-caption);margin-right:0}
+  .passageDialog .scopeNote,.passageSummary small {font-size:var(--type-caption)}
+}
+@media (max-width:360px) {
+  .scopeOptions:not(.prompts)>span {flex-basis:100%}
+}
+.passageDialog .contextConsent {
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  color:var(--ink);font-size:var(--type-ui);font-weight:400;min-height:30px
+}
+.contextConsent input {width:16px;height:16px;margin:0;flex:none}
+.passageDialog .asideParagraph[data-reference=true]::before {content:"参考";font-weight:550;color:#24644d}

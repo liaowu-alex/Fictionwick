@@ -1,0 +1,189 @@
+/* Only the author's studio owns this scene. Keep photos and book covers in color. */
+.studio[data-writing-scene=night] .shelf-view {color:var(--night-ink)}
+.studio[data-writing-scene=night] .shelf-view .bookPlacement {
+  background:var(--night-selected);color:var(--night-text)
+}
+.studio[data-writing-scene=night] .shelf-view :is(.shelf-star,.shelf-actions button:first-child) {
+  color:var(--night-muted)
+}
+.studio[data-writing-scene=night] .shelf-view :is(.shelf-search input,.shelf-enter,.shelf-restore) {
+  color:var(--night-ink)
+}
+.studio[data-writing-scene=night] .shelf-view :is(.shelf-info p span,.shelf-bookmark[aria-pressed=true],.shelf-use) {
+  color:var(--night-accent)
+}
+.studio[data-writing-scene=night] .shelf-featured .shelf-info :is(small,p) {color:var(--night-text)}
+.studio[data-writing-scene=night] .shelf-featured .shelf-star {background:var(--night-paper);color:var(--night-ink)}
+.studio[data-writing-scene=night] .shelf-featured .shelf-star:enabled:hover {background:var(--night-hover)}
+.studio[data-writing-scene=night] .shelf-view .shelf-star[aria-pressed=true] {color:var(--night-warm)}
+
+/* The Skills surface covers the workspace and uses field wrappers with their own focus ring. */
+.studio[data-writing-scene=night] main>.skillPage {color:var(--night-ink)}
+.studio[data-writing-scene=night] .skillPage :is(.skillBack,.skillSave) {color:var(--night-muted)}
+.studio[data-writing-scene=night] .skillPage .skillChoose>span:nth-child(2) {color:var(--night-text)}
+.studio[data-writing-scene=night] .skillPage .skillChoose:enabled:hover {background:transparent;color:var(--night-accent)}
+.studio[data-writing-scene=night] .skillPage .skillSave[aria-pressed=true] {
+  background:var(--night-selected);color:var(--night-warm)
+}
+.studio[data-writing-scene=night] .skillPage [data-input-size]>div:has(input,textarea) {
+  background:var(--night-surface);border-color:var(--night-line);color:var(--night-muted)
+}
+.studio[data-writing-scene=night] .skillPage [data-input-size]>div:focus-within:has(input,textarea) {
+  border-color:var(--night-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--night-accent) 16%,transparent)
+}
+.studio[data-writing-scene=night] .skillPage [data-input-size] :is(input,textarea) {
+  color:var(--night-ink);background:transparent;box-shadow:none
+}
+
+/* Story memory, source permissions and publishing reports. */
+.studio[data-writing-scene=night] .page:is(.memoryPage,.sourcePage,.feedbackPage) h2,
+.studio[data-writing-scene=night] .feedbackPage .rawMetrics strong {color:var(--night-ink)}
+.studio[data-writing-scene=night] .fwToolsLine svg {color:var(--night-accent)}
+.studio[data-writing-scene=night] :is(.memoryPage,.sourcePage) .fwNoEvidence {
+  color:var(--night-text);background:var(--night-surface)
+}
+.studio[data-writing-scene=night] :is(.memoryPage .reading,.sourcePage .sourceQuote) {
+  color:var(--night-text);background:var(--night-base);border-left-color:var(--night-accent)
+}
+.studio[data-writing-scene=night] .sourcePage .sourceError {
+  color:var(--night-danger);background:color-mix(in srgb,var(--night-danger) 10%,var(--night-paper))
+}
+.studio[data-writing-scene=night] .sourcePage input:read-only:not([type=checkbox]) {
+  background:var(--night-base);color:var(--night-muted)
+}
+.studio[data-writing-scene=night] .sourcePage label:not(.row),
+.studio[data-writing-scene=night] .feedbackPage label {color:var(--night-text)}
+.studio[data-writing-scene=night] :is(.sourcePage,.feedbackPage) input[type=checkbox] {accent-color:var(--night-accent)}
+.studio[data-writing-scene=night] :is(.sourcePage,.feedbackPage) label:has(input[type=checkbox]:enabled):hover {
+  background:var(--night-hover)
+}
+.studio[data-writing-scene=night] :is(.sourcePage,.feedbackPage) label:has(input[type=checkbox]:enabled):active {
+  background:var(--night-selected)
+}
+.studio[data-writing-scene=night] .sourcePage .methodNotice {color:var(--night-warm)}
+.studio[data-writing-scene=night] .sourcePage .methodPicker .saved {color:var(--night-accent)}
+.studio[data-writing-scene=night] .feedbackPage .note {background:var(--night-raised);color:var(--night-text)}
+.studio[data-writing-scene=night] .feedbackFlow li {color:var(--night-muted)}
+.studio[data-writing-scene=night] .feedbackFlow b {background:var(--night-surface)}
+.studio[data-writing-scene=night] .feedbackFlow li[aria-current] {color:var(--night-ink)}
+.studio[data-writing-scene=night] .feedbackFlow li[aria-current] b {
+  background:var(--night-accent);color:var(--night-base)
+}
+
+/* Model setup, usage and private manuscripts share the billing layout. */
+.studio[data-writing-scene=night] .billing.scroll {
+  --ops-ink:var(--night-ink);--ops-line:var(--night-line);--ops-pale:var(--night-selected);
+  --ops-muted:var(--night-muted);--ops-warn:var(--night-warm);--ops-danger:var(--night-danger)
+}
+.studio[data-writing-scene=night] .billing.scroll :is(.subsection,.amounts),
+.studio[data-writing-scene=night] .opsCalls article.line .reveal>div>.stack,
+.studio[data-writing-scene=night] .feedbackPage .grantInfo {background:var(--night-base)}
+.studio[data-writing-scene=night] .billing.scroll .amounts strong.accent,
+.studio[data-writing-scene=night] :is(.billing.scroll,.feedbackPage) .billingSuccess,
+.studio[data-writing-scene=night] .billing.scroll .opsEmpty>svg {color:var(--night-accent)}
+.studio[data-writing-scene=night] :is(.billing.scroll,.feedbackPage) .billingWarning {color:var(--night-warm)}
+.studio[data-writing-scene=night] .billing.scroll .batchPage .batchExcerpt {
+  border-color:var(--night-accent);background:var(--night-base);color:var(--night-text)
+}
+.studio[data-writing-scene=night] .billing.scroll .batchCheck:has(input:enabled):hover,
+.studio[data-writing-scene=night] .billing.scroll select:enabled:hover {
+  background-color:var(--night-hover);border-color:var(--night-muted)
+}
+.studio[data-writing-scene=night] .billing.scroll .batchCheck:has(input:enabled):active,
+.studio[data-writing-scene=night] .billing.scroll select:enabled:active {background-color:var(--night-selected)}
+.studio[data-writing-scene=night] .billing.scroll .batchCheck input {accent-color:var(--night-accent)}
+.studio[data-writing-scene=night] .billing.scroll .batchCheck:has(input:checked) {color:var(--night-ink)}
+
+/* Story history, reader preview, saved versions and the independent reading report. */
+.studio[data-writing-scene=night] .fw-records {color:var(--night-text)}
+.studio[data-writing-scene=night] .fw-records :is(h1,h2,h3,.fw-record-tabs button:hover:enabled) {color:var(--night-ink)}
+.studio[data-writing-scene=night] .fw-records :is(.fw-current,.fw-timeline p) {background:var(--night-surface)}
+.studio[data-writing-scene=night] .fw-records :is(.fw-record-version svg,.fw-current small,.fw-timeline span) {
+  color:var(--night-muted)
+}
+.studio[data-writing-scene=night] .fw-records .fw-current-label {color:var(--night-accent);background:var(--night-selected)}
+.studio[data-writing-scene=night] .fw-records summary::marker {color:var(--night-accent)}
+.studio[data-writing-scene=night] .fw-timeline li:not(:last-child) {border-left-color:var(--night-line)}
+.studio[data-writing-scene=night] .fw-timeline li::before {background:var(--night-paper);border-color:var(--night-muted)}
+.studio[data-writing-scene=night] .fw-timeline li:first-child::before {background:var(--night-accent);border-color:var(--night-accent)}
+.studio[data-writing-scene=night] .fw-reader[open],
+.studio[data-writing-scene=night] .versionPanel {background:var(--night-paper);color:var(--night-text)}
+.studio[data-writing-scene=night] dialog.fw-reader[open]::backdrop {background:var(--night-base)}
+.studio[data-writing-scene=night] .fw-reader small {color:var(--night-muted)}
+.studio[data-writing-scene=night] .versionPaper .versionRow {border-color:var(--night-line)}
+.studio[data-writing-scene=night] .versionRow>svg:first-child {color:var(--night-accent)}
+.studio[data-writing-scene=night] .versionTools .versionCommands button:enabled:hover {background:var(--night-hover)}
+.studio[data-writing-scene=night] .versionCompare mark {
+  color:var(--night-danger);background:color-mix(in srgb,var(--night-danger) 13%,var(--night-paper))
+}
+.studio[data-writing-scene=night] .versionCompare section+section mark {
+  color:var(--night-accent);background:var(--night-selected)
+}
+.studio[data-writing-scene=night] .writing .reviewPage {background:var(--night-paper);color:var(--night-text)}
+.studio[data-writing-scene=night] .writing .reviewPage .reviewWarning {color:var(--night-warm)}
+.studio[data-writing-scene=night] .writing .reviewPage .editGrant,
+.studio[data-writing-scene=night] .writing .reviewPage .readParagraph .reading {
+  background:var(--night-surface);color:var(--night-text)
+}
+.studio[data-writing-scene=night] .reviewPage .readParagraph .reading {border-left-color:var(--night-accent)}
+.studio[data-writing-scene=night] .writing .reviewPage .readerRoutes label:has(input:enabled):hover {
+  background:var(--night-hover)
+}
+.studio[data-writing-scene=night] .reviewPage .editGrant mark {background:var(--night-selected);color:var(--night-ink)}
+
+/* These dialog portals live next to the studio. The homepage uses the same components. */
+body:has(.studio[data-writing-scene=night]) .writerSurface:not(.authorWindow)::backdrop {background:var(--night-paper)}
+body:has(.studio[data-writing-scene=night]) .writerPage {color:var(--night-text)}
+body:has(.studio[data-writing-scene=night]) .writerPage :is(h1,h2) {color:var(--night-ink)}
+body:has(.studio[data-writing-scene=night]) .writerPage :is(header button,.writerPrivate,.writerIndex,.writerTabs small) {
+  color:var(--night-muted)
+}
+body:has(.studio[data-writing-scene=night]) .writerPage .writerPanorama {background-color:var(--night-base)}
+body:has(.studio[data-writing-scene=night]) .writerDetail .writerPicture {background:var(--night-paper)}
+body:has(.studio[data-writing-scene=night]) .writerDetail .writerPicture:enabled:hover {
+  background:var(--night-paper);box-shadow:0 0 0 2px var(--night-accent)
+}
+body:has(.studio[data-writing-scene=night]) .writerDetail .writerEdit {border-color:var(--night-line)}
+body:has(.studio[data-writing-scene=night]) .writerDetail .writerTier {color:var(--night-text);background:var(--night-raised)}
+body:has(.studio[data-writing-scene=night]) .writerDetail [role=status] {color:var(--night-accent)}
+body:has(.studio[data-writing-scene=night]) .writerWorks li strong svg {color:var(--night-warm)}
+body:has(.studio[data-writing-scene=night]) .writerForm button[aria-pressed=true] {outline-color:var(--night-accent)}
+body:has(.studio[data-writing-scene=night]) .writerForm i {
+  border-color:var(--night-paper);background:var(--night-accent);color:var(--night-base)
+}
+body:has(.studio[data-writing-scene=night]) .displayOptions {background:var(--night-base)}
+body:has(.studio[data-writing-scene=night]) .displayOptions span {color:var(--night-muted)}
+body:has(.studio[data-writing-scene=night]) .displayOptions label:hover span {background:var(--night-hover)}
+body:has(.studio[data-writing-scene=night]) .displayOptions input:checked+span {
+  background:var(--night-selected);color:var(--night-ink)
+}
+body:has(.studio[data-writing-scene=night]) .displayOptions input:focus-visible+span {outline-color:var(--night-accent)}
+body:has(.studio[data-writing-scene=night]) .displaySettings p:not([role=alert]) {color:var(--night-text)}
+body:has(.studio[data-writing-scene=night]) .exitPrompt>section {background:var(--night-surface);color:var(--night-text)}
+
+/* The compact login, registration and recovery forms share the same card. */
+body:has(.studio[data-writing-scene=night]) .authorWindow .authorCompact {
+  background:var(--night-surface);color:var(--night-ink)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow .authorBird {filter:brightness(1.25)}
+body:has(.studio[data-writing-scene=night]) .authorWindow :is(.authorClose,.loginIntro,.loginSecret button) {
+  color:var(--night-muted)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow :is(.loginIntro strong,.authorSuccess,.authorLink:enabled) {
+  color:var(--night-accent)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow .authorMailCode {
+  background:var(--night-selected);color:var(--night-ink)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow .loginBody input {
+  color:var(--night-ink);caret-color:var(--night-accent);border-color:var(--night-line)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow .loginBody input::placeholder {color:var(--night-muted)}
+body:has(.studio[data-writing-scene=night]) .authorWindow .loginBody input:enabled:hover {border-color:var(--night-muted)}
+body:has(.studio[data-writing-scene=night]) .authorWindow .loginBody input:focus {
+  border-color:var(--night-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--night-accent) 16%,transparent)
+}
+body:has(.studio[data-writing-scene=night]) .authorWindow .loginBody [role=alert] {color:var(--night-danger)}
+body:has(.studio[data-writing-scene=night]) .authorWindow .authorCompact button:focus-visible {
+  outline-color:var(--night-accent)
+}

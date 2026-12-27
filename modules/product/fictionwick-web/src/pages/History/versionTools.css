@@ -1,0 +1,24 @@
+.versionTools {margin-top:16px;color:var(--ink)}
+.versionTools .versionCommands {gap:7px}
+.versionTools .versionCommands button {
+  color:var(--ink);background:var(--wash);padding:7px 12px;font-size:var(--type-hint);
+  border-radius:var(--fw-control-radius);font-weight:400;gap:5px
+}
+.versionTools .versionCommands button:hover:enabled {background:#dfebe2}
+.versionTools .versionCommands svg {width:15px;height:15px}
+.versionTools small {
+  display:block;font-size:var(--type-hint);color:var(--muted);
+  line-height:1.8;margin-top:8px;overflow-wrap:anywhere
+}
+.versionTools [role=alert] {color:var(--red)}
+.versionQuestion {
+  padding:16px 0 8px;border-top:1px solid var(--line);
+  font-size:var(--type-ui);animation:versionIn .18s ease-out
+}
+.versionQuestion p,.versionQuestion label {font-weight:600}
+.versionQuestion label {display:block}
+.versionQuestion input {margin-top:8px;font-size:var(--type-lead);font-weight:400}
+.versionQuestion .row {margin-top:12px}
+.versionQuestion button {font-weight:400}
+@keyframes versionIn {from{opacity:0;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce) {.versionQuestion {animation:none}}

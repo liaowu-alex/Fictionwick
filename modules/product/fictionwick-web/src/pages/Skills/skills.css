@@ -1,0 +1,57 @@
+.studio main:has(>.skillPage) {position:relative}
+.studio main:has(>.skillPage) .workspace {visibility:hidden}
+.studio .skillPage {
+  position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;
+  color:var(--ink);overflow:hidden
+}
+.studio[data-writing-scene] main>.skillPage>.top {background:none;border-color:var(--edge)}
+.studio .skillPage [data-input-size]>div:has(input,textarea) {
+  width:100%;min-height:var(--library-control);border:1px solid var(--line);
+  border-radius:var(--fw-control-radius);background:white;
+  box-shadow:none;padding:4px 12px;color:var(--muted)
+}
+.studio .skillPage [data-input-size]>div:focus-within:has(input,textarea) {
+  border-color:#8bad9f;box-shadow:0 0 0 3px #eaf4ef
+}
+.studio[data-writing-scene] .skillPage .libraryControls [data-input-size]>div:has(input) {
+  background:var(--night-base,white)
+}
+.skillPage .libraryControls [data-input-size] svg {width:16px;height:16px}
+.studio .skillPage .libraryControls [data-input-size] input {padding-inline-start:6px}
+.studio .skillPage [data-input-size] :is(input,textarea) {
+  width:100%;padding:0;box-shadow:none;background:transparent;border:0;color:var(--ink);
+  outline:none;font-size:var(--type-ui);line-height:1.65
+}
+.studio .skillPage [data-input-size] textarea {min-height:6em;resize:vertical;padding-block:4px}
+.studio .skillPage [data-input-size] input::placeholder {color:var(--muted)}
+.skillShell>p,.skillShell>small {
+  display:block;margin-bottom:var(--library-group);color:var(--muted);font-size:var(--type-hint)
+}
+.skillShell>[role=alert] {color:var(--red)}
+.skillPage .skillItem {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--library-group);align-items:start;
+  padding:var(--library-row) 0;border-top:1px solid var(--line)
+}
+.skillPage .skillChoose {
+  display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:left;
+  padding:0;gap:var(--library-small);line-height:1.65;min-width:0
+}
+.skillPage .skillChoose>span:first-child {display:flex;flex-wrap:wrap;gap:var(--library-small);align-items:center;font-size:var(--type-lead)}
+.skillPage .skillChoose strong {font-weight:600}
+.skillItem[data-custom=true] .skillChoose strong {max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.skillItem[data-custom=true] .skillChoose>span:nth-child(2) {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere
+}
+.skillPage .skillChoose>span:nth-child(2) {color:#566d63;font-size:var(--type-ui);font-weight:400}
+.skillPage .skillChoose:hover {background:transparent;color:#237e5c}
+.skillPage .skillSave {border-radius:50%;color:#648478}
+.skillPage .skillSave[aria-pressed=true] {color:var(--ink);background:#e5f2ea}
+.skillEdit {grid-column:1 / -1;margin-top:var(--library-group)}
+.skillEdit>div:last-child {display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:var(--library-small);margin-top:var(--library-group)}
+.skillEdit>div:last-child small {flex:1 1 180px}
+.skillShell small {color:var(--muted)}
+.skillEdit .primary {flex-shrink:0;border-radius:var(--fw-control-radius)}
+@container library (max-width:600px) {
+  .skillEdit>div:last-child small {flex-basis:100%}
+  .skillEdit button {font-size:var(--type-hint)}
+}

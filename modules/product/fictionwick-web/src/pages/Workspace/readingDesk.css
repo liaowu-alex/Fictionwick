@@ -1,0 +1,84 @@
+/* One row for manuscript, the files of this story, and its revision history. */
+.writing.split .pageTools {gap:22px;font-size:var(--type-ui)}
+.writing.split .pageTools>button {font-size:inherit;min-width:0;padding-inline:0;font-weight:400;white-space:nowrap}
+.writing.split .pageTools>span {white-space:nowrap}
+.writing.split .readingLayout {display:flex;align-items:center;gap:2px;flex:none}
+.writing.split .readingLayout button {width:32px;min-height:32px;padding:0}
+.writing.split .readingLayout svg {width:17px;height:17px}
+.writing.split .readingLayout button[aria-pressed=true] {background:var(--wash);color:var(--ink)}
+.writing .readerAux {--type-prose:var(--type-section);container:readerPage / inline-size}
+.writing[data-reading-size="16"] .readerAux {--type-prose:var(--type-fixed-lead)}
+.writing[data-reading-size="18"] .readerAux {--type-prose:var(--type-fixed-section)}
+.writing[data-reading-size="22"] .readerAux {--type-prose:var(--type-fixed-title)}
+@container readerPage (max-width:600px) {
+  .writing[data-reading-size=auto] .readerAux>section {--type-prose:var(--type-lead)}
+}
+.writing.split .sideFiles .fileProject {display:flex;align-items:center;gap:8px}
+.writing.split .fileProject .focusReading {margin-inline-start:auto}
+.writing.split .directorTop button {margin-inline:0}
+.writing.split .directorTop .restorePaper {
+  gap:7px;white-space:nowrap;color:var(--ink);background:var(--wash);padding-inline:12px
+}
+.writing.split .directorTop .restorePaper:enabled:hover {background:#dfede5}
+@media (min-width:760px) {
+  /* Keep the hidden tool mounted at its normal width, including scroll and draft state. */
+  .writing.split.focusReadingDesk .talkOnly {visibility:hidden}
+  .writing.split.paperFolded {grid-template-columns:minmax(0,1fr) 0px}
+  .writing.split.paperFolded>.desk {
+    grid-area:1 / 1;justify-self:end;width:calc(100% - var(--right));visibility:hidden
+  }
+  .writing.split.paperFolded .talkOnly {box-shadow:none}
+  .writing.split.paperFolded .talkOnly>* {width:100%}
+}
+@container discussion (max-width:400px) {
+  .writing.split .directorTop {gap:4px}
+  .writing.split .directorTop .actions {gap:1px}
+  .writing.split .directorTop:has(small)>svg {display:none}
+}
+@container discussion (max-width:345px) {
+  .writing.split .directorTop .actions button {min-width:30px;padding-inline:3px}
+  .writing.split .directorTop small {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+.writing .quoteComposer .editGrant {font-size:var(--type-ui)}
+.writing .passageInk {
+  position:absolute;pointer-events:none;overflow:hidden;mix-blend-mode:multiply;animation:inkAppear .18s ease-out
+}
+.passageInk i {position:absolute;display:block;background:#d8ecdf;border-radius:3px}
+.writing .selectionActions {animation:inkAppear .16s ease-out;flex-wrap:wrap}
+.writing .selectionActions .rememberSentence {min-width:30px;padding-inline:8px}
+.writing .passageFollowup,.writing .alternativeList {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.writing .passageFollowup button,.writing .toPassage,.writing .alternativeList button {
+  font-weight:400;background:#f1f6f2;border-radius:var(--fw-control-radius);padding:7px 12px;color:#28533f;
+  font-size:var(--type-hint);line-height:1.5
+}
+.writing .alternativeList button[aria-pressed=true] {color:white;background:var(--ink)}
+.writing .passageReading .spread {position:sticky;top:0;background:white;z-index:1;padding-block:5px}
+.writing .passageReading .reading {line-height:var(--reading-leading,1.85);letter-spacing:.035em;overflow-wrap:anywhere}
+.writing .passageReading mark {scroll-margin-block:65px;animation:inkAppear .2s ease-out}
+.writing .passageReading mark:empty {padding-inline:1px}
+.writing .passageReading .reading:has(mark:empty) {min-height:1.85em}
+.writing .passageReading+.passageFollowup {margin-top:14px}
+.writing .toPassage {margin:12px 0}
+@container manuscript (max-width:445px) {
+  .writing .selectionActions button {padding-inline:7px;gap:4px;font-size:var(--type-caption)}
+  .writing .selectionActions button:not(.rememberSentence) svg {display:none}
+}
+@container book-page (max-width:550px) {
+  .writing.split .desk .pageTools {gap:10px;padding-inline:12px}
+  .writing.split .top .stage,.writing.split .top .saved,
+  .writing.split .top .actions [data-action="export"] .pc {display:none}
+  .writing.split .desk>.top .actions {gap:4px}
+}
+@container book-page (max-width:420px) {
+  .writing.split .desk .pageTools {gap:6px;padding-inline:9px}
+  .writing.split .readingLayout button {min-width:30px;width:30px}
+  .writing.split .desk>.top .actions [data-action="show-chat"] span {display:none}
+}
+@media (max-width:430px) {
+  .writing.split .pageTools,.writing.split .outcomeBar {gap:10px;padding-inline:12px}
+  .writing.split .pageTools button,.writing.split .outcomeBar button {padding-inline:3px}
+}
+@keyframes inkAppear {from {opacity:.25;transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce) {
+  .writing :is(.selectionActions,.passageInk,.passageReading mark) {animation:none}
+}

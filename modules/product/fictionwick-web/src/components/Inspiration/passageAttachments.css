@@ -1,0 +1,28 @@
+.writing .passageAttachments {
+  width:100%;min-width:0;flex:none;color:var(--ink);text-align:left
+}
+.writing .passageAttachmentTools {
+  display:flex;align-items:center;gap:4px;
+  font:400 var(--type-caption)/1.5 var(--paper-body);color:var(--muted)
+}
+.writing .passageAttachments.passageAttachmentTools {width:auto;gap:2px}
+.writing .passageAttachments.passageAttachmentTools button {color:var(--tint);min-width:26px;padding-inline:3px}
+.writing .passageAttachmentTools>span {
+  min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-right:2px
+}
+.studio .writing .passageAttachments .passageAttachmentTools button {
+  flex:none;width:30px;min-width:30px;min-height:30px;padding:4px;color:var(--tint)
+}
+.writing .passageAttachmentTools svg {width:16px;height:16px}
+.writing .passageAttachments .ideaAttached {
+  max-height:min(11dvh,90px);overflow-anchor:none
+}
+.studio .writing .passageAttachments .ideaAttachedItem .ideaDetach {
+  flex:none;min-width:28px;min-height:28px;color:var(--muted);padding:3px
+}
+.studio .passagePickerDialog>header h2 {min-width:0;overflow-wrap:anywhere;text-align:left}
+.studio .passagePickerDialog>header button {flex:none}
+@media(pointer:coarse) {
+  .studio .writing .passageAttachments .passageAttachmentTools button,
+  .studio .writing .passageAttachments .ideaAttachedItem .ideaDetach {min-width:34px;min-height:34px}
+}

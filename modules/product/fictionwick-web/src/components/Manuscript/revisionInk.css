@@ -1,0 +1,19 @@
+.revisionLegend {
+  display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px 12px;
+  font-size:var(--type-caption); line-height:1.65; color:var(--muted)
+}
+.revisionLegend strong {font-weight:600;color:var(--ink)}
+.revisionLegend .inkOld,.revisionLegend .inkNew {padding-inline:4px}
+.revisionInk {
+  white-space:pre-wrap; overflow-wrap:anywhere;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone
+}
+del.revisionInk,.revisionLegend .inkOld {
+  background:#fbebe3; color:#8b4234; border-radius:3px;
+  text-decoration:line-through 1px; text-decoration-skip-ink:none
+}
+ins.revisionInk,.revisionLegend .inkNew {
+  background:#d8ecdf; color:var(--ink); border-radius:3px;
+  text-decoration:none
+}
+.revisionInk[data-blank]::before {content:attr(data-blank);font-size:var(--type-caption)}

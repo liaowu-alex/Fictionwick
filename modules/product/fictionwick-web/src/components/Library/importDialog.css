@@ -1,0 +1,42 @@
+.libraryDialog {
+  width:min(580px,100% - 24px);max-height:min(86dvh,800px);margin:auto;
+  border-radius:var(--fw-dialog-radius);border:1px solid var(--line);color:var(--ink);
+  background:var(--page,white);box-shadow:0 18px 60px #092f362b;padding:22px 24px;overflow:auto
+}
+.libraryDialog[open] {display:flex;flex-direction:column;gap:16px}
+.libraryDialog::backdrop {background:#14292050}
+.libraryDialog :is(.importTop,.importActions,.importRow) {display:flex;align-items:center;gap:12px;flex:none}
+.libraryDialog .importTop {justify-content:space-between}
+.libraryDialog .importTop h2 {font:600 var(--type-title)/1.4 var(--paper-body)}
+.libraryDialog .importActions {justify-content:flex-end}
+.libraryDialog .importRow {justify-content:space-between;flex-wrap:wrap}
+.libraryDialog .importContent {
+  display:flex;flex-direction:column;gap:16px;padding:3px 4px;margin:-3px -4px;scrollbar-gutter:auto;
+  font-size:var(--type-ui);overflow-wrap:anywhere
+}
+.libraryDialog .importContent>* {flex:none}
+.libraryDialog .importField {display:flex;flex-direction:column;gap:6px;min-width:0}
+.libraryDialog :is(input:not([type=checkbox]),textarea,select) {width:100%;padding:8px 12px;font:inherit}
+.libraryDialog textarea {resize:vertical;min-height:84px}
+.libraryDialog .importCheck {display:flex;align-items:flex-start;gap:8px}
+.libraryDialog .importCheck .boardCheck {flex:none;margin-top:2px}
+.libraryDialog .importList .importCheck>span:last-child {white-space:pre-wrap}
+.libraryDialog small {color:var(--muted);font-size:var(--type-hint);line-height:1.6}
+.libraryDialog [role=alert] {font-size:var(--type-hint);color:var(--red)}
+.libraryDialog .importDrop {
+  gap:12px;width:100%;padding:15px 12px;border:1px dashed var(--line);
+  color:var(--ink);text-align:left;border-radius:var(--fw-panel-radius);background:var(--wash)
+}
+.libraryDialog .importDrop svg {width:24px;height:24px}
+.libraryDialog .importDrop small {display:block;margin-top:4px;font-size:var(--type-caption)}
+.libraryDialog .importList {padding:0;margin:0;list-style:none;display:block}
+.libraryDialog .importList>li {padding:10px 0;border-top:1px solid var(--line);display:block}
+.libraryDialog .importList summary {display:flex;align-items:center;gap:8px;color:var(--ink);padding:4px 0}
+.libraryDialog .importList summary>span {flex:1}
+.libraryDialog .importList summary>small {flex:none}
+.libraryDialog .importList p {font:400 var(--type-ui)/1.8 var(--paper-body);white-space:pre-wrap;margin-top:8px}
+.libraryDialog .importList .importField {margin:6px 0}
+@media(max-width:600px),(max-height:540px) {
+  .libraryDialog {padding:16px;max-height:calc(100dvh - 24px)}
+  .libraryDialog[open],.libraryDialog .importContent {gap:12px}
+}

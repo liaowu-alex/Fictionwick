@@ -1,0 +1,33 @@
+# Fictionwick web preview
+
+[English overview](../../../README.md) · [中文介绍](../../../examples/README.zh-CN.md) · [Web studio](https://fictionwick.com/)
+
+This directory contains the React and TypeScript interface for a local guest session. Run these commands here with Node.js 24 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+1. Open [the home page](http://127.0.0.1:5199/) and switch languages or try the [moonlit coast](http://127.0.0.1:5199/?scene=night).
+2. Open [Behind the Story](http://127.0.0.1:5199/?view=process), expand the comparison and jump to the revised sentence.
+3. Return home, tap the landscape, enter a premise and press Enter. Edit the sample opening in the studio.
+
+The guest editor uses a local sample. Keep a copy of your text before you close the tab. Saved ideas and preferences may remain in this browser. Use fictional material on shared devices. Account actions open a link to the hosted studio, with no automatic draft transfer.
+
+本机预览可以切换中英文和海岸风景、阅读示例、对照修改，也可以在首页输入一句话，按回车进入工作台编辑样稿。试写使用本地样例，不调用模型。关页前请复制要保留的文字。收藏和偏好可能留在浏览器里，共用设备请使用虚构素材。登录和保存作品请前往[网页版](https://fictionwick.com/)，本机试写内容不会自动转移。
+
+## Development
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The build type-checks the source and writes the preview to the ignored `dist/` directory. Keep the repository layout intact so the build can copy the [lettering license](../../../licenses/ChenYuluoyan-OFL.txt).
+
+- [Home and reader](src/pages/Home/) handle the coast, language switch, sample chapters and revision walkthrough.
+- [Studio](src/router/Studio.tsx) opens the [guest workspace](src/stores/GuestWorkspace.tsx) and the manuscript editor. The [sample opening](src/stores/opening/preview.ts) runs in the browser.
+- The [HTTP client](src/services/client.ts) blocks service calls in this build. There is no API proxy. The hosted service and the [classic workspace](../talewick-gui/) use separate interfaces and storage.
+- [BoardUI](src/boardui/LICENSE) supplies shared controls. Body text uses locally available fonts. See [third-party notices](../../../THIRD_PARTY_NOTICES.md).

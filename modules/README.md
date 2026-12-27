@@ -2,7 +2,8 @@
 
 | 目录 | 责任 / Responsibility |
 | --- | --- |
-| product/talewick-gui | React 界面、本机 HTTP 服务、模型适配、任务保存 / UI, local server, provider adapters, task persistence |
+| [product/fictionwick-web](product/fictionwick-web/) | 新版前端与本机访客试写 / Web interface and local guest preview |
+| product/talewick-gui | 经典版 React 界面、本机 HTTP 服务、模型适配、任务保存 / UI, local server, provider adapters, task persistence |
 | creation/runtime | 需求、规划、逐章写作、审阅与修订 / Requirements, planning, drafting, review, revision |
 | data/runtime | 用户导入资料、分析、检索与来源绑定 / User-supplied materials, analysis, retrieval, provenance |
 | validation/runtime | 基础检查、证据核验与独立检查任务 / Mechanical checks, evidence validation, and auxiliary review tasks |

@@ -1,0 +1,35 @@
+.attachments {
+  display:flex; min-width:0; max-width:100%; gap:8px; padding:2px; align-items:center;
+}
+.attachments.pendingFiles { flex-wrap:nowrap; overflow-x:auto; margin:0 0 8px; scrollbar-width:thin }
+.attachments.sentFiles { flex-wrap:wrap; justify-content:flex-end; margin:8px 0 0 auto }
+.attachments .attachment {
+  display:flex; align-items:center; gap:2px; flex:none; min-width:0; max-width:min(194px,100%);
+  background:rgba(248,250,248,.95); border:1px solid #dce6e0; border-radius:var(--fw-panel-radius,10px);
+}
+.attachments .fileOpen {
+  min-width:0; max-width:100%; display:flex; gap:8px; padding:5px 8px; color:#214039; text-align:left; line-height:1.4;
+}
+.attachments .fileOpen > span { display:grid; min-width:0; flex:1 }
+.attachments .fileOpen b { font-size:var(--type-hint); font-weight:500 }
+.attachments .fileOpen small { font-size:var(--type-caption); color:#62736b; white-space:nowrap }
+.attachments .fileOpen img,.attachments .fileOpen > svg { width:36px; height:36px; object-fit:cover; border-radius:5px; flex:none }
+.attachments .fileOpen > svg { padding:7px; background:#e6efea; color:#386654 }
+.attachments .fileRemove { padding:5px; margin-right:4px; width:28px; height:30px; flex:none; color:#456359 }
+.attachments .fileRemove svg { width:16px; height:16px }
+.attachments .fileRemove:hover { background:#e1ebe6 }
+dialog.fileViewer[open] {
+  display:grid; gap:12px; width:fit-content; min-width:min(310px,90vw); max-width:92vw; max-height:90dvh;
+  margin:auto; padding:14px; border:1px solid #d7e2db; border-radius:var(--fw-dialog-radius,12px);
+  background:#fff; color:#1d3832; text-align:left; box-shadow:0 20px 80px #13251f33;
+}
+dialog.fileViewer header { display:flex; align-items:center; gap:8px; min-width:0; max-width:85vw }
+dialog.fileViewer strong { margin-right:auto; font-size:var(--type-ui); font-weight:500 }
+dialog.fileViewer :is(button,a) { display:grid; place-items:center; padding:6px; color:inherit }
+dialog.fileViewer svg { width:18px; height:18px }
+dialog.fileViewer::backdrop { background:#12271f66 }
+dialog.fileViewer > img { margin:auto; object-fit:contain; max-height:72dvh; max-width:85vw }
+dialog.fileViewer > pre { max-width:min(72ch,84vw); max-height:65dvh; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit }
+.composer[data-over=true] .box { outline:2px dashed #518473; outline-offset:-3px }
+.composer .attachmentNote { margin:0 4px 6px; text-align:left; font-size:var(--type-caption); color:#536f63 }
+@media (pointer:coarse) { .attachments .fileRemove { width:36px; height:40px } }

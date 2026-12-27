@@ -1,0 +1,59 @@
+/* The draft grows inside the bottom dock. Quoted passages, the list editor
+   and the manuscript have separate height budgets. */
+.writing .composer textarea.chatDraft {
+  field-sizing:content;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin
+}
+.workspace.writing .talkOnly .dock .composer>.box>textarea.chatDraft {
+  min-height:40px;
+  max-height:min(26dvh,200px);
+  max-height:min(26dvh,200px,7lh + 4px);
+  padding-block:2px
+}
+@media (max-height:510px) {
+  .workspace.writing .talkOnly .dock .composer>.box>textarea.chatDraft {min-height:32px}
+}
+
+/* Keep the same left edge as the director's replies in every landscape.
+   Scope the flat surfaces to the transcript, away from the reader and forms. */
+.studio[data-writing-scene] .workspace.writing .talkContent {
+  & :is(.history,.agreements,.inlineStage.box,.latestPlan,.sentNotes,.planBeats,
+    .progress .note,.plan .note:where(:not(.fillGrant *)),.plan section.box), & > .note {
+    background:none;
+    border:0;
+    box-shadow:none;
+    border-radius:0;
+    padding:0
+  }
+  & :is(.history,.agreements,.inlineStage.box) {margin-block:20px 12px}
+  & .discussionLog>.progress {margin-top:6px}
+  & .discussionLog:has(>button[aria-expanded=true]) {margin-top:0}
+  & .latestPlan {
+    width:fit-content;
+    min-height:36px;
+    gap:10px;
+    color:var(--tint)
+  }
+  & .latestPlan>span {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:2px 12px;
+    min-width:0
+  }
+  & .latestPlan strong {margin:0}
+  & .latestPlan:enabled:hover strong {text-decoration:underline;text-underline-offset:4px}
+  & :is(.chapterPrompt button,.suggestions button.secondary,.toPassage,.jobCostRow .primary) {
+    background:none;
+    box-shadow:none;
+    padding-inline:0;
+    color:var(--tint);
+    text-align:left
+  }
+  & :is(.chapterPrompt button,.suggestions button.secondary,.toPassage,.jobCostRow .primary):enabled:hover {
+    text-decoration:underline;
+    text-underline-offset:4px
+  }
+}

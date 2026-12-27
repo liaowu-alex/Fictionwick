@@ -1,0 +1,11 @@
+.commissionConsent {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.commissionConsent .commissionBrief {
+  white-space: pre-wrap;
+  color: var(--copy);
+  padding-block: 8px;
+  border-block: 1px solid var(--edge);
+}

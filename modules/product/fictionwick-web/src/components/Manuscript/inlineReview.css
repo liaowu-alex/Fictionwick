@@ -1,0 +1,94 @@
+.writing .desk:has(>.inlineReview)>:is(.chapterBar,.chapterPanel,.draftCopies,.passageNotice,.paperFooter,.passageEditor),
+.writing .desk:has(>.inlineReview)>.top .actions>:not([data-action="show-chat"]) {display:none}
+.inlineReview>header,.inlineReview>article {max-width:var(--reading-measure,680px);margin-inline:auto}
+.inlineReview>header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  position:sticky;top:0;z-index:2;padding-block:10px;background:white;border-bottom:1px solid var(--paper-rule)
+}
+.inlineReview .spotNav {display:flex;align-items:center;gap:2px;color:#47675a}
+.inlineReview .spotNav button {
+  font-size:var(--type-hint);font-variant-numeric:tabular-nums;white-space:nowrap;
+  border-radius:var(--fw-control-radius);min-height:32px;font-weight:400;padding:4px 6px
+}
+.inlineReview>article {padding:24px 0 18dvh}
+.reviewChapterNumber {font-size:var(--type-hint);color:#547265;letter-spacing:.08em}
+.writing .manuscript.inlineReview h2.chapterTitle {margin:5px 0 22px;letter-spacing:.045em;overflow-wrap:anywhere}
+.writing .inlineReview .reading {line-height:var(--reading-leading,1.85);letter-spacing:.035em;overflow-wrap:anywhere;margin:0;color:#263630}
+.reviewPhrase {cursor:pointer}
+.inlineReview .spotNumber {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;user-select:none;
+  -webkit-user-select:none;min-width:20px;min-height:22px;padding:0;vertical-align:middle;
+  line-height:1;letter-spacing:0
+}
+.reviewPhrase .spotLead {
+  display:inline-block;position:relative;vertical-align:baseline;line-height:1.25;
+  min-width:21px;text-align:center;padding-top:25px
+}
+.inlineReview .spotLead>.spotNumber {
+  position:absolute;top:0;left:0;right:0;width:100%;height:22px
+}
+.inlineReview .reviewPhrase .spotNumber:is(:hover,:active) {background:transparent}
+.writing .inlineReview [data-taken=true] {--pin-selected:#235747}
+.inlineReview [data-taken=true][data-active=false] .spotNumber {--pin-fill:#b9dfcc;--pin-ink:#103d31}
+.reviewPhrase[data-active=true] .revisionInk {box-shadow:0 0 0 1px #2d655d88}
+.reviewPhrase mark {background:#faead6;color:#663d1f;border-radius:3px}
+.inlineReview .spotChoices {
+  padding:0;margin:10px 0 20px;list-style:none;color:#47655a;
+  border-block:1px solid var(--paper-rule)
+}
+.inlineReview .reviewSpot {padding:6px 0}
+.inlineReview .reviewSpot+.reviewSpot {border-top:1px solid #edf2ee}
+.inlineReview .reviewSpot>small {
+  display:block;margin:4px 0 5px 30px;font-size:var(--type-hint);color:#924a2a;overflow-wrap:anywhere
+}
+.spotLine,.spotRetry {display:flex;align-items:center;gap:5px;min-width:0}
+.inlineReview .reviewSpot button {
+  font-size:var(--type-hint);font-weight:500;border-radius:var(--fw-control-radius);min-height:34px;
+  white-space:nowrap;padding:5px 11px;gap:5px;flex:none
+}
+.inlineReview .reviewSpot button:not(.spotAnchor) svg {width:15px;height:15px}
+.inlineReview .reviewSpot .spotAnchor {
+  flex:1 1 0;min-width:0;text-align:left;justify-content:flex-start;color:#536c62;
+  font-weight:400;padding-inline:0 5px;gap:10px
+}
+.inlineReview .reviewSpot .spotAnchor:hover {color:var(--ink);background:none}
+.inlineReview .reviewSpot :is(.takeEdit,.sendAgain) {background:#e4f1e9;color:#16543e;padding-inline:14px}
+.inlineReview .reviewSpot .takeEdit[aria-pressed=true] {background:#f1f6f3;color:#33594d}
+.inlineReview .reviewSpot button:not(:disabled,.spotAnchor):hover,.inlineReview .spotNav button:hover {
+  background:#d7eade;color:#104e38
+}
+.inlineReview .reviewSpot .spotRetry {justify-content:flex-end;flex-wrap:wrap;margin:3px 0 5px;gap:8px}
+.inlineReview .spotRetry textarea {
+  resize:vertical;field-sizing:content;min-height:46px;max-height:160px;
+  width:100%;padding:10px 13px;border:1px solid #d1ded8;border-radius:12px;
+  font-size:var(--type-body);font-weight:400;line-height:1.65;color:var(--ink);background:#fbfdfb
+}
+.inlineReview .spotRetry textarea::placeholder {font-size:var(--type-hint)}
+.writing .desk .manualActions.reviewFooter {padding-block:10px;flex-wrap:wrap;min-height:fit-content;flex:none}
+.reviewFooter [role=alert] {color:#91482a;overflow-wrap:anywhere}
+@container manuscript (max-width:400px) {
+  .inlineReview .revisionLegend {column-gap:6px}
+  .inlineReview .spotNav button {min-width:24px;padding-inline:4px;font-size:var(--type-caption)}
+  .inlineReview .reviewSpot button {min-height:38px;padding-inline:8px}
+  .inlineReview .reviewSpot :is(.takeEdit,.sendAgain) {padding-inline:10px}
+  .inlineReview .reviewSpot .spotAnchor {gap:6px}
+  .inlineReview .spotRetry textarea {font-size:var(--type-lead)}
+  .inlineReview>article {padding-top:14px}
+}
+@container manuscript (max-width:324px) {
+  .inlineReview .revisionLegend strong {display:none}
+  .inlineReview .reviewSpot .redoEdit svg {display:none}
+  .inlineReview .reviewSpot .spotLine {gap:3px}
+}
+@container book-page (max-width:385px) {
+  .writing .desk .manualActions.reviewFooter {gap:4px}
+  .reviewFooter button {font-size:var(--type-hint);padding-inline:8px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .inlineReview .spotNumber,.inlineReview .reviewSpot button {
+    transition:color 140ms ease,background-color 140ms ease
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .inlineReview button,.reviewFooter button {transition:none}
+}

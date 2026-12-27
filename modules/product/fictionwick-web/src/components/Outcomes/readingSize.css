@@ -1,0 +1,35 @@
+/* The control and all surrounding UI keep their original type tokens. */
+[data-reading-size="16"] :is(.firstSheet .composer.manual textarea,.desk .writingSheet .script,.desk .manuscript .reading,.outcomePage) {
+  --type-prose:var(--type-fixed-lead);
+}
+[data-reading-size="18"] :is(.firstSheet .composer.manual textarea,.desk .writingSheet .script,.desk .manuscript .reading,.outcomePage) {
+  --type-prose:var(--type-fixed-section);
+}
+[data-reading-size="22"] :is(.firstSheet .composer.manual textarea,.desk .writingSheet .script,.desk .manuscript .reading,.outcomePage) {
+  --type-prose:var(--type-fixed-title);
+}
+.writing[data-reading-size]:not([data-reading-size="auto"]) .desk .manuscript :is(.script,.reading) {
+  font-size:var(--type-prose)
+}
+.readingSize {position:relative;display:flex;flex:none;color:#415d52}
+.studio .readingSize>button {
+  display:flex;margin:0;flex:none;height:34px;min-height:34px;width:34px;padding:0;border-radius:9px
+}
+.studio .readingSize>button svg {width:18px;height:18px}
+.studio .readingSize button:is([aria-expanded=true],[aria-pressed=true]) {background:#e4efe7;color:var(--ink)}
+.studio .readingSize>div {
+  z-index:16;position:absolute;top:calc(100% + 7px);right:0;padding:12px;background:white;
+  border-radius:var(--fw-panel-radius);box-shadow:0 10px 30px #153e3017,0 2px 4px #153e3008;
+  border:1px solid var(--line);animation:readingSizeIn .18s ease-out;
+  transform-origin:right top;font-size:var(--type-caption);line-height:1.5
+}
+.studio .readingSize>div>span {display:block;color:var(--muted);margin:0 0 8px 5px;font-weight:400}
+.studio .readingSize>div>div {display:flex;align-items:center;gap:4px}
+.studio .readingSize>div button {
+  margin:0;font-size:var(--type-ui);min-width:40px;min-height:36px;white-space:nowrap;
+  font-weight:400;border-radius:8px
+}
+@keyframes readingSizeIn {from{opacity:0;transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce) {
+  .studio .readingSize>div {animation:none}
+}

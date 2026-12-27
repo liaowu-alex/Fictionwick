@@ -1,0 +1,149 @@
+.shelf-view .primary { min-height: var(--library-control); padding-inline: 16px }
+.shelf-empty, .shelf-none { text-align: center }
+.shelf-empty { padding-top: clamp(44px, 6vh, 100px) }
+.shelf-landscape {
+  margin: 0 auto 28px;
+  width: min(370px, 95%);
+  aspect-ratio: 2.5;
+  background: var(--desk-image, url('../../ui-prototype/valley/valley.jpg')) center 67% / cover;
+  border-radius: 50%;
+  mask-image: radial-gradient(ellipse, #000 35%, #000c 52%, transparent 71%);
+}
+.shelf-empty h2 { font-size: var(--type-title); font-weight: 550 }
+.shelf-empty p { color: var(--muted); margin: 9px auto 24px }
+.shelf-none { padding: 84px 0; color: var(--muted) }
+.shelf-none button { margin-top: 10px }
+.shelf-actions, .shelf-note {
+  display: flex;
+  align-items: center;
+}
+.shelf-filter small { opacity: .84 }
+.shelf-list { padding: 0; margin: 0; list-style: none }
+.shelf-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: var(--library-group);
+  border-bottom: 1px solid var(--line);
+  padding: var(--library-row) 0;
+}
+.shelf-cover { --book-width: 38px }
+.shelf-info h2 { display: flex }
+.shelf-info h2 button {
+  padding: 0;
+  min-height: 28px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: var(--type-lead);
+  font-weight: 550;
+}
+.shelf-info h2 button:enabled:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px }
+.shelf-info p { color: var(--muted); font-size: var(--type-hint); margin-top: 4px; display: flex; flex-wrap: wrap; column-gap: 15px }
+.shelf-info p span { color: #35685a }
+.shelf-star { color: #78867f }
+.shelf-star[aria-pressed=true] { color: #b74632 }
+.shelf-star svg { width: 19px; height: 19px }
+.shelf-actions { gap: 8px; flex-wrap:wrap }
+.shelf-actions .shelf-hide,.shelf-actions .shelf-archive {color:var(--muted)}
+.shelf-actions .shelf-restore {color:var(--ink)}
+.shelf-actions button { white-space: nowrap }
+.shelf-actions .shelf-enter { color: #143c36; padding: 7px 18px }
+.shelf-actions button:first-child { color: #50685d; font-weight: 400 }
+.libraryHead + .shelf-openings {margin-top:var(--library-section)}
+.shelf-openings [role=alert] {color:var(--red);font-size:var(--type-hint)}
+.shelf-openings .ideaLibrary {gap:var(--library-group)}
+.shelf-openings .ideaSearch {order:-1}
+.shelf-openings .ideaLibrary>.ideaCategory {gap:var(--library-small) var(--library-section)}
+.studio .shelf-openings .ideaLibrary>.ideaCategory button {
+  padding-inline:0;min-width:0;position:relative;background:transparent
+}
+.studio .shelf-openings .ideaLibrary>.ideaCategory button[aria-pressed=true] {color:var(--tint)}
+.shelf-openings .ideaLibrary>.ideaCategory button[aria-pressed=true]::after {
+  content:'';position:absolute;right:-8px;width:4px;height:4px;border-radius:50%;background:currentColor
+}
+/* Only the full page aligns summaries with the title. The small reference
+   picker in the composer keeps its own compact grid and bookmark position. */
+.studio .shelf-openings .ideaRows .ideaRow {
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:var(--library-small) var(--library-group);padding:var(--library-row) 0
+}
+.shelf-openings .ideaRow .shelf-bookmark {grid-column:3;grid-row:1;align-self:center}
+.shelf-openings .ideaRow .ideaRowTools {grid-column:2}
+.shelf-openings .ideaRow .ideaRemove {grid-column:1/-1}
+.shelf-openings .ideaBody .ideaTags,.shelf-openings .ideaBody p {margin-top:var(--library-small)}
+.shelf-openings .ideaSuggest {line-height:1.65}
+.shelf-bookmark {color:var(--muted);align-self:flex-start;min-height:32px}
+.shelf-bookmark[aria-pressed=true] {color:var(--ink)}
+.shelf-bookmark[aria-pressed=true] svg {animation:libraryBookmark .26s ease-out}
+.shelf-use {color:var(--ink);white-space:nowrap}
+.shelf-use svg {transition:transform .15s ease-out}
+.shelf-use:enabled:hover svg {transform:translateX(2px)}
+@keyframes libraryBookmark {50%{transform:scale(1.16)}}
+@media (prefers-reduced-motion:reduce) {
+  .shelf-bookmark[aria-pressed=true] svg {animation:none}
+  .shelf-use svg {transition:none}
+  .shelf-use:enabled:hover svg {transform:none}
+}
+.shelf-note { margin: var(--library-section) auto; gap: var(--library-small); color: var(--muted) }
+.shelf-featured {
+  padding: var(--library-section);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  background: var(--sheet-light);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius:var(--fw-panel-radius);
+  border: none;
+  margin-bottom: var(--library-group);
+  overflow: hidden;
+}
+.shelf-featured .shelf-cover { grid-row: 1/3; --book-width: 96px; margin-right: 8px }
+.shelf-featured .shelf-info h2 button { margin-top: 8px; font-size: var(--type-title) }
+.shelf-featured .shelf-info small { color: #456b5d; letter-spacing: .09em }
+.shelf-featured .shelf-info p { color: #546860 }
+.shelf-featured .shelf-star {
+  background: #fffffff0;
+  border-radius: 50%;
+  color: #45635a;
+  align-self: start;
+  width: 36px;
+  height: 36px;
+}
+.shelf-featured .shelf-star[aria-pressed=true] { color: #b74632 }
+.shelf-featured .shelf-actions { grid-column: 2/-1; flex-direction: row-reverse; justify-content: flex-end; margin-top: 3px }
+@container library (max-width: 830px) {
+  .shelf-entry:not(.shelf-featured) {grid-template-columns:auto minmax(0,1fr) auto}
+  .shelf-actions {grid-column:1/-1;justify-content:flex-end}
+  .shelf-featured .shelf-actions {grid-column:1/-1}
+  .shelf-featured .shelf-cover {grid-row:auto;--book-width:52px;margin-right:0}
+}
+@container library (max-width: 710px) {
+  .studio .shelf-openings .ideaRows .ideaRow {grid-template-columns:minmax(0,1fr) auto}
+  .shelf-openings .ideaRow .shelf-bookmark {grid-column:2;align-self:start}
+  .shelf-openings .ideaRow .ideaRowTools {grid-column:1/-1;justify-content:start;gap:var(--library-group)}
+  .shelf-openings .ideaRow .ideaRowTools button {padding-inline:0}
+  .shelf-use {font-size:var(--type-hint);gap:4px}
+  .shelf-use svg {display:none}
+  .shelf-note {line-height:1.85}
+  .shelf-entry { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 12px; column-gap: 10px; padding-inline: 0 }
+  .shelf-entry .shelf-star { width: 40px; height: 40px }
+  .shelf-actions { grid-column: 1/-1; justify-content: space-between; gap: 6px; flex-wrap:wrap }
+  .shelf-actions button { min-height: 40px; font-size: var(--type-hint) }
+  .shelf-actions .shelf-enter { padding-inline: 6px }
+  .shelf-featured { padding: 18px 16px }
+  .shelf-featured .shelf-actions { gap: 10px }
+  .shelf-featured .shelf-actions .primary { padding-inline: 13px }
+  .shelf-featured .shelf-actions button:first-child { color: #143c36 }
+}
+@container library (max-width: 465px) {
+  .shelf-entry.shelf-featured .shelf-actions {gap:4px}
+  .shelf-entry.shelf-featured .shelf-actions .primary {padding-inline:8px}
+  .shelf-actions button {padding-inline:5px;gap:4px}
+  .shelf-actions button:not(.shelf-hide,.shelf-archive) svg {display:none}
+}
+@container library (max-width: 374px) {
+  .shelf-entry.shelf-featured .shelf-actions {gap:2px}
+  .shelf-entry.shelf-featured .shelf-actions button {padding-inline:2px}
+  .shelf-entry.shelf-featured .shelf-actions .primary {padding-inline:5px}
+  .shelf-actions button {padding-inline:4px}
+}

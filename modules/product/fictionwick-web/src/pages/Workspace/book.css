@@ -1,0 +1,152 @@
+/* Keep the discussion and its tools together beside a clean, editable page. */
+.writing.split {
+  --inset:clamp(16px,4cqi,32px);
+  --margin:clamp(20px,7cqi,56px);
+}
+@media (min-width:760px) {
+  .writing.bookDesk {--right:clamp(316px,31vw,520px)}
+}
+.writing.bookDesk .talkOnly {
+  isolation:isolate;background:linear-gradient(#fcfdfb,#fff 48%,#fcfcfa);
+  border:0
+}
+.bookDesk .directorTop,.writing.bookDesk .desk>.top {
+  flex-wrap:nowrap;height:var(--header-h);border-bottom:1px solid #e9eee9;
+  gap:10px;align-items:center;padding:0 var(--inset)
+}
+.bookDesk .directorTop {gap:8px}
+.bookDesk .directorTop>svg {width:21px;height:21px;color:#2d6052}
+.bookDesk .directorTop button {margin:0;color:#52695f}
+.bookDesk .directorTop .actions {gap:4px}
+.bookDesk .directorTop button[aria-expanded=true] {background:#e9f1ed}
+.bookDesk .directorTop .icon:last-child {margin-right:-6px}
+.bookDesk .bookIcon {width:19px;height:19px;color:#59756a}
+.bookDesk .top .actions {gap:9px;white-space:nowrap}
+.bookDesk .actions .saved {color:#688174;margin-right:9px}
+.bookDesk .saved::before {width:5px;height:5px;background:#76a38c}
+.bookDesk .actions .readEntry {border-radius:var(--fw-control-radius);font-weight:500;padding-inline:13px}
+.bookDesk .actions button {font-weight:400}
+.bookDesk .actions button[data-action="show-chat"] {background:var(--paper-wash);color:var(--paper-ink);border-radius:10px}
+.bookDesk .thread {padding:clamp(18px,3.5vh,38px) var(--inset) 12px}
+.bookDesk .discussionLog:has(>button[aria-expanded=false]) {margin-right:17px}
+.bookDesk .talkContent .methodPicker>.spread button,.bookDesk .discussionLog>button {font-size:var(--type-caption)}
+.bookDesk .suggestions {margin-top:5px}
+.bookDesk .suggestions .secondary {padding:6px 11px}
+.bookDesk .chapterPrompt {margin:clamp(12px,9vh,104px) 0 28px}
+.bookDesk .chapterPrompt h3 {font-size:var(--type-section);margin-bottom:18px}
+.bookDesk .chapterPrompt button {
+  display:flex;justify-content:space-between;width:100%;padding:12px 14px;margin:10px 0;
+  font-weight:400;color:#405f54;background:#f3f7f3;border-radius:12px;text-align:left
+}
+.bookDesk .chapterPrompt button:hover {background:#e8f1eb}
+.bookDesk .dock .composer {padding:12px var(--inset) max(env(safe-area-inset-bottom),var(--inset))}
+.writing.bookDesk .dock .composer>.box {
+  background:#ffffffed;border-color:#d7e1da;border-radius:var(--fw-dialog-radius);padding:14px 15px 12px;
+  box-shadow:0 10px 28px #18402c0a
+}
+.writing.bookDesk .dock .composer>.box:focus-within {border-color:#8bab99}
+.bookDesk .dock .composer>.box>textarea {font-size:var(--type-chat);min-height:62px;line-height:1.75}
+.bookDesk .dock .writerTools {padding-top:4px}
+.bookDesk .dock .writerTools .scopeButton {font-size:var(--type-caption);gap:5px}
+.bookDesk .dock .disclosure {text-wrap:pretty}
+
+/* The chapter controls and the text share the same left edge. */
+.writing.split .desk {container:book-page / inline-size}
+.bookDesk .chapterBar {
+  width:min(var(--reading-measure,680px),100% - 2 * var(--margin));align-self:center;gap:6px;padding:0;
+  border:0;margin-top:clamp(25px,5.7vh,72px);background:transparent;min-height:38px
+}
+.bookDesk .chapterBar button {font-size:var(--type-hint);font-weight:400;gap:5px;white-space:nowrap}
+.bookDesk .chapterBar .primary {font-weight:500;padding:7px 13px;border-radius:var(--fw-control-radius)}
+.chapterSwitch {position:relative;display:inline-flex;flex-shrink:0;align-items:center;min-height:34px;cursor:pointer}
+.chapterSwitch span {display:flex;align-items:center;gap:5px;letter-spacing:.09em;color:#547265;font-size:var(--type-hint)}
+.chapterSwitch span svg {width:16px;height:16px}
+.writing .chapterBar .chapterSwitch select {position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0}
+.chapterSwitch:focus-within {outline:2px solid #78968b;outline-offset:3px;border-radius:5px}
+.chapterSwitch:hover span {color:#183d33}
+.chapterSwitch:has(:disabled) {opacity:.6}
+.bookDesk .chapterPanel {margin-top:10px}
+/* Keep the caret and selection still when edit actions first appear. */
+.bookDesk .desk>.draftCopies:not(:has(.comparison,[role=alert])),.bookDesk .desk>.markBar {
+  order:1;border-top:1px solid var(--paper-rule);border-bottom:0;
+  padding-inline:var(--inset);font-size:var(--type-hint);background:#fafbf8
+}
+.bookDesk .desk>.paperFooter {order:2}
+.writing.split .desk .manuscript,.writing.split .readerAux .wholeStory {padding-inline:var(--margin)}
+.bookDesk .manuscript .writingSheet {margin:0 auto 88px;padding-top:5px}
+.bookDesk .writingSheet .chapterTitle {
+  font-size:var(--type-chapter);line-height:1.55;letter-spacing:.045em;
+  font-weight:550;margin:0 0 clamp(22px,3.2vh,38px);color:#18392f
+}
+.bookDesk .writingSheet .script {
+  font:400 var(--type-prose)/var(--reading-leading,1.85) var(--paper-body);letter-spacing:.035em;color:#263630;
+  min-height:55dvh;caret-color:#27654d
+}
+.bookDesk .writingSheet .script::selection {background:#d8ece0}
+.bookDesk .paperFooter {min-height:55px;padding-inline:var(--inset);color:#6f8078}
+.bookDesk .paperFooter .accent {font-weight:400;font-size:var(--type-hint)}
+.bookDesk .paperFooter [role=progressbar] {margin-left:7px}
+.bookDesk .trialHistory summary {cursor:pointer;color:#426858;font-size:var(--type-ui)}
+.bookDesk .trialHistory[open] summary {margin-bottom:14px}
+@container book-page (max-width:600px) {
+  .bookDesk .desk>.top .bookIcon,.bookDesk .top .saved,.bookDesk .paperFooter [role=progressbar] {display:none}
+  .bookDesk .top .actions {gap:4px}
+  .bookDesk .desk>.top {gap:6px;padding-inline:16px}
+  .bookDesk .top .actions button[data-action="export"] .pc {display:none}
+  .bookDesk .manuscript {--type-prose:var(--type-lead);--type-chapter:var(--type-title)}
+  .bookDesk .paperFooter {padding-inline:15px}
+  .bookDesk .paperFooter .row {gap:4px}
+}
+@media (max-width:1199px) {
+  .bookDesk .directorTop {gap:5px}
+  .bookDesk .directorTop .actions {gap:1px}
+  .bookDesk .dock .writerTools .scopeButton {font-size:var(--type-caption)}
+  .writing.bookDesk .dock .composer>.box {padding:12px}
+}
+@media (max-width:759px) {
+  .writing.bookDesk .desk>.top:has(.actions button:nth-of-type(4)) {flex-wrap:nowrap;padding:0 10px;height:var(--header-h)}
+  .writing.bookDesk .desk>.top .actions:has(button:nth-of-type(4)) {flex-basis:auto;gap:0}
+  .bookDesk .top .actions .readEntry {padding-inline:7px}
+  .writing.split {--margin:20px}
+  .bookDesk .chapterBar {margin-top:22px;gap:4px}
+  .bookDesk .chapterBar .grow {display:block}
+  .bookDesk .paperFooter {padding-inline:14px}
+  .bookDesk .paperFooter .row {gap:2px}
+}
+@media (max-height:560px) {
+  .bookDesk .chapterBar {margin-top:10px}
+  .bookDesk .writingSheet .chapterTitle {margin:0 0 10px}
+  .bookDesk .dock .composer>.box>textarea {min-height:30px}
+  .writing.bookDesk .dock .composer>.box {padding:6px 11px}
+  .bookDesk .dock .composer {padding-block:6px 9px}
+  .bookDesk .thread {padding-block:6px}
+  .bookDesk .suggestions {margin-top:0}
+  .bookDesk .discussionLog:has(>button[aria-expanded=false]) {margin-block:-5px 0}
+  .bookDesk .chapterBar {min-height:34px}
+}
+
+.bookDesk .guestReply + .directions {margin-left:39px}
+.bookDesk .top .guestKeep {
+  color:var(--ink);background:var(--wash);border-radius:var(--fw-panel-radius);
+  padding-inline:13px;font-size:var(--type-ui)
+}
+.bookDesk .top .guestKeep:hover:enabled {background:#e2eee7}
+@container book-page (max-width:420px) {
+  .bookDesk .top .guestKeep {padding-inline:8px;font-size:var(--type-hint)}
+  .bookDesk .top .actions {gap:1px}
+}
+
+/* One text measure for the manuscript, its header and the actions below it. */
+.studio .writing.bookDesk .desk:not(.proposalDesk) > :is(.top,.pageTools,.paperFooter,.reviewNotice),
+.studio .writing.split .readerAux:has(.wholeStory) > :is(.wholeTools,.fileProject) {
+  padding-inline:max(var(--margin), (100% - var(--reading-measure,680px)) / 2)
+}
+.studio .writing.bookDesk .desk>.top {border:0}
+.studio .writing.bookDesk .desk>.top>.bookIcon {display:none}
+.studio .writing.bookDesk .desk>.pageTools {height:42px}
+.studio .writing.bookDesk .chapterBar {margin-top:clamp(10px,2vh,22px)}
+.studio .writing.split .desk>.top .readingLayout {margin-inline-end:-6px}
+@container book-page (max-width:500px) {
+  .studio .writing.bookDesk .desk>.pageTools {gap:5px}
+  .studio .writing.bookDesk .desk>.pageTools :is(.fileEntry,.versionEntry) {padding-inline:0}
+}

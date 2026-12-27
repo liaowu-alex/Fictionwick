@@ -1,70 +1,58 @@
 # Fictionwick
 
-[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-en-active.svg)](#fictionwick "English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@aaaffae553370d6f031e9f66e384a90165c0519d/lang-zh.svg)](examples/README.zh-CN.md#fictionwick-中文短篇创作 "切换到简体中文") &nbsp; ![Node.js 22.13+ · Python 3.10+ · License AGPL-3.0-only](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/badges.svg)
+**[Open the web studio](https://fictionwick.com/)**　·　[简体中文](examples/README.zh-CN.md)　·　[Read a story](https://fictionwick.com/?view=sample)　·　[Run locally](#run-locally)
 
-A local workspace for writing **Chinese short fiction**. Select a passage, ask AI for a different take and decide which lines belong in your story.
+Fictionwick is an AI writing studio for **Chinese short fiction**. Bring a first line, work out a scene with your creative director, then read the draft and decide which changes to keep. The interface and the sample story are available in Chinese and English.
 
-**Product website** · [fictionwick.com](https://fictionwick.com)
+[![The Fictionwick home page, with a writing box overlooking a sunlit coast.](examples/screens/coast-en.png)](https://fictionwick.com/)
 
-[Quick start](#quick-start) · [Full guide](README.en.md) · [Report an issue](https://github.com/liaowu-alex/talewick-community/issues)
+## A revision you can read
 
-![Reviewing a line in a Chinese short story. Switch between the original, a comparison and the revision before deciding whether to accept it.](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/demo.gif)
+In [*A Letter Ten Years Late*](https://fictionwick.com/?view=sample), Lin Xia gets a letter she mailed ten years ago. She won't open it until chapter three. An early draft of chapter two gave away what was inside.
 
-[Demo · 8 s MP4](https://github.com/liaowu-alex/talewick-community/blob/e3f615b2404f3501b3b30c5ed431096abe7729a2/demo.mp4) · [Video and screenshot ZIP](https://github.com/liaowu-alex/talewick-community/archive/e3f615b2404f3501b3b30c5ed431096abe7729a2.zip)
+> **First draft**　The letter said her father never boarded the ship.
+>
+> **Reader’s question**　“The envelope is still sealed. How does she know?”
+>
+> **Final draft**　She turned the envelope over. The blue thread still held the flap snugly shut. Had her father really boarded the ship that day?
 
-**Original**  “She gripped the key, her knuckles turning white.”<br>
-**Suggestion**  “She gripped the key, then slowly relaxed her hand.”
+Open [Behind the Story](https://fictionwick.com/?view=process) and expand **Compare drafts** in step three. Then [read the revised paragraph in context](https://fictionwick.com/?view=sample&at=edit). The thread gives Lin Xia something she can see, and the reader a reason to turn the page.
 
-## Manuscript review
+## Write your own opening
 
-![A sample chapter in review mode. The original sentence is crossed out in red and the suggested change appears in green.](https://cdn.jsdelivr.net/gh/liaowu-alex/talewick-community@e3f615b2404f3501b3b30c5ed431096abe7729a2/workspace.jpg)
+Try this line on the [coast](https://fictionwick.com/).
 
-Loosening her grip changes the mood of the scene. You can keep the original, accept the change or revisit an earlier version. The walkthrough uses screenshots of the built-in review sample. The lines above are translated from Chinese.
+> I answered a call for my father. At the other end of the line was my father at twenty.
 
-**Developer preview.** The interface is in Chinese. [Read six example stories](examples/README.md) or [see the start screen](examples/workspace.png).
+Choose **Brainstorm** to work through the scene. What could the caller say that would convince you it was him? In the studio, you can keep that conversation beside the manuscript, select a passage for revision, and compare the proposed text before accepting it.
 
-## Try a revision
+![The studio with a story shelf on the left, a conversation and review notes in the middle, and the candidate manuscript on the right. The screenshot uses a built-in Chinese demo.](examples/screens/studio.png)
 
-Give the assistant a premise.
+[Sign in to the web studio](https://fictionwick.com/#login) to work on saved stories. You can also [read six earlier stories](examples/README.md) here on GitHub.
 
-> Write a short story in Chinese. On his last day before retirement, a postman finds a letter addressed to him. The postmark is thirty years old. The handwriting is his daughter's.
+## Run locally
 
-When the draft is ready, select the paragraph where he opens the envelope. Try a specific request.
+| What you want to do | Where to start |
+| --- | --- |
+| Use the current studio with an account | [fictionwick.com](https://fictionwick.com/) runs in your browser. |
+| Explore the redesigned interface | The [web preview](modules/product/fictionwick-web/) runs the home page, story reader and guest editor with local samples. |
+| Write with your own model provider | The [classic workspace](README.en.md#quick-start) includes its original UI, local server and review tools. It uses a separate data store. |
 
-> Cut the sentence that explains how he feels. Show me what he does with the letter instead.
-
-Compare the two passages and choose which to keep. If you edit while the model is writing, Fictionwick saves its suggestion separately. You can restore earlier versions and export your story as TXT or Markdown.
-
-## Quick start
-
-You'll need Node.js 22.13 or later with npm, Python 3.10 or later available as `python3`, and a model API that supports tool calling.
-
-Fictionwick still uses the `talewick-community` repository, the `talewick-gui` directory, and the `TALEWICK_` prefix for environment variables.
+For the **web preview**, install Node.js 24 or later with npm, then run the following commands.
 
 ```sh
-git clone https://github.com/liaowu-alex/talewick-community.git
-cd talewick-community/modules/product/talewick-gui
+git clone https://github.com/liaowu-alex/Fictionwick.git
+cd Fictionwick/modules/product/fictionwick-web
 npm ci
-cp .env.example .env.local
+npm run dev
 ```
 
-In `.env.local`, set `TALEWICK_API_BASE_URL`, `TALEWICK_MODEL`, and `TALEWICK_API_KEY` for your provider. Keep the file private. Then run the following commands in the same directory.
+Open [127.0.0.1:5199](http://127.0.0.1:5199/). The preview uses no API key and makes no model calls. Copy your text before closing the tab. Opening the hosted studio will not transfer a local draft. The hosted backend, account data and deployment configuration are kept outside this repository.
 
-```sh
-npm run build
-npm start
-```
-
-Open [Fictionwick on your machine](http://127.0.0.1:4326). The reference library starts empty. You can write immediately or import your own TXT and Markdown files.
-
-## Where your writing goes
-
-The app runs locally. Drafting and review send prompts, manuscript text, and relevant references to your configured model provider. One story can incur charges for multiple requests.
-
-Fictionwick stores project state in your browser and task files in `.local-runs/`. Back up both before clearing browser storage. See [storage and model calls](README.en.md#data-and-model-calls) for details.
+**Desktop download**　An installer hasn't been published yet. Future installers will appear on [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases).
 
 ## Contributing
 
-Read the [contribution guide](CONTRIBUTING.en.md) and [development instructions](README.en.md#local-development). Please remove API keys and private writing from bug reports.
+[Report an issue](https://github.com/liaowu-alex/Fictionwick/issues) or read the [contribution guide](CONTRIBUTING.en.md). Mention which version you used and remove private writing, account details and API keys from reports.
 
-Original code is licensed under [AGPL-3.0-only](LICENSE). [Third-party materials](THIRD_PARTY_NOTICES.md) and [example stories](examples/README.md) have separate terms.
+[AGPL-3.0-only](LICENSE)　·　[Third-party notices](THIRD_PARTY_NOTICES.md)　·　[Reading examples and their terms](examples/README.md)

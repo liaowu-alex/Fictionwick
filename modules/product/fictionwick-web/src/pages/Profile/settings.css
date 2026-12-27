@@ -1,0 +1,150 @@
+@import './displaySettings.css';
+
+dialog.prefDialog {
+  --pref-ink:#163b34;--pref-muted:#55706a;--pref-accent:#216858;--pref-line:#234e401f;
+  --pref-soft:#28675610;--pref-surface:#fff;--pref-nav:#eef5f2;--pref-marker:#cf5931;
+  --pref-image:url('../../assets/coast-clear-tall.jpg');--pref-gutter:32px;--pref-head:72px;
+  position:fixed;inset:0;margin:auto;padding:0;width:min(844px,100% - 48px);
+  height:min(660px,100dvh - 64px);max-width:none;max-height:none;overflow:hidden;
+  border:1px solid var(--pref-line);border-radius:var(--fw-dialog-radius,12px);
+  color:var(--pref-ink);background:var(--pref-surface);box-shadow:0 22px 76px #112d322e,0 2px 12px #112d3212;
+  font-size:var(--type-ui);line-height:1.55;color-scheme:light
+}
+.prefDialog[data-mood=monet] {
+  --pref-nav:#eef4f7;--pref-image:url('../../assets/coast-monet-tall.jpg')
+}
+.prefDialog[data-mood=night] {
+  --pref-ink:#e0edf5;--pref-muted:#aec3d4;--pref-accent:#95dfd1;--pref-line:#b4d6f128;
+  --pref-soft:#88c5e71c;--pref-surface:#1a3047;--pref-nav:#12273f;--pref-marker:#ffa681;
+  --pref-image:url('../../assets/coast-night-tall.jpg');color-scheme:dark
+}
+dialog.prefDialog[open] {
+  display:grid;grid-template-columns:208px minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  animation:prefOpen .18s ease-out
+}
+.prefDialog::backdrop {background:rgba(17,38,44,.24);backdrop-filter:blur(5px)}
+.prefDialog .prefSidebar {
+  display:block;padding:0 12px;
+  background:linear-gradient(var(--pref-nav) 54%,color-mix(in srgb,var(--pref-nav) 84%,transparent) 72%,color-mix(in srgb,var(--pref-nav) 45%,transparent)),var(--pref-image) center bottom/100% auto no-repeat;
+  border-right:1px solid var(--pref-line);overflow-y:auto
+}
+.prefDialog :is(h1,h2,.prefGroup h3,strong) {color:var(--pref-ink);font-weight:600;margin:0}
+.prefDialog h1 {outline:none;box-shadow:none;display:flex;align-items:center;height:var(--pref-head);padding:0 14px;font-size:var(--type-title)}
+.prefDialog .prefSidebar nav {position:static;overflow:visible;width:auto;display:grid;gap:4px;margin-top:12px;background:transparent;color:inherit}
+.prefSidebar nav button {
+  width:100%;justify-content:flex-start;position:relative;gap:12px;min-height:44px;white-space:normal;
+  text-align:left;border-radius:6px;padding:8px 12px;font-size:var(--type-ui);color:var(--pref-ink)
+}
+.prefDialog .prefSidebar nav button[aria-current] {color:var(--pref-ink);background:color-mix(in srgb,var(--pref-accent) 11%,transparent);font-weight:600}
+.prefSidebar nav button[aria-current]::before {
+  content:"";position:absolute;left:0;top:calc(50% - 10px);width:3px;height:20px;background:var(--pref-marker);border-radius:0 2px 2px 0
+}
+.prefSidebar nav svg,.prefDialog .prefClose svg,.prefDialog .prefBack svg {width:18px;height:18px;flex:none}
+.prefSidebar nav svg:last-child {color:var(--pref-muted)}
+.prefSidebar nav svg:first-child {color:var(--pref-accent)}
+.prefDialog .prefBack,.prefSidebar nav svg:last-child {display:none}
+.prefDialog .prefMain {display:grid;grid-template-rows:var(--pref-head) minmax(0,1fr);min-width:0;min-height:0}
+.prefHeader {display:flex;align-items:center;gap:8px;padding:0 var(--pref-gutter)}
+.prefDialog h2 {font-size:var(--type-section);outline:none;box-shadow:none;padding-right:36px}
+.prefDialog :is(.prefClose,.prefBack) {
+  color:var(--pref-muted);width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:6px;justify-content:center
+}
+.prefDialog .prefClose {position:absolute;top:calc(var(--pref-head) / 2 - 17px);right:calc(var(--pref-gutter) - 8px)}
+.prefDialog .prefContent {
+  padding:0 var(--pref-gutter) 32px;overflow-y:auto;mask-image:linear-gradient(#000 0 calc(100% - 16px),transparent);overscroll-behavior:contain;min-width:0;
+  animation:prefSwap .16s ease-out;scrollbar-width:thin;scrollbar-color:var(--pref-line) transparent
+}
+.prefDialog .prefGroup {display:grid;gap:0;padding-block:8px;min-width:0}
+.prefGroup + .prefGroup {margin-top:8px;padding-top:24px;border-top:1px solid var(--pref-line)}
+.prefDialog .prefGroup h3 {font-size:var(--type-body);line-height:1.5;color:var(--pref-accent);margin-bottom:8px}
+.prefDialog .prefRow {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  gap:8px 16px;min-width:0;min-height:52px;padding-block:8px;font-size:var(--type-ui)
+}
+.prefRow > div:not(.prefChoices) {flex:1 1 160px;min-width:0;overflow-wrap:anywhere}
+.prefGroup :is(strong,small) {display:block}
+.prefDialog .prefGroup strong {font-size:var(--type-ui);font-weight:400}
+.prefGroup :is(small,p),.prefContent > [role=alert] {font-size:var(--type-hint);line-height:1.6;color:var(--pref-muted);margin:4px 0}
+.prefContent [role=alert] {color:var(--pref-marker)}
+.prefDialog .prefStack {display:grid;gap:8px;padding-top:12px}
+.prefGroup :is(input,select,textarea) {
+  min-width:0;max-width:100%;background-color:var(--pref-surface);color:var(--pref-ink);
+  border-radius:var(--fw-control-radius,8px);border:1px solid var(--pref-line);
+  padding:8px 12px;font-size:var(--type-ui);line-height:1.5;box-shadow:none
+}
+.prefGroup .prefRow select {padding-inline-end:32px;width:min(188px,100%);text-overflow:ellipsis}
+.prefGroup input[type=password] {width:min(248px,100%)}
+.prefGroup textarea {resize:vertical;width:100%;min-height:88px;max-height:240px}
+.prefGroup :is(input,textarea)::placeholder {color:var(--pref-muted)}
+.prefDialog button.prefSwitch {
+  display:inline-flex;flex:none;position:relative;min-height:0;min-width:0;width:36px;height:21px;
+  padding:0;border-radius:20px;background:color-mix(in srgb,var(--pref-muted) 38%,transparent)
+}
+.prefSwitch::before {
+  content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--pref-surface);
+  box-shadow:0 1px 3px #112d3226;transition:transform .18s ease-out
+}
+.prefDialog .prefSwitch[aria-checked=true] {background:var(--pref-accent)}
+.prefSwitch[aria-checked=true]::before {transform:translateX(15px)}
+.prefDialog .prefLink,.prefActions button {min-height:34px;font-size:var(--type-ui);padding-inline:8px;gap:6px;color:var(--pref-accent)}
+.prefDialog .prefLink {padding-inline:0;justify-self:start}
+.prefGroup .prefActions {display:flex;justify-content:flex-end;gap:12px;padding-top:12px}
+.prefDialog .prefActions .primary {background:var(--pref-accent);color:var(--pref-surface);padding-inline:16px}
+.prefDialog button {transition:background-color .15s,color .15s,box-shadow .15s}
+.prefDialog :is(button,input,select,textarea,summary):focus-visible {outline:2px solid var(--pref-accent);outline-offset:2px}
+.prefDialog button:disabled {opacity:.52;cursor:not-allowed}
+@media(hover:hover) {
+  .prefDialog :is(.prefLink,.prefClose,.prefBack,.prefSidebar button:not([aria-current]),.prefChoices button[aria-pressed=false]):enabled:hover {background:var(--pref-soft);color:var(--pref-accent)}
+  .prefScenes button:enabled:hover img {filter:brightness(1.06)}
+}
+@media(max-width:680px) {
+  dialog.prefDialog[open] {--pref-gutter:16px;--pref-head:64px;width:100%;height:100dvh;border:0;border-radius:0;grid-template-columns:1fr}
+  .prefDialog[data-detail=true] .prefSidebar,.prefDialog[data-detail=false] .prefMain {display:none}
+  .prefDialog .prefSidebar {padding-inline:8px;border:0}
+  .prefDialog .prefSidebar h1,.prefDialog .prefSidebar nav button {padding-inline:8px}
+  .prefDialog .prefSidebar nav {margin:0}
+  .prefDialog .prefSidebar nav button {min-height:48px}
+  .prefDialog .prefSidebar nav svg:last-child {display:block;margin-left:auto}
+  .prefDialog .prefBack {display:inline-flex;margin-inline-start:-8px}
+  .prefDialog .prefScenes {gap:12px}
+  .prefDialog .prefScenes button img {height:clamp(54px,17vw,90px)}
+  .prefDialog .prefChoices button {min-width:32px;padding-inline:8px}
+  .prefDialog .prefRow > div:not(.prefChoices) {flex-basis:130px}
+  .prefDialog .prefRow select {width:min(164px,100%)}
+}
+@keyframes prefOpen {from {opacity:0;transform:translateY(6px)}}
+@keyframes prefSwap {from {opacity:.65;transform:translateY(3px)}}
+@media(prefers-reduced-transparency:reduce) {
+  .prefDialog::backdrop {backdrop-filter:none}
+  .prefDialog .prefSidebar {background:var(--pref-nav)}
+}
+@media(prefers-reduced-motion:reduce) {
+  dialog.prefDialog[open],.prefDialog .prefContent {animation:none}
+  .prefDialog .prefSwitch::before {transition:none}
+}
+
+.prefIdentity .mailForm {
+  --muted:var(--pref-muted);
+  display:grid;gap:8px;min-width:0;margin-top:12px;font-size:var(--type-ui)
+}
+.prefIdentity .mailForm input {
+  display:block;width:100%;font-size:var(--type-lead);min-height:46px
+}
+.prefIdentity .mailForm input::placeholder {font-size:var(--type-hint)}
+.prefIdentity .loginSecret input {padding-right:48px}
+.prefIdentity .loginSecret button {color:var(--pref-muted)}
+.prefIdentity .authorEmailTop {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.prefIdentity .mailForm .prefLink {font-size:var(--type-hint)}
+.prefIdentity .mailForm .prefActions {flex-wrap:wrap}
+.prefIdentity :is(button,input):enabled:hover {border-color:var(--pref-accent)}
+.prefIdentity :is(button,input):enabled:active {box-shadow:inset 0 0 0 1px var(--pref-accent)}
+.prefIdentity :is(button,input):disabled {opacity:.52}
+.prefDialog .prefIdentity :is(button,input):focus-visible {
+  outline:none;box-shadow:0 0 0 1px var(--pref-accent),0 0 0 4px color-mix(in srgb,var(--pref-accent) 16%,transparent)
+}
+.prefDialog .prefIdentity .mailForm {gap:4px}
+.prefDialog .prefIdentity .mailForm input,.prefDialog .prefIdentity .mailForm .primary {min-height:48px}
+.prefDialog .prefIdentity .mailForm .prefActions {padding-top:16px}
+.prefDialog .prefIdentity .mailForm button {white-space:normal}
+.prefDialog .prefIdentity .mailPassword {min-width:0}
+.prefDialog .prefIdentity .mailPassword p:last-child {margin:16px 0 0}

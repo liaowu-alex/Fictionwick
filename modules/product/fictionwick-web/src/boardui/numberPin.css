@@ -1,0 +1,46 @@
+/* Use an explicit box: font baselines, line wrapping and generic button icon
+   sizes must never move the tip away from its anchor. */
+.numberPin {
+  position:relative;display:inline-block;vertical-align:middle;flex:none;
+  width:18px;height:22px;pointer-events:none;user-select:none
+}
+.numberPin.numberPin>svg {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  fill:var(--pin-fill,#c8e4d7);transition:fill var(--fw-state,160ms) ease
+}
+.numberPin.numberPin>.pinValue {
+  position:absolute;inset:0 0 4px;display:grid;place-items:center;
+  padding:0;background:transparent;color:var(--pin-ink,#134937);
+  font:600 var(--type-caption)/1 var(--paper-body);font-variant-numeric:tabular-nums;
+  letter-spacing:0;transition:color var(--fw-state,160ms) ease
+}
+.numberPin>.pinValue[data-number]::before {content:attr(data-number)}
+.numberPin[data-digits="2"]>.pinValue {letter-spacing:-.035em}
+.numberPin:not([data-digits="1"],[data-digits="2"])>.pinValue {transform:scaleX(.72);letter-spacing:-.055em}
+.writing :is(.pinBadge,.queueRow,.previewRow,.sentNote,.reviewPhrase,.reviewSpot,.proposalReceipt,.proposalRevision,.pinnedInk>span) {
+  --pin-fill:#c8e4d7;--pin-ink:#134937;--pin-selected:#20664f;
+  --pin-kind:var(--night-accent,#20664f);--pin-wash:var(--night-accent,#36a979)
+}
+.writing :is(.pinBadge,.queueRow,.previewRow,.sentNote,.proposalReceipt,.proposalRevision,.pinnedInk>span)[data-mode=discuss] {
+  --pin-fill:#cce4fa;--pin-ink:#153e71;--pin-selected:#245b9a;
+  --pin-kind:var(--night-discussion,#245b9a);--pin-wash:var(--night-discussion,#4693e3)
+}
+.writing :is(.pinBadge,.queueRow,.previewRow,.pinnedInk>span)[data-mode=auto] {
+  --pin-fill:#ffe1a6;--pin-ink:#603802;--pin-selected:#865108;
+  --pin-kind:var(--night-pending,#865108);--pin-wash:var(--night-pending,#f4a01b)
+}
+.writing :is(.pinBadge,.queueRow,.previewRow,.pinnedInk>span):is([data-skip=true],[data-omit=true]) {
+  --pin-fill:#e3e6e4;--pin-ink:#505d56;--pin-selected:#56665e;
+  --pin-kind:var(--night-muted,#52625a);--pin-wash:var(--night-muted,#7d8782)
+}
+.writing :is(.pinBadge,.queueRow,.previewRow,.sentNote,.reviewPhrase,.reviewSpot,.proposalReceipt)[data-active=true],
+.writing :is(.pinBadge,.queueJump,.sentNote,.spotNumber,.spotAnchor):is(:hover,:focus-visible) .numberPin {
+  --pin-fill:var(--pin-selected);--pin-ink:white
+}
+@media (forced-colors:active) {
+  .numberPin.numberPin>svg {fill:CanvasText;forced-color-adjust:none}
+  .numberPin.numberPin>.pinValue {color:Canvas;forced-color-adjust:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  .numberPin.numberPin>svg,.numberPin.numberPin>.pinValue {transition:none}
+}

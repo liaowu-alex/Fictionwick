@@ -1,0 +1,57 @@
+.writing .messageTime,
+.writing .deliveryBar time {
+  color:#657970;
+  font-size:var(--type-caption);
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  line-height:1.55;
+}
+.writing .messageTime {
+  display:inline-flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:0 6px;
+}
+.writing .talkContent .msg:has(+.sentTime) {margin-bottom:4px}
+.writing .talkContent .sentTime {
+  display:flex;
+  justify-content:flex-end;
+  margin:0 2px 16px auto;
+}
+.writing .replyActions {flex-wrap:wrap}
+.writing .replyActions .messageTime {margin-right:8px}
+.writing .guestReply+.messageTime,
+.writing .trialHistory .reply+.messageTime {display:flex;margin-block:0 13px}
+.writing .deliveryBar {
+  color:#62483b;
+  background:#fff8f3;
+  box-shadow:inset 0 0 0 1px #ebdacf;
+  border-radius:var(--fw-panel-radius);
+  padding:11px 14px 9px;
+  margin:0 0 10px;
+  text-align:left;
+  font-size:var(--type-caption);
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.writing .deliveryBar p {margin:4px 0;color:inherit;font-size:inherit;line-height:inherit}
+.writing .deliveryTitle,.writing .deliveryActions,.writing .deliveryBar.sending {
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.writing .deliveryTitle {color:#97452b;font-size:var(--type-hint)}
+.writing .deliveryBar svg {width:16px;height:16px}
+.writing .deliveryBar time {margin-left:auto}
+.writing .deliveryBar.sending {
+  box-shadow:none;background:none;color:var(--muted);margin-bottom:4px;padding:0 9px;
+}
+.writing .deliveryActions {gap:3px;margin:6px -6px 0}
+.writing .deliveryActions button {
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:30px;padding:4px 8px;border:none;border-radius:8px;background:transparent;
+  color:inherit;font-size:var(--type-hint);
+}
+.writing .deliveryActions button:first-child {background:#f6e9df;color:#85442f;font-weight:550}
+.writing .deliveryActions button:hover:not(:disabled) {background:#f2e2d6}
+.writing .deliveryActions [role=status] {margin-inline:5px}
+.writing .fileWarning {display:flex;align-items:center;gap:2px 14px;flex-wrap:wrap}
+.writing .fileWarning .deliveryActions {margin-block:0;margin-left:auto}

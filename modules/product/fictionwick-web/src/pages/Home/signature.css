@@ -1,0 +1,36 @@
+.fwSignature {position:relative;aspect-ratio:830.969 / 318.8}
+.fwSignature > svg {display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fwHome .fwSignature button {
+  position:absolute;inset-block:0;min-height:0;min-width:0;background:transparent;
+  -webkit-tap-highlight-color:transparent
+}
+.fwSignature .fwFly {left:0;width:34%}
+.fwSignature .fwFly:disabled {opacity:1;cursor:default}
+.fwSignature .fwRain {left:34%;width:66%}
+.fwSignature[data-flight=loading] .fwArrival {visibility:hidden}
+.fwArrival {transform-origin:135px 144px}
+.fwPlumage {transform-origin:951px 565px}
+.fwNearWing {transform-origin:621px 612px}
+.fwBackWing {transform-origin:561px 651px}
+
+.fwLetterDrop {--delay:0ms}
+.fwLetterDrop:nth-child(2) {--delay:160ms}
+.fwLetterDrop:nth-child(3) {--delay:345ms}
+.fwLetterDrop path {transform-origin:0 13px;animation:fwDot 940ms var(--delay) both}
+.fwLetterDrop ellipse {transform-origin:0 151px;animation:fwRing 435ms calc(450ms + var(--delay)) ease-out both}
+@keyframes fwDot {
+  0% {transform:translateY(0) scale(1)}
+  15% {transform:translateY(-7px) scale(1.32,1.42);animation-timing-function:ease-in}
+  28% {transform:translateY(17px) scale(1,1.7);fill:#229582}
+  39% {transform:translateY(83px) scale(.97,1.58);fill:#5ca391;animation-timing-function:ease-in}
+  48% {transform:translateY(131px) scale(1.22,.83);fill:#235d52;opacity:1}
+  50% {transform:translateY(138px) scale(1.8,.26);opacity:0}
+  51%,62% {transform:translateY(3px) scale(.05);opacity:0}
+  84% {transform:translateY(-1px) scale(1.09);opacity:1}
+  100% {transform:translateY(0) scale(1)}
+}
+@keyframes fwRing {
+  0% {opacity:0;transform:scale(.15)}
+  19% {opacity:.85}
+  100% {opacity:0;transform:scale(1.65,1.32)}
+}

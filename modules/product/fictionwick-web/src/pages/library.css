@@ -1,0 +1,104 @@
+/* The shelf, ideas and skills all measure from the available pane, not
+   the viewport. No nested container adds another horizontal inset. */
+.studio :is(.shelf-scroll,.skillScroll,.top:has(+.shelf-scroll,+.skillScroll)) {
+  container:library / inline-size;
+  scrollbar-width:thin;
+  scrollbar-gutter:stable both-edges
+}
+:is(.shelf-scroll,.skillScroll) {flex:1}
+/* Giving the fixed bar and the scroll area matching scrollbar gutters also
+   preserves the grid on systems where the scrollbar takes up real space. */
+:is(.shelf-view,.skillShell,.top:has(+.shelf-scroll,+.skillScroll)>*) {
+  --library-width:940px;
+  --library-inset:48px;
+  --library-edge:max(var(--library-inset), (100% - var(--library-width)) / 2);
+  @container library (max-width:1000px) {--library-inset:32px}
+  @container library (max-width:600px) {--library-inset:16px}
+}
+.studio .top:has(+.shelf-scroll,+.skillScroll) {
+  padding-inline:0;gap:8px;overflow:hidden;
+  &>:first-child {margin-inline-start:var(--library-edge)}
+  &>.actions {margin-inline-end:var(--library-edge)}
+  &>.letterHome {display:none}
+  &>:is(.crumb,.railLauncher) {justify-content:start;padding-inline:0}
+  &>.crumb {min-width:0;max-width:none;overflow:hidden}
+  &>.crumb svg {color:var(--muted)}
+}
+:is(.shelf-view,.skillShell) {
+  --library-top:48px;
+  --library-section:24px;
+  --library-group:16px;
+  --library-row:20px;
+  --library-small:8px;
+  --library-control:40px;
+  --library-search:260px;
+  margin:var(--library-top) var(--library-edge) 72px;
+  color:var(--ink)
+}
+.libraryHead,.libraryActions,.libraryControls {
+  display:flex;align-items:center;flex-wrap:wrap;gap:var(--library-group);
+  justify-content:space-between
+}
+.libraryHead h1 {
+  color:var(--ink);font:600 var(--type-page)/1.4 var(--paper-body);
+  letter-spacing:.02em;outline:none;box-shadow:none
+}
+.libraryActions {margin-inline-start:auto;gap:var(--library-small);justify-content:flex-end}
+.studio .libraryActions button {
+  min-height:var(--library-control);padding-inline:16px;gap:6px;
+  white-space:nowrap;border-radius:var(--fw-control-radius);font-size:var(--type-ui)
+}
+.libraryActions .libraryImport {color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.libraryControls {
+  margin-block:var(--library-section) var(--library-group);
+  min-height:var(--library-control)
+}
+.studio[data-writing-scene] :is(.shelf-view,.skillShell) :is(.shelf-filter,.skillFilters,.shelf-ideaBar) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:var(--library-small) var(--library-section);
+  padding:0;margin:0;
+  & button {
+    min-width:0;min-height:36px;white-space:nowrap;padding:6px 0;gap:6px;
+    color:var(--muted);font-size:var(--type-ui);font-weight:400
+  }
+  & button:enabled:hover {color:var(--ink);background:transparent}
+  & button[aria-pressed=true] {color:var(--ink);font-weight:600}
+  & button[aria-pressed=true]::after {left:0;width:100%}
+  @container library (max-width:600px) {
+    column-gap:16px;
+    & button {font-size:var(--type-hint);gap:4px}
+  }
+}
+.libraryControls :is(.shelf-search,[data-input-size]) {
+  margin-inline-start:auto;width:var(--library-search);max-width:100%;flex:none
+}
+.studio .shelf-view :is(.shelf-search,.ideaSearch) {
+  display:flex;align-items:center;position:relative;color:var(--muted)
+}
+.studio .shelf-view :is(.shelf-search,.ideaSearch)>svg {
+  position:absolute;left:12px;width:16px;height:16px;pointer-events:none
+}
+.studio .shelf-view :is(.shelf-search,.ideaSearch) input {
+  min-height:var(--library-control);padding:7px 36px;font-size:var(--type-ui);
+  color:var(--ink);border-radius:var(--fw-control-radius)
+}
+.studio :is(.shelf-view,.skillShell) input:placeholder-shown {text-overflow:ellipsis}
+.studio :is(.shelf-view,.skillShell) input::placeholder {font-size:var(--type-hint);color:var(--muted)}
+.shelf-search button {position:absolute;right:4px}
+@container library (max-width:1000px) {
+  :is(.shelf-view,.skillShell) {--library-top:32px}
+}
+@container library (max-width:830px) {
+  .libraryControls {flex-direction:column-reverse;align-items:stretch;gap:var(--library-group)}
+  .libraryControls :is(.shelf-search,[data-input-size]) {width:100%}
+}
+@container library (max-width:600px) {
+  :is(.shelf-view,.skillShell) {
+    --library-top:24px;--library-group:12px;
+    --library-section:20px;--library-row:16px
+  }
+  .studio .libraryActions button {padding-inline:10px;gap:4px}
+  .libraryHead {gap:var(--library-small)}
+}
+@container library (max-width:465px) {
+  .libraryHead .libraryActions button svg,.shelf-filter :is(small,svg) {display:none}
+}

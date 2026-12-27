@@ -1,0 +1,49 @@
+.billing, .grantInfo { overflow-wrap: anywhere }
+.billing .stack > *, .grantInfo > * { flex: none }
+.billing .compact, .grantInfo.compact { gap: 8px }
+.progressCosts { padding: 4px }
+.billing .row { align-items: end }
+.billing .row > label { flex: 1 1 160px }
+.billing label { display: grid; gap: 4px; min-width: 0 }
+.billing input, .billing select {
+  width: 100%; min-width: 0; max-width: 100%; padding: 6px 12px; min-height: 36px;
+  border: .5px solid var(--line); background-color: white; border-radius: 8px;
+  font: inherit; color: inherit; transition: background-color .14s ease, border-color .14s ease;
+}
+.billing select:enabled:hover { border-color: #c6cbce; background-color: #f0f1f2 }
+.billing select:enabled:active { border-color: var(--red); background-color: #e6e8ea }
+.billing select:focus-visible, .billing select:focus { outline: none; box-shadow: var(--focus) }
+.billing select:disabled { opacity: .45 }
+.billing :is(button, label, strong) { overflow-wrap: anywhere; min-width: 0 }
+.billing .reveal > div > div { padding: 4px }
+.billingFields, .amounts { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+.amounts { color: var(--muted); font-size: var(--type-caption); text-align: right; grid-template-columns: repeat(4, minmax(0,1fr)) }
+.amounts strong { color: #262a2d; font-size: var(--type-ui); display: block; font-weight: 600 }
+.amounts .accent { color: var(--red) }
+.billingWarning { color: #95601d }
+.billingSuccess { color: #28705c }
+.billing .right { text-align: right }
+.billing .line:first-child { padding-top: 0 }
+.billing .line:last-child { padding-bottom: 0 }
+.billing .group { width: 100%; font-weight: 400 }
+.billing .subsection { background: #f7f8f9; border-radius: 8px; padding: 12px }
+.billing .details { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 }
+.billing dt { color: var(--muted) }
+.billing dd { text-align: right; margin: 0; min-width: 0 }
+.grantInfo { max-height: 40dvh; padding: 16px; margin: 12px 0; background: #f7f8f9; border-radius: 12px }
+.welcome .grantInfo p { margin: 0; color: inherit }
+.composer .grantInfo small svg { color: inherit }
+@media (min-width: 760px) {
+  .welcome .grantInfo { max-height: none }
+  .billing .callFilters { grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .callFilters label:nth-last-child(-n+2) { grid-column: span 2 }
+}
+@media (max-width: 620px) {
+  .billingFields { grid-template-columns: minmax(0,1fr) }
+  .amounts { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .billing .row > label { flex-basis: 100% }
+  .billing .row > button { flex-grow: 1 }
+}
+@media (max-width: 759px), (pointer: coarse) {
+  .billing input, .billing select { min-height: 40px }
+}

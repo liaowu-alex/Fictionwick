@@ -1,0 +1,42 @@
+/* Fictionwick T1–T8, documented in DESIGN.md. Keep each size in one place. */
+:root {
+  /* Explicit reader sizes keep their physical values across UI settings. */
+  --type-fixed-title: 22px;
+  --type-fixed-section: 18px;
+  --type-fixed-lead: 16px;
+  --display-scale: 1;
+  --type-page: calc(28px * var(--display-scale));
+  --type-title: calc(var(--type-fixed-title) * var(--display-scale));
+  --type-section: calc(var(--type-fixed-section) * var(--display-scale));
+  --type-lead: calc(var(--type-fixed-lead) * var(--display-scale));
+  --type-body: calc(15px * var(--display-scale));
+  --type-ui: calc(14px * var(--display-scale));
+  --type-hint: calc(13px * var(--display-scale));
+  --type-caption: calc(12px * var(--display-scale));
+
+  /* Writing roles follow their own available space. */
+  --type-chapter: var(--type-page);
+  --type-prose: var(--type-section);
+  --type-pane: var(--type-section);
+  --type-chat: var(--type-lead);
+  --type-author: var(--type-body);
+  --type-opening: var(--type-body);
+  /* The handwritten invitation sits directly below the studio swallow. */
+  --type-invitation: calc(var(--type-page) * 1.2);
+  --type-invitation-compact: calc(var(--type-title) * 1.2);
+}
+:root[data-display-scale="large"] { --display-scale: 1.1 }
+:root[data-display-scale="larger"] { --display-scale: 1.2 }
+
+@media (max-width:760px), (max-height:510px) and (orientation:landscape) {
+  :root {
+    --type-page: var(--type-title);
+    --type-opening: var(--type-ui);
+    --type-pane: var(--type-lead);
+    --type-chat: var(--type-body);
+    --type-author: var(--type-ui);
+  }
+}
+@media (max-width:600px) {
+  :root { --type-prose: var(--type-lead) }
+}

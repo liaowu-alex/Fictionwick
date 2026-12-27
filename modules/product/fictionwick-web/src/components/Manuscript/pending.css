@@ -1,0 +1,92 @@
+/* Transparent washes follow the exact glyph bounds; a separate number stays in the leading. */
+.writing .pinnedInk i {
+  background:color-mix(in srgb,var(--pin-wash) 17%,transparent);border-radius:5px;
+  transition:background-color var(--fw-state,160ms) ease
+}
+.writing .pinnedInk [data-active=true] i {
+  background:color-mix(in srgb,var(--pin-wash) 34%,transparent)
+}
+.writing .desk:has(>.manualPreview)>:is(.chapterBar,.chapterPanel,.draftCopies,.passageNotice,.paperFooter,.passageEditor),
+.writing .desk>:is(.paperFooter,.passageEditor)[hidden] {display:none}
+.writing .desk .manualActions {
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  border-top:1px solid var(--paper-rule);padding-inline:var(--inset);background:white
+}
+.manualActions small {margin-right:auto;color:#5a7469;font-size:var(--type-hint)}
+.manualActions button {font-size:var(--type-ui);white-space:nowrap}
+.manualActions .primary {border-radius:var(--fw-control-radius);padding:8px 16px}
+.manualPreview .revisionChapter:last-child {padding-bottom:20dvh}
+.writing .desk:has(>.manualPreview[data-staged=true])>.top .actions > :not([data-action="show-chat"]) {display:none}
+.writing .desk>.reviewStorageNotice {
+  flex:none;padding:6px var(--inset);font-size:var(--type-hint);line-height:1.6;color:var(--muted)
+}
+.writing .paperFooter .seeRevisions {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#96b6a5}
+@container book-page (max-width:605px) {
+  .writing .paperFooter:has(.seeRevisions) .pc {display:none}
+  .writing .paperFooter:has(.seeRevisions,.pendingCount) .helpSelect {display:none}
+}
+@container book-page (max-width:436px) {
+  .writing .paperFooter:has(.seeRevisions,.pendingCount)>.row:first-child {display:none}
+  .writing .paperFooter:has(.seeRevisions,.pendingCount)>.row:last-child {width:100%}
+  .writing .paperFooter .seeRevisions {margin-right:auto}
+  .writing .paperFooter .accent {padding-inline:4px;white-space:nowrap}
+  .writing .desk .manualActions {gap:6px;padding-inline:12px}
+  .manualActions small {font-size:var(--type-caption)}
+  .manualActions .primary {padding-inline:12px}
+}
+@container manuscript (max-width:476px) {
+  .writing .selectionActions button {padding-inline:9px;gap:3px}
+  .writing .selectionActions button:not(.rememberSentence) svg {display:none}
+}
+@container manuscript (max-width:350px) {
+  .writing .selectionActions {font-size:var(--type-caption)}
+  .writing .selectionActions button {padding-inline:6px}
+  .writing .selectionActions .rememberSentence {padding-inline:3px;min-width:22px}
+}
+.writing .groupReply {margin:12px 0 20px}
+.writing .groupReply summary {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:var(--type-ui);font-weight:550;cursor:pointer;color:#205846;
+  padding:12px 0;border-block:1px solid var(--paper-rule)
+}
+.writing .groupReply summary::-webkit-details-marker {display:none}
+.writing .groupReply summary small {font-size:var(--type-caption);font-weight:400;color:var(--muted)}
+.writing .groupReply summary svg {width:16px;height:16px;flex:none}
+.writing .groupReply summary svg:last-child {margin-left:auto}
+.writing .groupReply[open] summary {margin-bottom:16px}
+.writing .groupReply[open] summary svg:last-child {transform:rotate(180deg)}
+
+.writing .desk .chapterOrdinal {
+  display:block;font-size:var(--type-hint);font-weight:500;letter-spacing:.08em;color:#547265
+}
+.writing .passageEditor:has(.pinNumbers) .writingSheet .script {
+  line-height:max(calc(var(--reading-leading,1.85) * 1em),var(--pin-leading,0px))
+}
+.pinNumbers {position:absolute;z-index:1;pointer-events:none}
+.writing .pinNumbers button.pinBadge,
+.writing .pinNumbers button.pinBadge:enabled:is(:hover,:active,:focus-visible) {
+  position:absolute;pointer-events:auto;display:grid;place-items:center;
+  width:18px;height:22px;min-width:0;min-height:0;padding:0;
+  background:transparent;box-shadow:none;border-radius:50% 50% 42% 42%;
+  transform-origin:bottom center;scroll-margin:28px;line-height:1;
+  transition:none;scale:none
+}
+.writing .pinNumbers button.pinBadge:focus-visible {outline-offset:0}
+@media (prefers-reduced-motion:reduce) {
+  .writing .pinnedInk i {transition:none}
+}
+.writing .dock .queueSlot {display:contents}
+.writing .dock:has(.passageQueue) > .composer {display:none}
+.writing .paperFooter:has(.pendingCount,.reopenGroup) :is(.helpSelect,.pc) {display:none}
+.writing .paperFooter .reopenGroup {white-space:nowrap}
+.writing .dock .queueSlot>.toPassage {margin:0 auto 8px;display:flex}
+@container book-page (max-width:520px) {
+  .writing .paperFooter:has(.reopenGroup)>.row:first-child {display:none}
+  .writing .paperFooter:has(.reopenGroup)>.row:last-child {gap:5px;flex-wrap:wrap}
+}
+
+.selectionActions .markPassage {background:#ffffff17}
+@media (max-width:420px) {
+  .writing .selectionActions button {padding-inline:5px;gap:3px}
+  .writing .selectionActions .markPassage svg {display:none}
+}

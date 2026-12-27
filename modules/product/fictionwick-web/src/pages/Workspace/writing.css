@@ -1,0 +1,267 @@
+/* Keep the writing canvas separate from navigation and administration. */
+.workspace.writing {
+  --paper-ink: #143c36;
+  --paper-wash: #edf4f0;
+  --paper-rule: #dfe9e3;
+  --paper-faint: #f7faf8;
+  --paper-rust: #b74632;
+  color: #243a35;
+  background: white;
+}
+.writing :is(h1,h2,h3,.crumb) { color: var(--paper-ink); font-family: var(--paper-body) }
+.writing :is(.msg,.reply,.composer textarea,.reviewPage p) { font-family: var(--paper-body) }
+.writing :is(h2,h3) { font-weight: 550 }
+.writing .desk > .top { background: white; gap: 12px }
+.writing .top .crumb { font-size: var(--type-body); font-weight: 550 }
+.writing .top .stage { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.writing .actions { color: #435c55; font-size: var(--type-hint) }
+.writing .actions .readEntry { color: var(--paper-ink); background: var(--paper-wash); padding-inline: 10px }
+.writing .actions .readEntry:hover:enabled { background: #e3ede7 }
+.writing .top .actions [aria-expanded="true"] { color: var(--paper-ink); background: var(--paper-wash) }
+.writing .desk > .namebar { padding-block: 14px }
+.writing .desk > .namebar input { max-width: 480px }
+
+/* A single centered composition for both the idea and the first manuscript. */
+.writing .welcome { padding: clamp(20px,7vh,88px) 32px clamp(32px,12vh,140px) }
+.writing .startInner { max-width: 690px }
+.writing .mergeHint { margin: 0 0 10px; padding: 8px 11px; color: #266050; background: var(--paper-wash); border-radius: 8px; font-size: var(--type-hint); text-align: left }
+.writing .paperbird { margin-bottom: 22px }
+.writing .paperbird img { width: 88px; height: 88px; object-fit: contain }
+.writing .welcome h1 { font-size: var(--type-page); line-height: 1.4; font-weight: 550; letter-spacing: .025em }
+.writing .startInner > p { margin: 11px 0 32px; font-size: var(--type-body); color: var(--muted) }
+.writing .starters { gap: 10px; margin-top: 22px }
+.writing .starter {
+  padding: 9px 13px; border: 0; border-radius: 9px; color: #49655c;
+  font-size: var(--type-ui); background: transparent; gap: 7px;
+}
+.writing .starter svg { color: #477867 }
+.writing .starter:is(:enabled:hover,[aria-expanded="true"]) { color: var(--paper-ink); background: var(--paper-wash) }
+.writing .ideaList { margin: 20px auto 0; padding-top: 16px; text-align: left; border-top: 1px solid var(--paper-rule) }
+.writing .ideaList h3 { font-weight: 500; margin: 0 12px 8px }
+.writing .ideaList button {
+  width: 100%; text-align: left; justify-content: space-between; color: #50685f; padding: 12px;
+  font-weight: 400; line-height: 1.65;
+}
+.writing .ideaList button:hover { background: var(--paper-faint); color: var(--paper-ink) }
+.writing .ideaList svg { color: var(--paper-rust) }
+
+/* Author inputs and the confirmation gate for full delegation. */
+.writing .composer > .box {
+  padding: 16px 18px 13px; border: 1px solid #cedfd5; border-radius:var(--fw-dialog-radius);
+  box-shadow: 0 6px 28px #183f3008, 0 1px 3px #183f3005;
+  background: white;
+}
+.writing .composer > .box:focus-within { border-color: #719e8d; box-shadow: 0 0 0 3px #3965570c }
+.writing .composer > .box > textarea {
+  padding: 2px 2px 6px; color: #223833; background: transparent;
+  line-height: 1.75; outline: 0; box-shadow: none; border: 0;
+}
+.writing .composer > .box > textarea:focus-visible { outline: none }
+.writing .composer textarea::placeholder { color: #798a83 }
+.writing .welcome .composer > .box > textarea { min-height: 90px }
+.writing .composer.manual > .box > textarea { min-height: 152px; margin: 14px 0 }
+.writing .composer.manual strong { font-size: var(--type-lead) }
+.writing .manual select { margin-top: 10px }
+.writing .writerTools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding-top: 10px }
+.writing .writerTools small.row { color: #527266; margin-right: auto; gap: 6px; font-size: var(--type-hint) }
+.writing .writerTools small.row svg { color: var(--paper-ink) }
+.writing .writerTools > .fullGrant { display: contents }
+.writing .writerTools .fullGrant > button { font-size: var(--type-hint); color: var(--paper-ink); background: var(--paper-wash); padding: 5px 10px; border-radius: 8px }
+.writing .writerTools .fullGrant [aria-expanded="true"] { background: #e1ede6 }
+.writing .writerTools .scopeButton { font-weight: 400; color: #62756d; gap: 4px }
+.writing .writerTools .scopeButton svg { width: 15px; height: 15px }
+.writing .writerTools .send { border-radius: 50%; width: 36px; min-height: 36px; margin-left: 5px; color: white; background: var(--paper-ink) }
+.writing .writerTools .send:enabled:hover { background: #246055 }
+.writing .writerTools .send:disabled { opacity: 1; background: #e6eee9; color: #809b90 }
+.writing .writerTools .grantInfo {
+  flex: 1 0 100%; order: 1; padding: 16px 0 0; margin: 8px 0 0; border: 0;
+  border-top: 1px solid var(--paper-rule); border-radius: 0; box-shadow: none; background: white; max-height: 42dvh;
+}
+.writing .welcome .grantInfo p { margin: 0; color: inherit }
+.writing .welcome .grantInfo .warning { color: var(--paper-rust) }
+.writing .composer .disclosure { margin: 12px 0 0; color: #6a7b73; text-wrap: pretty; font-size: var(--type-caption) }
+.writing .dock .composer { padding-bottom: max(16px,env(safe-area-inset-bottom)); max-height: 65dvh; overflow-y: auto }
+.writing .dock .composer:has([aria-expanded=true]) { max-height: 78dvh }
+
+/* Conversation, the project outline and task details. */
+.writing.split .talkOnly { background: var(--paper-faint) }
+.writing .directorTop { color: var(--paper-ink); border-color: var(--paper-rule) }
+.writing .directorTop > svg, .writing .label svg { color: var(--paper-ink) }
+.writing .directorTop strong, .writing.split .desk>.top .crumb {
+  font-size: var(--type-pane); font-weight: 600; white-space: nowrap
+}
+@container book-page (max-width:480px) {
+  .writing.split .desk > :is(.top,.pageTools) { --type-pane: var(--type-lead); }
+}
+.writing .talkContent .label { color: var(--paper-ink); margin-bottom: 8px }
+.writing .reply { color: #253d35 }
+.writing .originalIdea { border-left: 2px solid #b0caba; padding-left: 16px }
+.writing .talkContent .session { display: flex; align-items: center; gap: 16px; margin: 28px auto }
+.writing .session::before,.writing .session::after { content: ''; flex: 1; height: 1px; background: var(--paper-rule) }
+.writing .talkContent :is(.history,.progress,.agreements,.inlineStage) {
+  background: white; box-shadow: none; border: 1px solid var(--paper-rule); border-radius: 14px;
+}
+.writing .talkContent .progress { background: var(--paper-faint); border: none }
+.writing .talkContent .history button[aria-pressed=true] { color: var(--paper-ink); background: var(--paper-wash) }
+.writing .talkContent .progress h3, .writing .talkContent .history h3 { font-size: var(--type-body) }
+.writing .talkContent .history h3 svg { margin-right: 7px }
+.writing .suggestions { margin-top: 18px }
+.writing .suggestions .secondary { color: var(--paper-ink); box-shadow: none; background: var(--paper-wash) }
+.writing .suggestions .secondary:enabled:hover { background: #dfeee5 }
+.writing .suggestions button { font-size: var(--type-hint) }
+.writing .inlineStage .note { background: #f7f8f4 }
+.writing .plan .inlineStage h2 { font-size: var(--type-section) }
+.writing .plan .styleChoice { padding: 16px 19px; border: 1px solid var(--paper-rule); box-shadow: none }
+.writing .plan .styleChoice:focus-visible { outline: 2px solid var(--paper-ink); outline-offset: 2px }
+.writing .plan .styleChoice:enabled:hover { background: var(--paper-faint) }
+.writing .plan .styleChoice[aria-pressed=true] { border-color: #78a894; background: var(--paper-wash) }
+.writing .inlineStage .styleChoice .reading { margin-block: 10px; font-size: var(--type-lead) }
+.writing .inlineStage .styleChoice .muted { font-size: var(--type-hint) }
+.writing :is(.fillChoice:has(:checked),.readerRoutes label:has(:checked)) { background: var(--paper-wash) }
+.writing input[type=checkbox] { accent-color: var(--paper-ink) }
+.writing.split .writerTools > small { display: none }
+.writing.split .writerTools .scopeButton { margin-right: auto }
+.writing.split .composer > .box { padding: 12px; border-radius:var(--fw-dialog-radius) }
+.writing.split .composer .disclosure { margin: 9px 4px 0; text-align: left }
+.writing.split .talkContent .progress { background: white; border: 1px solid var(--paper-rule) }
+.writing.split .talkContent .box { padding: 14px }
+.writing.split .talkContent .inlineStage h2 { font-size: var(--type-lead) }
+.writing.split .talkContent .inlineStage h1 { font-size: var(--type-section) }
+.writing.split .talkContent .reply { line-height: 1.85 }
+.writing.split .suggestions { gap: 4px }
+.writing.split .suggestions button { padding-inline: 8px }
+.writing.split .talkContent .label:not(.directorName) { font-size: var(--type-hint) }
+.writing :is(.methodPicker,.planSettings) { border-top: 1px solid var(--paper-rule); padding-top: 12px }
+.writing .pill { color: #395f50; background: var(--paper-wash); border-radius: 5px }
+
+/* Story outline, chapter navigation and manuscript. */
+.writing .planPeople { display: grid; gap: 6px; font-size: var(--type-body) }
+.writing .planBeats { display: grid; gap: 8px; padding: 14px 16px; border-left: 2px solid #9ebcaa; background: var(--paper-faint) }
+.writing .planBeats b { font-weight: 550; color: var(--paper-ink) }
+.writing .chapterBar { font-size: var(--type-hint); color: #47625a }
+.writing .chapterBar select { color: var(--paper-ink); font-weight: 500; padding-inline-start: 3px }
+.writing .chapterBar [aria-expanded=true], .writing .chapterPanel [aria-current=true] { background: var(--paper-wash); color: var(--paper-ink) }
+.writing .chapterPanel, .writing .markBar { font-size: var(--type-hint); padding-block: 10px; background: var(--paper-faint) }
+.writing .chapterPanel.scroll > .row + .row { margin-top: 4px }
+.writing .chapterPanel > select { max-width: min(180px,100%); text-overflow: ellipsis }
+.writing .manuscript { container: manuscript / inline-size; background: white }
+.writing .manuscript .page { overflow-wrap: anywhere }
+.writing .manuscript .writingSheet { max-width: var(--reading-measure,680px); margin-block: clamp(30px,6vh,72px) 96px }
+.writing .writingSheet small { color: #60766c; letter-spacing: .08em }
+.writing .manuscript .chapterTitle { color: var(--paper-ink); font: 550 var(--type-chapter)/1.5 var(--paper-body) }
+.writing :is(.reading,.script) { font: var(--type-prose)/2 var(--paper-body); letter-spacing: .025em }
+.writing .writingSheet :is(.chapterTitle,.script) {
+  outline: 0; box-shadow: none; border: 0; padding: 0; border-radius: 0; background: white;
+  caret-color: var(--paper-ink); color: #24342f;
+}
+.writing .writingSheet .script { font-size: var(--type-prose); min-height: 50dvh }
+.writing .writingSheet :is(.chapterTitle,.script):focus-visible { outline: none }
+.writing .writingSheet ::selection { background: #d5eadc }
+.writing.split footer { height: auto; min-height: 48px; padding-block: 7px; border-color: var(--paper-rule) }
+.writing .paperFooter [role=progressbar] {width:64px}
+.writing .paperFooter .row { gap: 6px }
+.writing .paperFooter .accent { color: var(--paper-ink); margin-inline-end: 8px }
+.writing .markBar { color: var(--paper-ink) }
+.writing .markBar .accent { color: inherit }
+.writing .markBar form { flex: 1 }
+.writing .editGrant { font-size: var(--type-ui); background: var(--paper-faint) }
+
+/* Side-by-side comparison when the page, including any open panels, has room. */
+.writing .comparison .page { max-width: 1220px }
+.writing .compareText { gap: 28px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+.writing .compareText > div > h3 {
+  color: #496159; font-size: var(--type-ui); padding-block: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.writing .compareText > div:last-child > h3 { color: var(--paper-ink); border-color: #83b49e }
+.writing .compareText > div:first-child .reading { color: #62706c }
+.writing .compareText mark { background: #d6ecdd; color: #183b31 }
+.writing .compareText > div:first-child mark { background: #fbe5de; color: #743022 }
+.writing .comparison summary { color: var(--paper-ink) }
+.writing .candidateChapter { scroll-margin-top: 8px; padding-bottom: 30px }
+.writing .candidateChapter:focus { box-shadow: none }
+.writing .candidateChapter .chapterTitle { font-size: var(--type-title); margin-bottom: 8px }
+.writing .candidateChapter details { background: var(--paper-faint); padding: 12px 14px; border-radius: 8px }
+.writing .candidateChapter details div { margin-top: 10px }
+.writing .candidateChapter blockquote { color: #415f55; padding-left: 12px; border-left: 2px solid #b2cebe }
+
+/* Reading order, source passages and editorial notes. */
+.writing .reviewPage .page { max-width: 820px }
+.writing .reviewPage h1 { font-size: var(--type-page); font-weight: 550 }
+.writing .reviewPage :is(.box,.editGrant) { border: 1px solid var(--paper-rule); border-radius: 12px; box-shadow: none; padding: 20px }
+.writing .readingGrant > .spread h3 { font-size: var(--type-body) }
+.writing .readerRoutes { display: grid; gap: 6px; margin-top: -4px }
+.writing .readerRoutes label { gap: 10px; padding: 10px 12px; border-radius: 8px }
+.writing .readerRoutes label:has(input:enabled):hover { background: #e4efe9 }
+.writing .readerRoutes strong { color: var(--paper-ink); font-weight: 500 }
+.writing .readerRoutes .muted { margin-inline-start: auto }
+.writing .readingGrant > div.small { border-top: 1px solid var(--paper-rule); padding-top: 14px; line-height: 1.85 }
+.writing .readParagraph .reading { padding: 10px 14px; background: var(--paper-faint); border-left: 2px solid #a2c7b5 }
+.writing .readParagraph .reaction { padding-block: 6px }
+.writing .readParagraph .issue { padding-block: 14px 6px; border-color: var(--paper-rule) }
+.writing .reviewPage .reviewWarning { color: var(--paper-rust) }
+.writing .reviewPage .issue .accent { background: var(--paper-wash); color: var(--paper-ink); margin-top: 8px; padding-inline: 12px }
+
+@container manuscript (max-width: 600px) {
+  .writing .compareText { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .writing:not(.bookDesk) .manuscript .chapterTitle { font-size: var(--type-title) }
+  .writing .manuscript .candidateChapter .chapterTitle { font-size: var(--type-section) }
+  .writing:not(.bookDesk) .manuscript :is(.reading,.script) { font-size: var(--type-lead); line-height: 1.95 }
+  .writing .reaction { grid-template-columns: minmax(0,1fr); gap: 6px }
+  .writing .reviewPage :is(.box,.editGrant) { padding: 14px }
+  .writing .readerRoutes label { display: grid; grid-template-columns: 18px minmax(0,1fr); row-gap: 2px }
+  .writing .readerRoutes .muted { grid-column: 2; margin-inline-start: 0 }
+}
+@media (max-width: 1199px) {
+  .writing .paperFooter [role=progressbar] { display: none }
+  .writing.split .writerTools { gap: 4px }
+  .writing.split .writerTools .scopeButton { padding-inline: 2px }
+  .writing.split .writerTools .fullGrant > button { padding-inline: 8px }
+}
+@media (max-width: 759px) {
+  .writing .desk > .top { gap: 6px }
+  .writing .desk > .top .actions { gap: 1px }
+  .writing .welcome { padding: 24px 16px max(32px,9vh) }
+  .writing .welcome .paperbird { margin-bottom: 14px }
+  .writing .welcome .paperbird img { width: 70px; height: 70px }
+  .writing .startInner > p { margin: 10px 0 24px; font-size: var(--type-ui) }
+  .writing .starters { gap: 3px; margin-top: 14px }
+  .writing .starter { font-size: var(--type-hint); padding-inline: 9px; gap: 5px }
+  .writing .composer > .box { padding: 12px }
+  .writing .writerTools .send { min-width: 36px }
+  .writing .writerTools small.row { font-size: var(--type-caption) }
+  .writing .paperFooter .row { gap: 2px }
+  .writing .paperFooter .accent { margin: 0 }
+  .writing.split footer { padding-bottom: max(7px,env(safe-area-inset-bottom)) }
+}
+@media (max-width: 530px) {
+  .writing .welcome h1 { letter-spacing: 0 }
+  .writing .startInner > p { font-size: var(--type-hint) }
+  .writing .writerTools > small.row { display: none }
+  .writing .writerTools .scopeButton { margin-right: auto; padding-inline: 2px }
+  .writing .writerTools .fullGrant > button { padding-inline: 8px }
+  .writing .top .actions .readEntry { gap: 4px; padding-inline: 6px }
+  .writing.split .desk > .top:has(.actions button:nth-of-type(4)) { flex-wrap: wrap; height: auto; padding-block: 6px; row-gap: 2px }
+  .writing.split .top:has(.actions button:nth-of-type(4)) .crumb { max-width: calc(100% - 56px) }
+  .writing.split .desk > .top .actions:has(button:nth-of-type(4)) { flex-basis: 100%; justify-content: space-between }
+  .writing .chapterBar .primary { padding-inline: 9px }
+  .writing .chapterBar .grow { display: none }
+  .writing .chapterBar select { flex: 1; max-width: none }
+  .writing .chapterPanel .row { gap: 3px }
+  .writing .manuscript { padding-inline: 18px }
+  .writing .markBar { padding-inline: 12px }
+  .writing .paperFooter .row:last-child { margin-left: auto }
+}
+@media (max-width: 359px) {
+  .writing .writerTools .scopeButton svg { display: none }
+  .writing .starter { font-size: var(--type-caption); padding-inline: 6px }
+  .writing .top .stage { display: none }
+  .writing .desk > .top { padding-inline: 8px }
+  .writing .paperFooter :is(button,.icon) { min-width: 30px }
+}
+@media (max-height: 640px) {
+  .writing .welcome { padding-block: 16px }
+  .writing .welcome .paperbird { margin-bottom: 8px }
+  .writing .welcome .paperbird img { width: 54px; height: 54px }
+  .writing .startInner > p { margin-block: 6px 16px }
+}

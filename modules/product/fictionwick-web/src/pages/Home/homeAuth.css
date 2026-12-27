@@ -1,0 +1,110 @@
+/* Preserve the same painting, title, text and scroll position during the whole trip. */
+.fwHome .fwFoot {transition:opacity .21s ease}
+.fwHome.isSigningIn :is(.fwFoot,.fwStart) {opacity:0}
+/* Keep the scenery and header in the same stacking order throughout the transition. */
+.fwHome .writerEntry[aria-expanded=true] .writerGuest {background:#2b2b2b; color:#fff}
+.homeAuth {
+  --space:clamp(20px,4dvh,52px);
+  --top:calc(var(--mast-bottom,140px) + var(--space));
+  --bottom:max(env(safe-area-inset-bottom),20px);
+  position:fixed; inset:0; z-index:2; width:100%; height:100dvh; max-width:none; max-height:none;
+  border:0; padding:0; margin:0; background:transparent; overflow:clip; color:var(--ink);
+}
+.homeAuthCard {
+  position:absolute; top:var(--top); right:var(--home-gap,4.5vw);
+  width:clamp(350px,26vw,390px);
+}
+.homeAuthScroll {
+  position:relative; z-index:1; border-radius:var(--glass-radius);
+  max-height:calc(100dvh - var(--top) - var(--bottom));
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--glass-ink) 40%,transparent) transparent
+}
+.homeGlass {position:absolute;inset:0;pointer-events:none}
+.homeWater {position:absolute; pointer-events:none}
+.homeAuth:not([data-motion=ready]) :is(.homeGlass,.homeAuthScroll) {opacity:0}
+.homeAuth .authorCompact {
+  --ink:var(--glass-ink); --muted:var(--glass-muted); --line:color-mix(in srgb,var(--ink) 21%,transparent);
+  padding:clamp(32px,4.1dvh,48px) clamp(26px,2.1vw,32px) 24px;
+  background:transparent; text-shadow:var(--glass-shadow); color-scheme:var(--glass-scheme)
+}
+.homeAuth .authorCompact button:focus-visible {outline-color:var(--ink)}
+.homeAuth .authorCompact .authorClose {top:16px;right:16px;color:var(--ink)}
+.homeAuth .loginSecret button {color:var(--muted)}
+.homeAuth .authorClose:hover:enabled,.homeAuth .loginSecret button:hover:enabled {background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.homeAuth .loginBody #loginTitle {margin:0 32px 6px 0;text-align:left;font-size:var(--type-title);letter-spacing:.04em}
+.homeAuth .loginBody .loginIntro {color:var(--muted);text-align:left;text-wrap:pretty}
+.homeAuth .loginBody .loginIntro strong,.homeAuth .authorAuth .authorLink {color:var(--ink)}
+.homeAuth .authorLink {text-shadow:inherit}
+.homeAuth .loginBody .authorAuth form {margin-top:26px}
+.homeAuth .loginBody .authorFieldTop {margin-top:15px}
+/* The shared loginScene rules can load after this sheet in release builds. */
+.homeAuth .loginBody .authorAuth input {
+  background:var(--glass-field); border-color:var(--line); color:var(--ink); caret-color:var(--ink);
+  height:48px; border-radius:12px
+}
+.homeAuth .loginBody .authorAuth input:enabled:hover {border-color:color-mix(in srgb,var(--ink) 52%,transparent)}
+.homeAuth .loginBody .authorAuth input:enabled:focus {border-color:color-mix(in srgb,var(--ink) 72%,transparent);background:var(--glass-active);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 10%,transparent)}
+.homeAuth .loginBody .authorAuth input::placeholder {color:var(--muted)}
+.homeAuth .loginBody .authorAuth [role=alert] {color:#fff;background:#282828de;padding:6px 10px;border-radius:8px}
+.homeAuth .loginBody .authorAuth .loginAction {
+  /* Keep BoardUI's primary hover layer from covering the light glass button. */
+  --gradient-button-primary-hover:none; --gradient-button-primary-active:none;
+  min-height:48px;border-radius:12px;background:#fffffff5;color:#222;text-shadow:none
+}
+.homeAuth .loginBody .authorAuth .loginAction:hover:enabled {background:#fff;color:#111}
+.homeAuth .loginBody .authorAuth .loginAction:active:enabled {background:#ebebeb;color:#111}
+.homeAuth .loginBody .authorEmailTop {display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.homeAuth .loginBody .authorEmailTop label {margin:0}
+.homeAuth .authorEmailTop .authorLink {font-size:var(--type-hint);padding-inline:0}
+.homeAuth .authorSwitch {margin-top:12px}
+.homeAuth .authorAuth .authorMailCode {background:var(--glass-field);color:var(--ink);border:1px solid var(--line)}
+.homeAuth .authorAuth .authorMailCode:enabled:hover {background:var(--glass-active);color:var(--ink)}
+.homeAuth .authorAuth .authorSuccess {color:var(--glass-accent);margin:0 0 12px}
+@media (max-height:730px) {
+  .homeAuth {--space:clamp(14px,3dvh,22px)}
+  .homeAuth .authorCompact {padding-block:26px 20px}
+  .homeAuth .loginBody .authorAuth form {margin-top:18px}
+}
+@media (max-width:760px) {
+  .fwHome .writerHome button:has(.writerPortrait)::after {content:attr(aria-label)}
+  .homeAuth {
+    --space:clamp(16px,3.6dvh,36px);
+  }
+  .homeAuthCard {width:min(344px,100% - 36px);right:max(18px,(100% - 344px) / 2)}
+  .homeAuth .authorCompact {padding:28px clamp(19px,6vw,30px) 20px}
+  .homeAuth .authorCompact .authorClose {top:14px;right:14px}
+  .homeAuth .loginBody .authorAuth form {margin-top:18px}
+  .homeAuth .loginBody .authorFieldTop {margin-top:12px}
+}
+@media (max-width:760px) and (max-height:685px) {
+  .homeAuth {--space:14px;--bottom:max(env(safe-area-inset-bottom),12px)}
+  .homeAuth .authorCompact {padding-block:18px 14px}
+  .homeAuth .loginBody .authorAuth form {margin-top:13px}
+}
+@media (max-height:560px) {
+  .homeAuth {--space:12px;--bottom:max(env(safe-area-inset-bottom),12px)}
+  .homeAuthCard {right:max(14px,var(--home-gap));width:min(350px,100% - 28px)}
+  .homeAuth .authorCompact {padding-block:18px 14px}
+  .homeAuth .loginBody .authorAuth form,.homeAuth .loginBody .authorFieldTop {margin-top:8px}
+  .homeAuth .loginBody label {margin-top:10px}
+}
+@media (max-height:500px) {
+  .homeAuth .authorCompact {padding-block:12px 10px}
+  .homeAuth .authorCompact .authorClose {top:8px;right:12px}
+  .homeAuth .loginBody #loginTitle {margin-bottom:0}
+  .homeAuth .authorAuth[data-stage=login] .loginIntro {display:none}
+  .homeAuth .loginBody .authorAuth form {margin-top:4px}
+  .homeAuth .loginBody .authorFieldTop {min-height:24px;margin:4px 0 2px}
+  .homeAuth .loginBody .authorEmailTop {margin-bottom:2px}
+  .homeAuth :is(.authorEmailTop,.authorFieldTop,.authorSwitch) .authorLink {min-height:24px;padding-block:1px}
+  .homeAuth .authorCompact:not(.publicSignIn) .loginBody .authorAuth input {height:41px}
+  .homeAuth .authorCompact:not(.publicSignIn) .loginSecret button {top:0}
+  .homeAuth .authorCompact:not(.publicSignIn) .loginBody .authorAuth form .loginAction {min-height:41px;margin-top:10px;padding-block:8px}
+  .homeAuth .authorSwitch {margin-top:4px}
+}
+.homeAuth .publicSignIn .loginBody .mailNote,.homeAuth .publicSignIn .mailPrivacy {color:var(--ink)}
+.homeAuth .publicSignIn .loginBody .mailForm {margin-top:18px}
+.homeAuth .publicSignIn .loginBody .mailForm .loginAction {margin-top:20px}
+@media(max-height:560px) {
+  .homeAuth .publicSignIn .loginBody .mailForm {margin-top:8px}
+}

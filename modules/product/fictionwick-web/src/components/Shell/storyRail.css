@@ -1,0 +1,262 @@
+/* Shared project rail. The administrative navigation is separate. */
+.studio .storyRail {
+  --inset:12px;--book-width:34px;--book-gap:11px;
+  container:story-rail / inline-size;overflow:hidden;color:#314e45
+}
+.storyRail .railScroll {flex:1;scrollbar-gutter:auto;padding-bottom:18px}
+.studio .storyRail .brand {
+  height:var(--header-h);margin-block-end:16px;padding-inline:19px 14px;gap:6px
+}
+.studio .storyRail .brand .fwBrand {
+  width:min(clamp(96px,100cqi - 86px,150px), (var(--header-h) - 6px) * 2.606)
+}
+/* In the homepage lockup the type is centred at y=197 of 318.8.
+   Centre its ink independently of the bird without changing the source. */
+@supports (mask-image:linear-gradient(black,black)) {
+  .studio .storyRail .brand button:first-child {position:relative}
+  .studio .storyRail .brand .fwBrand {clip-path:inset(0 66% 0 0)}
+  .studio .storyRail .brand button:first-child::after {
+    content:'';position:absolute;inset:0;pointer-events:none;background:#143c36;
+    mask:url('../../assets/signature.svg') center/contain no-repeat;
+    clip-path:inset(0 0 0 34%);transform:translateY(-12%)
+  }
+}
+.studio .storyRail .brand .icon {color:var(--muted)}
+.storyRail .railLinks {
+  padding-inline:var(--inset);display:flex;flex-direction:column;align-items:stretch;gap:3px
+}
+.storyRail .railLinks>button,.storyRail .railPopover>button {
+  justify-content:flex-start;min-height:40px;gap:11px;border-radius:10px;
+  font:400 var(--type-ui)/1.5 var(--paper-body);padding:8px 12px;color:#355248
+}
+.storyRail .railLinks>button svg,.storyRail .railPopover>button svg {
+  width:17px;height:17px;color:#547266
+}
+.studio .storyRail .railLinks .newProject {
+  font-weight:600;min-height:42px;background:#e2eee6;color:var(--ink);margin-bottom:5px
+}
+.studio .storyRail .railLinks .newProject svg {width:18px;height:18px;color:var(--ink)}
+.studio .storyRail .newProject:hover:enabled {background:#d6e8dc}
+.studio .storyRail .newProject:active:enabled {background:#cce2d5}
+.storyRail .newProject:enabled:is(:hover,:focus-visible) svg {animation:railPen .24s ease-out}
+@keyframes railPen {50%{transform:rotate(16deg)}}
+.storyRail .railLibrary {margin-top:18px;padding-inline:var(--inset);transition:margin-top .2s ease-out}
+.storyRail .railLibrary:has(.railGroupPanel[inert])+.railLibrary {margin-top:4px}
+.storyRail .railLibrary h3 {
+  font:400 var(--type-caption)/1.6 var(--paper-body);padding:0;letter-spacing:.055em;color:var(--muted)
+}
+.storyRail .railGroupToggle {
+  width:100%;justify-content:flex-start;min-height:34px;padding-inline:12px;gap:7px;
+  font:inherit;letter-spacing:inherit;border-radius:9px
+}
+.storyRail .railGroupToggle span::after {content:attr(data-count)}
+.storyRail .railGroupToggle svg {margin-left:auto;width:15px;height:15px;transition:transform .2s ease-out}
+.storyRail .railGroupToggle[aria-expanded=false] svg {transform:rotate(-90deg)}
+.storyRail .railGroupPanel {
+  display:grid;grid-template-rows:1fr;
+  transition:grid-template-rows .2s ease-out,opacity .15s ease-out
+}
+.storyRail .railGroupPanel>div {overflow:clip;overflow-clip-margin:4px}
+.storyRail .railGroupPanel[inert] {grid-template-rows:0fr;opacity:0}
+.storyRail .railGroupPanel>div>.railBook:first-child {margin-top:3px}
+.storyRail .railGroupPanel>div>.noBooks {padding-block:4px}
+.studio .storyRail .railGroupToggle:focus-visible {
+  outline-offset:-2px
+}
+.storyRail .railLibrary p {font-size:var(--type-hint);line-height:1.8;padding-inline:12px;color:var(--muted)}
+.storyRail p[role=alert],.storyRail small[role=alert] {color:var(--red)}
+.railBook {
+  position:relative;display:flex;align-items:center;width:100%;border-radius:4px;
+  margin-bottom:3px;transition:background-color .18s ease-out
+}
+.railBook:is(:hover,:focus-within,:has(.railPopover)) {background:#eaf1eb}
+.railBook.isCurrent {background:#e2ece5}
+.studio .storyRail .railBook .projectRow {
+  display:flex;justify-content:flex-start;gap:var(--book-gap);align-items:center;
+  padding:9px 10px;min-height:62px;margin:0;color:var(--ink);background:transparent;
+  font:400 var(--type-ui)/1.45 var(--paper-body);border-radius:inherit
+}
+.studio .storyRail .railBook .projectRow[aria-current]::after {content:none}
+.railBook .projectLabel {flex:1;gap:3px}
+.railBook .railTitle {display:flex;align-items:center;min-width:0;gap:4px}
+.railBook.isCurrent .railTitle {font-weight:600}
+.studio .storyRail .railBook .railTitle svg {width:13px;height:13px;color:#507869}
+.studio .storyRail .projectLabel small {font-size:var(--type-hint);line-height:1.45;color:var(--muted)}
+.railBook:has(.bookMore) .railTitle {padding-right:28px}
+
+/* The inner padding moves the cover and title together, leaving More, delivery
+   status, focus ring and current marker anchored to the edges of the row. */
+@property --fw-book-near {
+  syntax:"<number>";inherits:true;initial-value:0
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .storyRail .railBook[data-story-id] {
+    --book-travel:15px;
+    transition:background-color .18s ease-out,--fw-book-near .3s cubic-bezier(.22,.64,.32,1)
+  }
+  .studio .storyRail .railBook[data-story-id] .projectRow {
+    padding-inline-start:calc(10px + var(--book-travel) * var(--fw-book-near,0))
+  }
+  .railBook[data-story-id] .railTitle {
+    color:color-mix(in srgb,var(--tint) calc(70% * var(--fw-book-near,0)),var(--ink))
+  }
+  .railBook[data-story-id]::after {
+    content:"";position:absolute;left:5px;top:50%;height:1px;width:var(--book-travel);
+    transform-origin:left;transform:scaleX(var(--fw-book-near,0));pointer-events:none;background:var(--tint)
+  }
+  @container story-rail (max-width:218px) {
+    .storyRail .railBook[data-story-id] {--book-travel:10px}
+    .studio .storyRail .railBook[data-story-id] .projectRow {
+      padding-inline-start:calc(7px + var(--book-travel) * var(--fw-book-near,0))
+    }
+  }
+}
+.railCover {
+  display:block;flex:none;width:var(--book-width);aspect-ratio:3/4;
+  background:#bccbb4 center/cover no-repeat;border-radius:2px 4px 4px 2px;
+  position:relative;box-shadow:0 0 0 1px #173b3010,0 2px 3px #1532281c
+}
+.railCover::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(90deg,#07291e42, #092d2312 2px,#fff7 3px,#082b2122 4px,transparent 5px),
+    linear-gradient(5deg,#17322612,transparent 55%);
+  box-shadow:inset -1px 0 1px #1a301814
+}
+.railCover[data-cover="0"] {background-image:url('../../assets/coast-monet-tall.jpg')}
+.railCover[data-cover="1"] {background-image:url('../../ui-prototype/valley/valley.jpg');background-position:24% 65%}
+.railCover[data-cover="2"] {background-image:url('../../assets/coast-night-tall.jpg')}
+.railCover[data-cover="3"] {background-image:url('../../ui-prototype/alternatives/river.jpg');background-position:63% 50%}
+.railCover[data-cover="4"] {background-image:url('../../assets/coast-clear-tall.jpg')}
+.railCover[data-cover="5"] {background-image:url('../../ui-prototype/road/hills.jpg');background-position:75% 50%}
+.railCover[data-cover="6"] {background-image:url('../../ui-prototype/ford/valley.jpg');background-position:38% 50%}
+.railCover[data-cover="7"] {background-image:url('../../assets/coast-monet.jpg');background-size:550% auto;background-position:98% 95%}
+.storyRail .bookMore {
+  position:absolute;inset:4px 3px auto auto;width:30px;min-width:30px;min-height:30px;
+  padding:0;color:var(--muted);opacity:0;border-radius:4px;transition:opacity .15s ease-out,color .14s ease
+}
+.railBook:is(:hover,:focus-within,.isCurrent) .bookMore,.storyRail .bookMore[aria-expanded=true] {opacity:1}
+.studio[data-writing-scene] .storyRail .railBook .bookMore:is(:hover,:active,[aria-expanded=true]) {
+  color:var(--ink);background:none;box-shadow:none
+}
+.storyRail .railAll {font:400 var(--type-hint)/1.55 var(--paper-body);color:var(--muted);margin:6px 0 0 5px}
+.storyRail .railAll svg {width:15px;height:15px}
+.storyRail .bookPlacement,.shelf-view .bookPlacement {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;margin:4px 0 10px;border-radius:10px;
+  background:#e5efe8;color:#37594f;font:400 var(--type-hint)/1.6 var(--paper-body);
+  animation:railOpen .18s ease-out
+}
+@keyframes railOpen {from{opacity:0;transform:scale(.985)}}
+.storyRail .bookPlacement {display:block}
+.bookPlacement .cut {display:block;font-weight:600;color:var(--ink)}
+.bookPlacement [role=alert] {color:var(--red)}
+.bookPlacement div+div {display:flex;flex:none;align-items:center;justify-content:space-between}
+.bookPlacement .undoPlacement {color:var(--ink);font-weight:600}
+.bookPlacement .undoPlacement:enabled:hover {text-decoration:underline;text-underline-offset:3px}
+.bookPlacement svg {width:15px;height:15px}
+
+/* Profile stays at the foot of the rail. The book list has its own scroll area. */
+.studio .storyRail .writerRail {
+  margin:0 calc(var(--inset) + 4px);padding:10px 0 max(12px,env(safe-area-inset-bottom));
+  border-color:var(--line);flex:none;gap:2px
+}
+.studio .storyRail .writerEntry {
+  margin:0;min-width:0;min-height:56px;justify-content:flex-start;font-size:var(--type-ui);
+  color:var(--ink);gap:11px;border-radius:10px
+}
+.studio .storyRail .writerLabel {font-size:var(--type-ui);font-weight:600;line-height:1.45;gap:3px}
+.studio .storyRail .writerLabel small {font-size:var(--type-caption);color:var(--muted);font-weight:400}
+.storyRail .writerEntry>svg,.storyRail .accountMore {color:var(--muted)}
+.storyRail .accountMore {width:32px;min-height:34px;padding:0}
+/* The account menu trigger has no personal content. A click while the tab
+   resumes can open the menu, whose contents stay masked until verification. */
+html[data-masked] #root [data-invited] .writerRail .accountMore {
+  visibility:visible;
+  pointer-events:auto;
+}
+.storyRail .accountMore svg {transition:transform .2s ease-out}
+.storyRail .accountMore[aria-expanded=true] svg {transform:rotate(180deg)}
+.studio .storyRail button[aria-expanded=true]:not(.icon,.railGroupToggle,.bookMore) {background:#e1ebe4;color:var(--ink)}
+.storyRail .railPopover {
+  position:fixed;inset:auto;margin:0;display:flex;flex-direction:column;width:210px;max-height:90dvh;
+  padding:6px;background:#fff;border:1px solid var(--line);border-radius:var(--fw-panel-radius);scrollbar-gutter:auto;
+  box-shadow:0 10px 35px #153e3017,0 1px 4px #153e300a;overscroll-behavior:contain;
+}
+.storyRail .railBook .railPopover {border-radius:6px;padding:5px}
+.storyRail .railBook .railPopover>button {border-radius:3px}
+.storyRail .railMenuTitle,.storyRail .railIdeaHeading {
+  flex:none;color:var(--muted);font:400 var(--type-caption)/1.5 var(--paper-body);padding:7px 10px
+}
+.storyRail .railRule {height:1px;background:var(--line);margin:5px 8px;flex:none}
+.storyRail .railPopover>button {padding:7px 10px;min-height:36px;flex:none;border-radius:8px;gap:8px}
+.storyRail .railIdeas {flex:none}
+.storyRail .railIdeaHeading,.storyRail .railPrompt {display:flex;align-items:center;justify-content:space-between}
+.storyRail .railIdeaHeading {padding:2px 4px 3px 8px;min-height:34px}
+.storyRail .railIdeas button {font-size:var(--type-caption);font-weight:400;text-align:left;color:var(--ink)}
+.storyRail .railPrompt {gap:2px;padding:3px 0;border-top:1px solid #eff3f0}
+.storyRail .railPrompt button:first-child {line-height:1.65;flex:1;padding:6px 8px;justify-content:flex-start}
+.storyRail .railPrompt button[aria-pressed=true] svg {color:#246350;animation:railSave .26s ease-out}
+@keyframes railSave {45%{transform:scale(1.18)}}
+.storyRail .railIdeas>small {display:block;padding:6px 8px;color:var(--muted)}
+.railRestart {
+  width:min(390px,100% - 32px);padding:24px;border:1px solid var(--line);border-radius:var(--fw-dialog-radius);color:var(--ink);
+  box-shadow:0 16px 64px #15382b1a
+}
+.railRestart::backdrop {background:#14292049}
+.railRestart h2 {font-size:var(--type-title)}
+.railRestart p {font-size:var(--type-body);color:#40584d;margin-block:12px 22px}
+.railRestart div {display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.railRestart .discard {color:var(--red)}
+@container story-rail (max-width:218px) {
+  .storyRail .railScroll {--inset:8px;--book-width:29px;--book-gap:8px}
+  .studio .storyRail .railBook .projectRow {padding-inline:7px}
+  .studio .storyRail .writerRail {margin-inline:10px;--portrait:30px}
+  .studio .storyRail .writerEntry {gap:7px}
+  .storyRail .railLinks>button {padding-inline:10px}
+}
+@media (hover:none),(pointer:coarse) {
+  .storyRail .bookMore {opacity:1}
+  .storyRail .railPopover>button,.storyRail .railLinks>button,.storyRail .railGroupToggle {min-height:42px}
+}
+@media(max-height:720px) {
+  .studio .storyRail .brand {margin-block-end:4px}
+  .storyRail .railLibrary {margin-top:12px}
+  .studio .storyRail .writerRail {padding-block:6px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio:has(.storyRail),.storyRail *,.shelf-view .bookPlacement {animation:none !important;transition:none !important}
+}
+
+.storyRail .railLinks>.railShelf::after,
+.storyRail .railLinks>.openSkills::after {
+  margin-left:auto;padding:1px 6px;border-radius:6px;color:#527365;background:#e6eee8;
+  font-size:var(--type-caption);line-height:1.5
+}
+.storyRail .railLinks>.railShelf::after {content:"资产库"}
+.storyRail .railLinks>.openSkills::after {content:"Skills"}
+@container story-rail (max-width:190px) {
+  .storyRail .railLinks>button::after {display:none}
+}
+
+/* Animate from the trigger on the side that actually opened. */
+@media (prefers-reduced-motion:no-preference) {
+  .storyRail .railPopover {
+    --from-x:0px;--from-y:-4px;
+    transform-origin:var(--trigger-x,50%) top;
+    animation:fromTrigger .21s cubic-bezier(.18,.78,.26,1)
+  }
+  .storyRail .railPopover[data-align=right] {
+    --from-x:-5px;--from-y:0px;transform-origin:left var(--trigger-y,18px)
+  }
+  .storyRail .railPopover[data-align=above] {
+    --from-y:4px;transform-origin:var(--trigger-x,50%) bottom
+  }
+  @keyframes fromTrigger {
+    from {opacity:0;transform:translate(var(--from-x),var(--from-y)) scale(.965)}
+    to {opacity:1;transform:none}
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .storyRail .bookMore {translate:-3px 0;transition:opacity .15s ease,translate .18s ease-out,color .14s ease}
+    .railBook:is(:hover,:focus-within,.isCurrent) .bookMore,.storyRail .bookMore[aria-expanded=true] {translate:none}
+  }
+}

@@ -1,0 +1,37 @@
+.quoteComposer .editGrant {display:block;animation:quoteIn 180ms ease-out}
+.quoteComposer :is(header,footer,.quotePrompts) {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.quoteComposer header,.quoteComposer footer {
+  color:var(--muted);font-size:var(--type-caption);line-height:1.5
+}
+.quoteComposer header strong {font-size:var(--type-hint);color:var(--ink);font-weight:600}
+.quoteComposer header>svg {height:17px;width:17px;color:var(--ink)}
+.quoteComposer header .icon {margin:-5px -4px -4px auto;height:30px;min-height:30px}
+.quoteComposer blockquote {
+  border-left:2px solid #90b2a1;background:#f4f8f5;color:var(--muted);border-radius:0 9px 9px 0;
+  font-size:var(--type-ui);padding:9px 12px;line-height:1.75;max-height:16vh;
+  margin:9px 0 10px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere
+}
+.quoteComposer mark {background:transparent;color:var(--ink)}
+.quoteComposer .editGrant:has([aria-expanded=true]) mark {background:#d9ece0}
+.quoteComposer .asideParagraph {display:block}
+.quoteComposer .asideParagraph[data-reference=true]::before {content:'参考';margin-right:7px;color:#387053;font-size:var(--type-caption)}
+.quoteComposer .quoteScope {display:grid;gap:7px;margin:8px 0 12px}
+.quoteComposer .quoteScope small {color:var(--muted);font-size:var(--type-caption)}
+.quoteComposer .contextConsent {display:flex;align-items:center;gap:6px;font-size:var(--type-hint)}
+.quoteComposer .contextConsent input {accent-color:var(--ink);width:15px;height:15px}
+.writing .quoteComposer .box .quotePrompts button,.quoteComposer .quoteScope button {
+  background:#f1f6f2;border-radius:12px;color:#355b4d;font-size:var(--type-caption);
+  font-weight:400;padding:5px 9px;min-height:28px;gap:4px
+}
+.writing .quoteComposer .box .quotePrompts button:is(:hover,[aria-pressed=true]) {background:#dfede4}
+.writing .quoteComposer .quotePrompts {margin-block:3px 10px;gap:5px}
+.writing .quoteComposer .scopeToggle svg {width:15px;height:15px}
+.writing .quoteComposer .scopeToggle {font-size:inherit;color:var(--ink);padding-inline:0;min-height:30px}
+.writing.split .quoteComposer footer {padding-inline:0}
+.writing .quoteComposer footer small {font-size:inherit}
+.writing .quoteComposer footer .send {width:34px;height:34px;min-height:34px;flex:none;margin-left:auto;padding:0;border-radius:50%}
+.writing .quoteComposer footer .send svg {width:18px;height:18px}
+.writing .quoteComposer .box [role=alert] {color:var(--red);font-size:var(--type-hint);margin-top:6px}
+.writing .quoteComposer .box>textarea {width:100%;min-height:52px;max-height:17dvh;resize:none}
+@keyframes quoteIn {from {opacity:.5;transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce) {.quoteComposer .editGrant {animation:none}}

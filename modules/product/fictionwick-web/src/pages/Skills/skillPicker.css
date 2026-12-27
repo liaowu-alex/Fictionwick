@@ -1,0 +1,52 @@
+.skillPicker,.skillPicker .skillQuickAdd {
+  display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;color:var(--ink)
+}
+.skillPicker .skillQuickAdd {flex:none;font-size:var(--type-ui)}
+.skillPicker .skillQuickAdd .importField {display:flex;flex-direction:column;gap:6px}
+.skillPicker .skillQuickAdd :is(input,select,textarea) {width:100%;font:inherit;padding:8px 12px}
+.skillPicker .skillQuickAdd textarea {resize:vertical;min-height:84px}
+.skillPicker .skillActions,.skillPicker .skillSearch {display:flex;align-items:center;gap:12px}
+.skillPicker .skillActions {justify-content:flex-end}
+.skillPicker small {color:var(--muted);font-size:var(--type-hint);line-height:1.5}
+.skillPicker .skillActions small {margin-right:auto}
+.skillPicker .skillActions .primary,.skillPicker .addSkill {flex:none}
+.skillPicker .skillSearch label {position:relative;min-width:0;flex:1;display:flex;align-items:center}
+.skillPicker .skillSearch label svg {position:absolute;left:10px;color:var(--muted);pointer-events:none}
+.skillPicker .skillSearch input {width:100%;padding:8px 12px 8px 34px;font-size:var(--type-ui)}
+.skillPicker svg {flex:none;width:16px;height:16px}
+.skillPicker .skillResults {
+  list-style:none;margin:0;padding:0;min-height:84px;max-height:min(43dvh,420px);
+  border-block:1px solid var(--line);scrollbar-gutter:auto
+}
+.skillPicker .skillResults>[role=status] {color:var(--muted);font-size:var(--type-ui);padding:16px 0}
+.skillPicker .pickSkill {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;padding:4px 0
+}
+.skillPicker .pickSkill+.pickSkill {border-top:1px solid var(--line)}
+.skillPicker .chooseSkill {text-align:left;justify-content:flex-start;gap:10px;padding:6px;min-width:0}
+.skillPicker .chooseSkill>svg {color:var(--muted)}
+.skillPicker .chooseSkill[aria-pressed=true]>svg {color:var(--night-accent,var(--ink))}
+.skillPicker .chooseSkill[aria-pressed=true]:enabled {background:var(--wash)}
+.skillPicker .chooseSkill:disabled {opacity:1;color:var(--muted)}
+.skillPicker .chooseSkill>span {min-width:0}
+.skillPicker .chooseSkill strong {
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:var(--type-ui);font-weight:600;line-height:1.6
+}
+.skillPicker .chooseSkill small {display:block;font-size:var(--type-caption)}
+.skillPicker .chooseSkill small svg {display:inline-block;width:13px;height:13px;margin-right:4px;vertical-align:-2px}
+.skillPicker .inspectSkill {font-size:var(--type-hint);color:var(--muted);gap:4px}
+.skillPicker .inspectSkill[aria-expanded=true] {color:var(--ink)}
+.skillPicker .skillPrompt {
+  grid-column:1/-1;padding:0 12px 10px 32px;white-space:pre-wrap;overflow-wrap:anywhere;
+  font:400 var(--type-ui)/1.7 var(--paper-body)
+}
+@media(max-width:480px) {
+  .skillPicker .skillSearch,.skillPicker .skillActions {gap:8px}
+  .skillPicker .chooseSkill {gap:6px}
+  .skillPicker .skillPrompt {padding-left:28px}
+}
+@media(max-height:540px) {
+  .skillPicker {min-height:auto}
+  .skillPicker .skillResults {max-height:min(55dvh,280px)}
+}

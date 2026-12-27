@@ -2,7 +2,7 @@
 
 中文 | [English](CONTRIBUTING.en.md)
 
-欢迎通过 Issue 报告问题、讨论功能，也欢迎提出 Pull Request。[本地开发指南](examples/README.zh-CN.md#本地开发)介绍了如何启动前后端、运行测试和构建项目。
+欢迎通过 Issue 报告问题、讨论功能，也欢迎提出 Pull Request。新版前端请参考[访客预览](modules/product/fictionwick-web/)。经典版的[本地开发指南](examples/README.zh-CN.md#本地开发)介绍了如何启动前后端、运行测试和构建项目。
 
 ## 提交改动
 

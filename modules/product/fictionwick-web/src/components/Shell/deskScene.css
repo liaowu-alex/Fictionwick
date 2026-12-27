@@ -1,0 +1,348 @@
+/* Use one panorama across the rail, conversation and manuscript. */
+/* A floating "All projects" recovery button must never cover Save / Retry. */
+#root:has(> .notice[role=alert]):has(> .studio[data-writing-scene]) {
+  display:flex;flex-direction:column;height:100dvh;
+  & > .notice {
+    position:static;transform:none;flex:none;align-self:center;text-align:center;
+    max-height:28dvh;overflow:auto;box-shadow:none
+  }
+  & > .studio {height:auto;flex:1}
+}
+/* Only the viewport sets the first row height. Resizing a column must
+   never move one title independently of its neighbours. */
+.studio[data-writing-scene] {--header-h:72px}
+@media (max-width:1199px),(max-height:720px) {
+  .studio[data-writing-scene] {--header-h:64px}
+}
+@media (max-width:759px),(max-height:560px) {
+  .studio[data-writing-scene] {--header-h:54px}
+}
+@media (max-width:759px) and (max-height:560px) {
+  .studio[data-writing-scene] {--header-h:46px}
+}
+.studio[data-writing-scene] {
+  --sky:#f2f7fb;--page:#fffefa;--wash:#e5f0ee;
+  --ink:#112f38;--copy:#243f48;--secondary-copy:#3d5860;--muted:#516b72;
+  --suggestion:#78868a;--tint:#326e72;--ribbon:#d55e3c;
+  --edge:color-mix(in srgb,var(--tint) 16%,transparent);
+  --line:color-mix(in srgb,var(--tint) 17%,white);
+  --current:color-mix(in srgb,var(--tint) 14%,#ffffff94);
+  --frost:color-mix(in srgb,var(--sky) 82%,transparent);
+  --desk-light:linear-gradient(#edf7ffb3,#f6fbffbf 26%,#f8fcffcc 62%,#eef8ffc7);
+  --rail-light:#d9ecfb52;--main-light:#f8fcff85;--sheet-light:#fffefa93;
+  background:var(--sky) var(--desk-image) 52% center / cover no-repeat
+}
+.studio[data-writing-scene=clear] {
+  --sky:#f3f9f6;--page:#fffef9;--tint:#387455;--ribbon:#cb552c;--wash:#e8f2e7;
+  --desk-light:linear-gradient(#e6f8f4b3,#f5fcfabf 26%,#f8fffbcc 62%,#effaf6c7);
+  --ink:#0e332d;--copy:#233f38;--secondary-copy:#3b5951;--muted:#506b64;
+  --suggestion:#788582;--rail-light:#d5efe552;--main-light:#fbfefc85
+}
+.studio[data-writing-scene=night] {
+  --sky:var(--night-base);--page:var(--night-paper);--ink:var(--night-ink);
+  --wash:var(--night-selected);--muted:var(--night-muted);--tint:var(--night-accent);
+  --ribbon:var(--night-warm);--line:var(--night-line);--edge:#afceed30;
+  --copy:var(--night-text);--secondary-copy:#b8cadc;--suggestion:#92a5bb;
+  --current:#75bfd534;
+  --desk-light:linear-gradient(#1a365b80,#102849ab 30%,#0b203db3 60%,#0e264ca8);
+  --rail-light:#24466947;--main-light:#0e203878;--sheet-light:#1b304b91
+}
+.studio[data-writing-scene] > nav {
+  background:linear-gradient(168deg,#fffefaed 0%,var(--frost) 44%,#ffffffcd 80%,var(--frost));
+  border-color:var(--edge);backdrop-filter:blur(14px) saturate(.9)
+}
+.studio[data-writing-scene] > main {background:none}
+.studio[data-writing-scene] .workspace.writing {
+  --paper-ink:var(--ink);--paper-rule:var(--line);--paper-wash:var(--wash);
+  background:none
+}
+.studio[data-writing-scene] .workspace.arriving:not(.withSheet) {
+  background:radial-gradient(ellipse 75% 60% at 51% 37%,#ffffffea 0%,#ffffffb8 46%,transparent 88%),
+    linear-gradient(180deg,#ffffffac 0%,#fffdfad9 39%,#fffefb9c 65%,#fff1 94%,transparent)
+}
+.studio[data-writing-scene] .letterDesk .desk>.top {background:transparent}
+@media (min-width:760px) {
+  .studio[data-writing-scene] .writing .desk>.top {height:var(--header-h)}
+}
+.studio[data-writing-scene] .letterDesk .top .sheetToggle {
+  --glass-top:#ffffffb8;--glass-base:color-mix(in srgb,var(--sky) 46%,transparent);
+  --glass-rim:#ffffffde;--glass-shadow:#163c3715;
+  background:linear-gradient(155deg,var(--glass-top),var(--glass-base));
+  border-color:var(--glass-rim);border-radius:999px;color:var(--ink);
+  box-shadow:inset 0 1px #ffffff52,0 0 0 1px var(--edge),0 3px 12px var(--glass-shadow);
+  -webkit-backdrop-filter:blur(16px) saturate(1.22);backdrop-filter:blur(16px) saturate(1.22)
+}
+.studio[data-writing-scene=night] .letterDesk .top .sheetToggle {
+  --glass-top:#a5c9e638;--glass-base:#1a385d66;--glass-rim:#e4f4ff52;--glass-shadow:#040d2038
+}
+.studio[data-writing-scene] .letterDesk .top .sheetToggle:enabled:is(:hover,[aria-expanded=true]) {
+  border-color:color-mix(in srgb,var(--tint) 52%,transparent);
+  background-color:color-mix(in srgb,var(--tint) 9%,transparent)
+}
+@media (prefers-reduced-transparency:reduce) {
+  .studio[data-writing-scene] .letterDesk .top .sheetToggle {
+    background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none
+  }
+}
+.studio[data-writing-scene] .welcome h1 {color:var(--ink);letter-spacing:.035em}
+.studio[data-writing-scene] .welcome .paperbird img {filter:drop-shadow(0 5px 10px #243c3910)}
+.studio[data-writing-scene] .workspace.writing .talkOnly {background:none;box-shadow:none}
+/* Apply the reading tint once. The header, tools, scroll area and footer
+   must not build up extra layers when the manuscript switches views. */
+.studio[data-writing-scene] .workspace.writing :is(.desk>.top,.pageTools,.fileProject,.fullOptions,.fullFooter,
+    .manuscript,.writingSheet,.writingSheet .script,.writingSheet .chapterTitle,.paperFooter,
+    .firstSheet .manual>.box,.sideFiles .outcomePanel,.sideFiles .versionPanel,
+    .desk>.manualActions,.desk>.markBar,.desk>.chapterPanel) {
+  background:none;border-color:var(--edge)
+}
+.studio[data-writing-scene] .workspace.writing :is(.firstSheet,.sideFiles),
+.studio[data-writing-scene] .workspace.writing.split>.desk {background:var(--sheet-light)}
+.studio[data-writing-scene] .workspace.writing :is(.revisionTools,.inlineReview>header,.passageReading .spread) {
+  background:color-mix(in srgb,var(--sky) 62%,transparent);backdrop-filter:blur(14px)
+}
+.studio[data-writing-scene] .workspace.writing :is(.desk>.draftCopies,.desk>.reviewNotice,.desk>.passageNotice) {
+  background:color-mix(in srgb,var(--page) 45%,transparent);border-color:var(--edge)
+}
+.studio[data-writing-scene] .workspace.writing :is(.paperFooter,.fullFooter,.fullReading[data-view=compare] .compareText>div:first-child .reading) {
+  color:var(--muted)
+}
+/* The same rule runs across both panes below their titles. Tabs below it
+   use only the active brush stroke, including when a file replaces the text. */
+.studio[data-writing-scene] .writing.split :is(.directorTop,.desk>.top,.proposalDesk>.pageTools,.sideFiles>.fileProject) {
+  height:var(--header-h);background:transparent;border:0;box-shadow:inset 0 -1px var(--edge)
+}
+.studio[data-writing-scene] .writing.split :is(.desk:not(.proposalDesk)>.pageTools,
+    .sideFiles>.fileProject~.pageTools,.sideFiles>.fileProject~.outcomePanel>.outcomeBar) {
+  border-bottom:0
+}
+.studio[data-writing-scene] .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box {
+  background:linear-gradient(155deg,#ffffffe3,color-mix(in srgb,var(--sky) 72%,transparent));
+  border:1px solid #ffffffdf;backdrop-filter:blur(16px) saturate(1.22);
+  box-shadow:0 0 0 1px var(--edge),0 12px 36px #19364412,0 2px 6px #21403c08,inset 0 1px #fff
+}
+.studio[data-writing-scene] .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box:focus-within {
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--tint) 56%,transparent),0 14px 40px #1936441a,inset 0 1px #fff
+}
+.studio[data-writing-scene] .composer .disclosure,
+.studio[data-writing-scene] .startPaths .pathLinks button {
+  color:var(--ink);text-shadow:0 1px 4px white,0 0 12px white
+}
+.studio[data-writing-scene] .writing .startPaths .pathLinks button:hover:enabled {background:#ffffffa6}
+.studio[data-writing-scene] .writing .composer .box textarea::placeholder {color:var(--muted)}
+.studio[data-writing-scene] main>.skillPage {background:none}
+.studio[data-writing-scene] .skillPage .skillItem {border-color:var(--edge)}
+
+/* Reading order follows the same ink scale across the conversation,
+   tool receipts, in-place draft editor and accepted manuscript. */
+.studio[data-writing-scene] .workspace.writing {
+  --paper-ink:var(--ink);
+  color:var(--copy);
+  & :is(.directorTop strong,.proposalName,.desk>.top .crumb,.talkContent .jobHeading h3,
+    .manuscript .chapterTitle,.wholeStory .chapterTitle,.revisionChapter h2) {
+    color:var(--ink);font-weight:600
+  }
+  & .talkContent .directorName {color:var(--secondary-copy);font-weight:600}
+  & .talkContent .reply {color:var(--copy);font-weight:400}
+  & .talkContent .msg {color:var(--secondary-copy);font-weight:400}
+  & .talkContent :is(.messageTime,.jobTiming,.jobCostRow small,.replyActions button:not(:hover)) {
+    color:var(--muted);font-weight:400
+  }
+  & .talkContent .progress .fillProgress {color:var(--secondary-copy);font-size:var(--type-ui)}
+  & .talkContent .progress .jobOutcome {color:var(--copy);font-size:var(--type-body)}
+  & :is(.writingSheet .script,.wholeStory .reading,.revisionChapter .reading,.inlineReview .reading,
+    .proposalDesk .fullReading[data-view=read] .candidateChapter .reading) {color:var(--copy)}
+  & .proposalDesk .candidateChapter .chapterTitle {
+    color:var(--ink);font-size:var(--type-chapter);font-weight:600
+  }
+  & .proposalDesk .proposalChapterTitle>.proposalInfo {color:var(--muted);font-weight:400}
+}
+@container book-page (max-width:600px) {
+  .studio[data-writing-scene] .workspace.writing .proposalDesk .candidateChapter {--type-chapter:var(--type-title)}
+}
+
+/* Quiet controls at the foot of the open rail, above the account. */
+.studioPrefs {display:flex;align-items:center;gap:4px;margin:0 16px 6px;flex:none}
+.studio .storyRail .studioPrefs button {
+  min-height:36px;padding-inline:8px;color:var(--ink);gap:6px;border-radius:var(--fw-control-radius);
+  font-size:var(--type-hint);white-space:nowrap;font-weight:400
+}
+.studio .storyRail .studioPrefs button svg {width:16px;height:16px}
+.studio .storyRail .studioPrefs .fwSceneTrigger span {display:inline;overflow:hidden;text-overflow:ellipsis}
+.studioPrefs .fwScenePicker {flex:0 1 auto;min-width:0}
+.studioPrefs .deskLanguage {flex:none}
+.studioPrefs .fwSceneOptions {
+  left:0;z-index:8;border-radius:var(--fw-dialog-radius);border:1px solid #ffffffc7;
+  background:linear-gradient(150deg,#fff,var(--sky));box-shadow:0 0 0 1px var(--edge),0 8px 26px #192d3b20
+}
+.studio .studioPrefs .fwSceneOptions button {width:100%;justify-content:flex-start;gap:9px;min-height:40px}
+.studio[data-writing-scene] .storyRail .writerRail {border-color:var(--edge)}
+.studio[data-writing-scene] .writerGuest {color:var(--ink);background:#ffffff9e}
+.studio[data-writing-scene] .storyRail .railLinks .newProject {
+  color:var(--ink);background:#ffffff9e;box-shadow:inset 0 0 0 1px var(--edge);
+  border-radius:var(--fw-control-radius);font-weight:550
+}
+.studio[data-writing-scene] .storyRail .railLinks .newProject:hover:enabled {background:#ffffffeb}
+.studio[data-writing-scene] .storyRail :is(.railLinks>button,.railPopover>button,.projectRow,.railGroupToggle) {color:var(--ink)}
+.studio[data-writing-scene] .storyRail :is(.railLinks,.railPopover) svg {color:var(--tint)}
+.studio[data-writing-scene] .storyRail :is(.railLinks button,.railGroupToggle,.studioPrefs button,.writerEntry):hover:enabled,
+.studio[data-writing-scene] .storyRail .railBook:not(.isCurrent):is(:hover,:focus-within) {background:#ffffff86;color:var(--ink)}
+.studio[data-writing-scene] .storyRail .railLinks>button:after {color:var(--ink);background:var(--wash)}
+.storyRail:lang(en) .railLinks>.railShelf::after {content:'Library'}
+.storyRail:lang(en) .railLinks>.openSkills::after {content:none}
+.studio:lang(en) .quoteComposer .asideParagraph[data-reference=true]::before,
+.studio:lang(en) .passageDialog .asideParagraph[data-reference=true]::before {content:'Context'}
+.studio:lang(en) .passageDialog .asideParagraph::before {content:'Nearby'}
+.studio:lang(en) .queueSummary .queueNote:empty::before {content:'Add a note'}
+.studio:lang(en) .queueRow[data-mode=auto]:not([data-skip=true]) .queueNote:empty::before {content:'Choose'}
+.studio:lang(en) .queueRow[data-mode=discuss] .queueNote:empty::before {content:'Question'}
+.studio:lang(en) .queueRow[data-skip=true] .queueNote:empty::before {content:'Skipped'}
+
+/* Current destination has a ribbon at its edge. Hover is only a wash.
+   Only tabs use a tapered stroke below the label, never manuscript text. */
+.studio[data-writing-scene] .storyRail :is(.railLinks>button:is([aria-current=page],[aria-expanded=true]),.railBook.isCurrent),
+.studio[data-writing-scene] .studioPrefs .fwSceneOptions button[aria-checked=true],
+.studio[data-writing-scene] .deskTools .toolChoices button[aria-pressed=true],
+.studio[data-writing-scene] .chapterNav .contentsSheet .contentsRow:has([aria-current=true]) {
+  position:relative;background:var(--current);color:var(--ink);
+  border-radius:4px;box-shadow:none
+}
+.studio[data-writing-scene] .storyRail :is(.railLinks>button:is([aria-current=page],[aria-expanded=true]),.railBook.isCurrent)::before,
+.studio[data-writing-scene] .chapterNav .contentsRow:has([aria-current=true])::before {
+  content:"";position:absolute;left:0;top:22%;height:56%;width:3px;
+  background:var(--ribbon);border-radius:0 6px 6px 0;pointer-events:none
+}
+.studio[data-writing-scene] .storyRail .railBook .projectRow {background:none}
+.studio[data-writing-scene] .storyRail .railLinks>button[aria-current=page] {font-weight:600}
+.studio[data-writing-scene] .storyRail .railLinks>button[aria-expanded=true] {background:var(--current)}
+.studio[data-writing-scene] .skillShell .skillItem[data-open=true] {border-top-color:var(--ribbon)}
+.studio[data-writing-scene] .skillPage .skillSave[aria-pressed=true] {color:var(--ribbon);background:none}
+.studio[data-writing-scene] .writing .desk {border-color:var(--edge)}
+.studio[data-writing-scene] .skillPage .skillItem[data-open=true] .skillChoose strong {color:var(--ink)}
+.studio[data-writing-scene] .storyRail .railLinks>button:is([aria-current=page],[aria-expanded=true]):hover {background:var(--current)}
+.studio[data-writing-scene] .writing .pageTools>span[aria-current=page] {height:32px}
+@container work-tools (max-width:425px) {
+  .studio[data-writing-scene] .pageTools :is(.fileEntry,.versionEntry),.studio[data-writing-scene] .pageTools>span[aria-current=page] {
+    padding-inline:3px;max-width:26%;overflow:hidden;text-overflow:ellipsis
+  }
+}
+.studio[data-writing-scene] .writing.split:not(.folded,.paperFolded) .talkOnly {box-shadow:inset -1px 0 var(--edge)}
+.studio[data-writing-scene] .pageTools :is(.fileEntry,.versionEntry) {white-space:nowrap}
+.studio[data-writing-scene] .pageTools :is(.versionEntry,.fileEntry),.studio[data-writing-scene] .pageTools>span[aria-current=page] {flex-shrink:0}
+.studio[data-writing-scene] .writing .bookIcon,.studio[data-writing-scene] .directorTop>svg {color:var(--tint)}
+.studio[data-writing-scene] :is(.studioPrefs,.deskTools) button:is([aria-checked=true],[aria-pressed=true]) svg:last-child {color:var(--ribbon)}
+.studio[data-writing-scene] .writing .revisionModes {background:none;padding:0}
+.studio[data-writing-scene] .writing .revisionModes button[aria-pressed=true],
+.studio[data-writing-scene] .writing .pageTools>span[aria-current=page],
+.studio[data-writing-scene] :is(.skillFilters,.shelf-filter,.shelf-ideaBar,.fw-record-tabs,.outcomeContents,.pathLinks) button:is([aria-pressed=true],[aria-expanded=true]),
+.writerSurface .writerTabs button[aria-pressed=true] {
+  position:relative;background:transparent;box-shadow:none;border-color:transparent;color:var(--ink);font-weight:600
+}
+.studio[data-writing-scene] .writing .revisionModes button[aria-pressed=true]::after,
+.studio[data-writing-scene] .writing .pageTools>span[aria-current=page]::after,
+.studio[data-writing-scene] .outcomeBar .activeFileTab::after,
+.studio[data-writing-scene] :is(.skillFilters,.shelf-filter,.shelf-ideaBar,.fw-record-tabs,.outcomeContents,.pathLinks) button:is([aria-pressed=true],[aria-expanded=true])::after,
+.writerSurface .writerTabs button[aria-pressed=true]::after {
+  content:'';position:absolute;bottom:-1px;left:12%;width:76%;height:4px;
+  background:var(--ribbon,#d55e3c);pointer-events:none;transform-origin:left;
+  clip-path:polygon(0 67%,12% 32%,45% 5%,78% 14%,100% 61%,80% 55%,33% 86%,7% 100%)
+}
+.studio[data-writing-scene] .writing .queueMode button[aria-pressed=true],
+.studio[data-writing-scene] .writing .readingSize button[aria-pressed=true],
+.studio[data-writing-scene] .writing .quotePrompts button[aria-pressed=true],
+.studio[data-writing-scene] .writing .deskTools .writerTools button[aria-expanded=true],
+.studio[data-writing-scene] .writing .styleChoice[aria-pressed=true] {
+  color:var(--ink);background:var(--wash);box-shadow:none;font-weight:600
+}
+.studio[data-writing-scene] :is(.writingSheet,.writingSheet .script,.thread) ::selection,
+.studio[data-writing-scene] .writingSheet .script::selection {background:#cce8ea;color:#122e30}
+@media (prefers-reduced-motion:no-preference) {
+  .studioPrefs .fwSceneOptions {animation:deskChoice .18s ease-out;transform-origin:bottom left}
+  .studio .pageTools>span[aria-current=page]::after,.studio .outcomeBar .activeFileTab::after,
+  .studio .revisionModes button[aria-pressed=true]::after,
+  .studio :is(.skillFilters,.shelf-filter,.shelf-ideaBar,.fw-record-tabs,.outcomeContents,.pathLinks) button:is([aria-pressed=true],[aria-expanded=true])::after,
+  .writerSurface .writerTabs button[aria-pressed=true]::after {animation:inkOnPaper .2s ease-out}
+  @keyframes inkOnPaper {from {transform:scaleX(.2);opacity:.3}}
+}
+@media (max-width:999px) {
+  .studio[data-writing-scene] > nav {background:linear-gradient(160deg,#fffefa,var(--sky))}
+}
+@media (max-width:759px) {
+  /* An editor behind a narrow drawer must not show a second set of text. */
+  .studio[data-writing-scene] .workspace.writing:is(.split,.withSheet)>:is(.desk,.welcome,.talkOnly)[inert] {
+    visibility:hidden
+  }
+  .studio[data-writing-scene] .workspace.writing.split>.shade {background:var(--edge)}
+}
+@media (max-height:460px) {
+  .studioPrefs {margin-bottom:1px}
+  .studio .studioPrefs .fwSceneOptions button {min-height:32px}
+}
+.studio[data-writing-scene=night] .storyRail .fwBrand {filter:brightness(1.45)}
+.studio[data-writing-scene=night] .storyRail .brand button:first-child::after {background:#fff9eb}
+.studio[data-writing-scene=night] .storyRail :is(.railLinks .newProject,.writerGuest,.fwSceneTrigger[aria-expanded=true],.accountMore[aria-expanded=true]) {background:#ffffff14}
+.studio[data-writing-scene=night] .storyRail :is(.bookMore,.railAll,.newProject svg,.railTitle svg,.brand .icon) {color:var(--muted)}
+.studio[data-writing-scene=night] .storyRail :is(.railLinks>button,.railAll,.brand .icon,.railGroupToggle,.deskLanguage,.fwSceneTrigger,.writerEntry,.accountMore):hover:enabled,
+.studio[data-writing-scene=night] .storyRail .railBook:not(.isCurrent):is(:hover,:focus-within) {background:#ffffff1a;color:var(--ink)}
+.studio[data-writing-scene=night] .storyRail button:focus-visible {outline-color:var(--tint)}
+/* Every author page shares the same scenery, except the unfiltered welcome.
+   Skills may be rendered over an inert welcome screen. */
+@media not all and (prefers-reduced-transparency:reduce) {
+  /* Filtering the picture instead of the panes keeps fixed drawers, selection
+     tools and scrolling text independent of the background. */
+  .studio[data-writing-scene]:not(:has(>main>.workspace.arriving:not(.withSheet,[inert]))) {
+    position:relative;isolation:isolate;background-image:none;
+    &::before {
+      content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:var(--desk-light),var(--desk-image) 52% center / cover no-repeat;
+      filter:blur(6px);clip-path:inset(0)
+    }
+    /* The main tint covers conversation and tools. The manuscript adds
+       one lighter paper layer to keep scenery away from long-form text. */
+    & > main {background:var(--main-light)}
+    & > main > .top {background:none;border-color:var(--edge)}
+    & .workspace.writing {--paper-rule:var(--edge)}
+    @media (min-width:1000px) {
+      & > nav {background:var(--rail-light);backdrop-filter:none}
+    }
+  }
+  .studio[data-writing-scene=night] > nav {
+    background:linear-gradient(160deg,#091735ee,#132b4ed9 54%,#0d243aec);
+    border-color:#edf7ff26
+  }
+  .studio[data-writing-scene=night] .workspace.arriving:not(.withSheet) {
+    background:linear-gradient(180deg,#0c193998,#0c193964 30%,#07122a91 69%,#07173261)
+  }
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) :is(.welcome h1,.top .crumb,.top .icon,.top .actions button:not(.sheetToggle),.composer .disclosure,.pathLinks button) {
+    color:#fffbef;text-shadow:0 1px 8px #06132e,0 1px 3px #06132e
+  }
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .welcome .paperbird img {
+    filter:brightness(1.4) drop-shadow(0 0 7px #badcf773)
+  }
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .pathLinks button svg {color:#ffe2ae}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) :is(.pathLinks button,.top button:not(.sheetToggle)):hover:enabled {
+    background:#0d1f438c
+  }
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .top .letterHome img {filter:brightness(0) invert(1)}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .startPaths .pathLinks button {text-shadow:0 1px 4px #041128,0 0 8px #041128}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .composer .disclosure {text-shadow:0 1px 4px #041128,0 0 6px #041128,0 0 10px #041128}
+  .studio[data-writing-scene=night] .workspace.writing.arriving:not(.withSheet) .welcome .composer:not(.manual)>.box {
+    background:linear-gradient(105deg,#0a1935d4,#102440a6);border-color:#ffffff45;
+    box-shadow:inset 0 1px #ffffff13,0 12px 36px #04112b33;--muted:#c6d4e3;--line:#e7f5ff38
+  }
+  .studio[data-writing-scene=night] .workspace.writing.arriving:not(.withSheet) .welcome .composer:not(.manual)>.box:focus-within {border-color:#ffffff94}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .welcome .composer .box :is(textarea,.attachmentNote,.deskTools button:not(.primary)) {color:#fffbf4}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .deskTools button:not(.primary):is(:hover,[aria-pressed=true],[aria-expanded=true]) {background:#ffffff1f;color:white}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .deskTools .send:disabled {background:#ffffff21;color:#cad9e3}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .deskTools .send:enabled {background:#fffbf2;color:#172f4b}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) :is(.deskTools button,.top button,.pathLinks button):focus-visible {outline-color:#ffe1ae}
+  .studio[data-writing-scene=night] .arriving:not(.withSheet) .pathLinks button[aria-expanded=true]::after {background:#ffc491}
+}
+@media (prefers-reduced-transparency:reduce) {
+  .studio[data-writing-scene] {background-image:none;--sheet-light:var(--page)}
+  .studio[data-writing-scene] > nav,.studio[data-writing-scene] > main,
+  .studio[data-writing-scene] .workspace.writing,.studio[data-writing-scene] .workspace.writing .talkOnly,
+  .studio[data-writing-scene] .skillPage {background:var(--page);backdrop-filter:none}
+  .studio[data-writing-scene] .workspace.writing :is(.firstSheet,.sideFiles,.revisionTools,.inlineReview>header,.passageReading .spread),
+  .studio[data-writing-scene] .workspace.writing.split>.desk {background:var(--page);backdrop-filter:none}
+  .studio[data-writing-scene] .workspace.writing :is(.welcome,.talkOnly .dock) .composer:not(.manual)>.box {background:var(--page);backdrop-filter:none}
+}

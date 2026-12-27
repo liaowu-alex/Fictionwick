@@ -1,0 +1,61 @@
+/* No page reset. Only generate utilities for the selected BoardUI sources. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './styles/theme.css';
+@import './styles/typography.css';
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import './loader.css';
+@import './chevron.css';
+@source './components';
+@source './index.tsx';
+@source './surfaces.tsx';
+
+:root {
+  --font-sans:var(--paper-body);
+  --text-body-regular:var(--type-ui);
+  --text-body-medium:var(--type-ui);
+  --text-caption-1-medium:var(--type-caption);
+  --text-caption-1-semibold:var(--type-caption);
+  --color-accent-50:#f4f8f5;
+  --color-accent-100:#eaf3ee;
+  --color-accent-200:#d2e8db;
+  --color-accent-300:#8bbba7;
+  --color-accent-400:#41846d;
+  --color-accent-500:#26705b;
+  --color-accent-600:#20604e;
+  --color-accent-700:#16483e;
+  --color-accent-800:#143c36;
+  --color-accent-900:#0d302a;
+  --color-accent-950:#06211e;
+  --input-transition-ms:150ms
+}
+:where([data-board-button]) {touch-action:manipulation}
+:where([data-board-field]):focus-visible {outline:2px solid #377a65;outline-offset:2px}
+:where([data-board-field=checkbox],[data-board-field=radio]) {accent-color:#225b4a}
+:where([data-board-button]:disabled) {cursor:not-allowed}
+
+:root [role=progressbar] > .relative {
+  color:#47846e;background:#e2eee8
+}
+
+/* The original input owns the click, focus, and accessible name. */
+:root .boardCheck {
+  position:relative;display:inline-grid;align-items:center;justify-items:center;flex:none;
+  --color-accent-500:#347961;--color-accent-600:#195744;
+  --color-border-checkbox-default:#9bb4a7;--color-background-primary-default:white
+}
+:root .boardCheck>input[type=checkbox] {
+  appearance:none;background:transparent;box-shadow:none;padding:0;border:0;cursor:pointer;
+  grid-area:1 / 1;z-index:1;min-width:14px;min-height:14px
+}
+:root .boardCheck>input[type=checkbox]:disabled {cursor:not-allowed}
+:root .boardCheck>[aria-hidden] {
+  grid-area:1 / 1;pointer-events:none;border-style:solid;border-width:0
+}
+:root .boardCheck>input:not(:checked)+[aria-hidden] {border-width:1px}
+:root .boardCheck>input:enabled:hover+[aria-hidden] {border-color:#41806d;filter:brightness(1.06)}
+:root .boardCheck>input:focus-visible+[aria-hidden] {outline:2px solid #21735a;outline-offset:2px}
+@media (forced-colors:active) {
+  :root .boardCheck>input[type=checkbox] {appearance:auto}
+  :root .boardCheck>[aria-hidden] {display:none}
+}

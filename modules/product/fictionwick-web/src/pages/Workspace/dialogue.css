@@ -1,0 +1,63 @@
+/* Both workspaces use the same unboxed transcript. A reply can grow to
+   several lines without moving the controls while it is being revealed. */
+.writing .talkContent .reply::highlight(fw-reply-tail) {color:transparent}
+.writing .talkContent .directorName {
+  display:flex;align-items:center;gap:7px;margin:0 0 6px;
+  font-size:var(--type-body);color:var(--paper-ink);font-weight:600
+}
+.writing .talkContent .directorName span {
+  line-height:1.5
+}
+.writing .talkContent .directorName .fwBird {width:25px;height:25px}
+.writing .talkContent .directorName>svg {width:18px;height:18px}
+.writing .talkContent .msg,
+.writing .talkContent .reply {
+  line-height:1.85;letter-spacing:.01em;
+  background:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0 0 4px
+}
+.writing .talkContent .msg {
+  font-size:var(--type-author);max-width:86%;margin-left:auto
+}
+.writing .talkContent .reply {font-size:var(--type-chat)}
+.writing .talkContent .sentTime {margin:0 0 24px auto}
+.writing .talkContent .replyActions {
+  margin:0 0 24px;gap:2px;min-height:28px;align-items:center;justify-content:flex-start
+}
+.writing .talkContent .replyActions:has(+.directions) {margin-bottom:4px}
+.writing .talkContent .replyActions button {min-height:28px;border-radius:5px}
+.writing .talkContent .directions {
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;
+  margin:0 0 24px;padding:0;border:0
+}
+.writing .talkContent .directions button {
+  font-size:var(--type-ui);font-weight:400;line-height:1.65;
+  display:inline-flex;width:auto;min-height:34px;border:0;box-shadow:none;
+  background:none;color:#28634e;padding:3px 0;gap:5px;text-align:left;border-radius:4px
+}
+.writing .talkContent .directions button:hover:enabled {
+  color:var(--ink);text-decoration:underline;text-underline-offset:4px
+}
+.writing .talkContent .directions button svg {margin:0;width:15px;height:15px}
+.writing .talkContent .guestReply+.messageTime {margin:0 0 4px}
+.writing .talkContent .reply[data-revealing]+.replyActions,
+.writing .talkContent .reply[data-revealing]+.replyActions+.directions,
+.writing .talkContent .reply[data-revealing]+.messageTime,
+.writing .talkContent .reply[data-revealing]+.messageTime+.directions {visibility:hidden}
+
+/* Keep saved material, revision notes and task controls separate from the prose. */
+.writing .talkContent :is(.sentNotes,.agreements,.latestPlan,.history,.inlineStage,.progress) {
+  border-radius:8px;box-shadow:none
+}
+.writing .talkContent .sentNotes {background:#f5f8f6}
+.writing .talkContent .sentNote {border-radius:5px}
+.writing .talkContent .latestPlan {
+  padding:12px 14px;background:#fbfcfb;border-color:var(--paper-rule)
+}
+.writing .talkContent .suggestions .secondary {border-radius:7px}
+@container discussion (max-width:480px) {
+  .writing .talkContent .msg {max-width:92%}
+  .writing .talkContent .sentTime,
+  .writing .talkContent .replyActions,
+  .writing .talkContent .directions {margin-bottom:18px}
+  .writing .talkContent .replyActions:has(+.directions) {margin-bottom:4px}
+}

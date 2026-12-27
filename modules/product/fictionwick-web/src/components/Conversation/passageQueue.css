@@ -1,0 +1,216 @@
+/* Three lines of references at most. The common editor has its own height budget. */
+.writing .talkOnly .dock .composer.passageQueue {
+  --row-height:max(34px,calc(2.4 * var(--type-ui)));
+  max-height:none;overflow:visible;animation:none
+}
+.writing .dock .composer.passageQueue>.editGrant {
+  display:flex;flex-direction:column;min-width:0;gap:0;
+  max-height:min(46dvh,430px);padding-block:6px 10px;animation:none
+}
+.writing .dock .composer.passageQueue>.editGrant:has(.expandedQuote) {max-height:min(61dvh,580px)}
+.writing .passageQueue :is(header,footer) {flex:none;flex-wrap:nowrap}
+.writing .passageQueue header {gap:6px;padding-bottom:3px;border-bottom:1px solid var(--paper-rule)}
+.passageQueue header strong {white-space:nowrap}
+.passageQueue .queueTitle {
+  min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--type-hint)
+}
+.writing .passageQueue header button,.writing .passageQueue .queueDone {
+  flex:none;min-height:30px;padding:3px 4px;gap:3px;font-size:var(--type-hint);white-space:nowrap
+}
+.writing .passageQueue :is(.queueByNumber,.queueDone) {color:#2a624e}
+.writing .passageQueue .queueByNumber[aria-pressed=true] {background:#e6f1ea}
+.writing .passageQueue header button svg {width:15px;height:15px}
+.passageQueue .queueList {
+  position:relative;min-height:var(--row-height);max-height:calc(3 * var(--row-height));margin:0;
+  padding:0;list-style:none;scrollbar-gutter:auto;overflow:auto;overscroll-behavior:contain;overflow-anchor:none
+}
+.passageQueue .queueRow {
+  display:flex;align-items:center;height:var(--row-height);transition:background-color .14s ease;
+  font-variant-numeric:tabular-nums;border-radius:6px
+}
+.passageQueue .queueRow[data-active=true] {background:#eef5f0}
+.passageQueue .queueRow label {
+  display:grid;place-items:center;flex:none;min-width:24px;height:100%;cursor:pointer
+}
+.passageQueue .queueInclude {width:14px;height:14px;accent-color:var(--ink);margin:0;cursor:pointer}
+.writing .passageQueue .queueSummary {
+  flex:1;min-width:0;display:flex;height:100%;padding:0 3px;gap:8px;
+  justify-content:flex-start;font-size:var(--type-hint);font-weight:400;text-align:left
+}
+.writing .passageQueue .queueSummary:hover:enabled {background:#eef5f0}
+.writing .passageQueue .queueSummary:focus-visible {outline-offset:-2px}
+.writing .passageQueue .queueJump {
+  flex:none;min-width:24px;height:100%;padding:0 2px;color:#668074
+}
+.writing .passageQueue .queueJump:focus-visible {outline-offset:-2px}
+.writing .passageQueue .queueJump:hover {background:transparent}
+.queueSummary .queueKind {
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  font-size:var(--type-caption);font-weight:600;color:var(--pin-kind)
+}
+.queueSummary .queueKind svg {width:14px;height:14px;flex:none;color:inherit}
+.queueSummary :is(.queueExcerpt,.queueNote) {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queueSummary .queueExcerpt {color:#243d34;flex:0 1 auto;max-width:42%;font-size:var(--type-ui)}
+.queueSummary .queueNote {color:#63766e;flex:1;min-width:22%;text-align:right}
+.queueSummary .queueNote:empty::before {content:"写意见";font-size:var(--type-caption)}
+.queueRow[data-mode=discuss] .queueNote:empty::before {content:"提问题"}
+.queueRow[data-skip=true] .queueNote:empty::before {content:"本次不发"}
+.queueRow:is([data-skip=true],[data-omit=true]) :is(.queueExcerpt,.queueNote) {color:var(--muted)}
+.queueSummary .queuePosition {flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#466352}
+[data-numbered=true] .queueSummary .queueExcerpt {flex:1;max-width:none}
+[data-numbered=true] .queueInclude:disabled {opacity:.9}
+.queueSummary>svg {flex:none;width:15px;height:15px;color:var(--muted);transition:transform .16s ease}
+.queueSummary[aria-expanded=true]>svg {transform:rotate(180deg)}
+.passageQueue .queueWriting {min-height:0;display:flex;flex-direction:column}
+.passageQueue .queueWriting:empty {display:none}
+.passageQueue :is(.queueDetail,.queueBulk) {
+  overflow:auto;overscroll-behavior:contain;min-height:0;padding:5px 0;
+  border-top:1px solid var(--paper-rule);scrollbar-gutter:auto;animation:queueReveal .14s ease-out
+}
+@keyframes queueReveal {from {opacity:.62;transform:translateY(2px)}}
+.passageQueue .queueBulk>div {display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--muted);font-size:var(--type-caption)}
+.passageQueue .queueTools {
+  display:flex;align-items:center;gap:4px;color:var(--muted);font-size:var(--type-caption)
+}
+.passageQueue .queueMode {
+  flex:none;display:flex;border-radius:var(--fw-panel-radius);background:#eff4f1;padding:2px;margin-right:auto
+}
+.writing .passageQueue .queueMode button {
+  min-height:28px;padding:2px 10px;border-radius:var(--fw-control-radius);font-size:var(--type-hint);font-weight:500
+}
+.writing .passageQueue .queueMode [aria-pressed=true] {
+  background:white;color:var(--ink);box-shadow:0 1px 4px #193e3221
+}
+.writing .passageQueue .queueTools .scopeToggle {min-width:0;padding:0 2px;gap:1px;font-size:var(--type-caption)}
+.passageQueue .scopeToggle span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.passageQueue .scopeShort {display:none}
+.passageQueue .scopeToggle svg {transition:transform .16s ease}
+.passageQueue .scopeToggle[aria-expanded=true] svg {transform:rotate(180deg)}
+.writing .passageQueue .queueTools .icon {flex:none;min-width:30px;width:30px;min-height:30px;height:30px;padding:4px}
+.passageQueue .icon svg {width:16px;height:16px}
+.writing .passageQueue .removeQuote:hover:enabled {background:#faefeb;color:var(--red)}
+.writing .passageQueue blockquote {
+  position:relative;margin:6px 0 2px;padding:5px 10px;line-height:1.55;
+  max-height:calc(3.1em + 10px);scrollbar-gutter:auto
+}
+.writing .passageQueue .queueDetail .expandedQuote {max-height:16dvh}
+.writing .passageQueue .queueDetail blockquote:not(.expandedQuote) mark {background:transparent}
+.writing .passageQueue [data-mode=discuss] blockquote {background:#f2f5f8;border-left-color:#8da8b6}
+.writing .passageQueue [data-skip=true] blockquote {background:#f6f7f6;border-left-color:#ccd4cf}
+.writing .passageQueue [data-skip=true] mark {color:var(--muted)}
+.writing .passageQueue .queueWriting textarea {
+  display:block;width:100%;resize:none;field-sizing:content;background:transparent;
+  border-radius:6px;padding:5px 6px;min-height:3.8em;max-height:min(13dvh,120px);
+  line-height:1.65;font-size:var(--type-chat)
+}
+.writing .passageQueue .queueWriting textarea::placeholder {font-size:var(--type-hint);color:#687c72}
+.writing .passageQueue .queueWriting textarea:focus {
+  outline:none;box-shadow:inset 0 0 0 1px #a7c0b3;background:#fcfefc
+}
+.writing .passageQueue .queueWriting .numberedInput {
+  font-variant-numeric:tabular-nums;min-height:5.6em;max-height:14dvh;
+  field-sizing:content;line-height:1.7;padding:6px 8px
+}
+.writing .passageQueue .queueWriting .numberedInput[aria-invalid=true] {box-shadow:inset 0 0 0 1px #cb8980}
+.writing .passageQueue .quotePrompts {margin:5px 0 2px}
+.writing .passageQueue .quoteScope {margin:7px 0}
+.passageQueue .quoteScope .scopeOptions {display:flex;flex-wrap:wrap;gap:5px;font-size:var(--type-hint);align-items:center}
+.passageQueue .quoteScope input {margin:0}
+.writing .passageQueue .box [role=alert] {flex:none;max-height:8dvh;overflow:auto;margin:3px 0}
+.writing .passageQueue footer {padding-top:9px;border-top:1px solid var(--paper-rule)}
+.passageQueue footer div {display:grid;min-width:0;gap:1px}
+.passageQueue footer .queueCounts {display:flex;flex-wrap:wrap;gap:0 12px}
+.passageQueue footer .queueCounts span {white-space:nowrap}
+.passageQueue footer span {font-size:var(--type-hint);color:var(--ink)}
+.writing .passageQueue.quoteComposer footer .groupSend {
+  width:auto;min-height:36px;gap:6px;font-size:var(--type-hint);
+  padding:6px 13px;border-radius:var(--fw-panel-radius);white-space:nowrap
+}
+.writing .passageQueue footer .groupSend:disabled {color:#697f73;background:#e9efed;opacity:1}
+@container discussion (max-width:380px) {
+  /* Keep the chapter number and actions when the title would fit only one glyph. */
+  .writing .passageQueue header:has(.queueByNumber) .queueTitle {visibility:hidden}
+  .passageQueue .queueTools {gap:2px}
+  .writing .passageQueue .queueSummary {gap:5px}
+  .writing .passageQueue .scopeToggle span:first-child {display:none}
+  .writing .passageQueue .scopeShort {display:inline}
+  .writing .passageQueue .queueTools .icon {min-width:26px;width:26px}
+  .writing .passageQueue .queueMode button {padding-inline:7px}
+  .writing .passageQueue.quoteComposer footer .groupSend {padding-inline:10px;gap:3px}
+}
+@container discussion (max-width:315px) {
+  .writing .passageQueue .queueSummary {gap:3px}
+  .writing .passageQueue header {gap:3px}
+  .writing .passageQueue header button {padding-inline:2px}
+  .writing .passageQueue .queueByNumber svg {display:none}
+  .writing .passageQueue .queueMode button {padding-inline:5px}
+  .writing .passageQueue .queueTools {flex-wrap:wrap}
+  .writing .passageQueue .queueDone {padding-inline:1px}
+  .writing .passageQueue .queueTools .icon {min-width:24px;width:24px}
+}
+@media (max-height:730px) {
+  .writing .dock .composer.passageQueue>.editGrant[data-open=true] {max-height:55dvh}
+  .writing .passageQueue [data-open=true] .queueList {max-height:calc(2 * var(--row-height))}
+}
+@media (pointer:coarse) {
+  .writing .talkOnly .dock .composer.passageQueue {--row-height:40px}
+  .writing .passageQueue .queueTools :is(.icon,button,label) {min-height:34px}
+}
+@media (max-height:540px) {
+  .writing .dock .composer.passageQueue>.editGrant {padding-block:4px;max-height:60dvh}
+  .writing .passageQueue header {padding-bottom:2px}
+  .writing .passageQueue footer {padding-top:4px}
+  .writing .dock .composer.passageQueue>.editGrant[data-open=true] {max-height:67dvh}
+  .writing .passageQueue [data-open=true] .queueList {max-height:var(--row-height)}
+  .writing .passageQueue .queueList {max-height:calc(2 * var(--row-height))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .passageQueue :is(.queueSummary svg,.scopeToggle svg,.queueRow) {transition:none}
+  .passageQueue :is(.queueDetail,.queueBulk) {animation:none}
+}
+
+.writing .passageQueue .queueWriting .sharedInput {
+  border-top:1px solid var(--paper-rule);border-radius:0;min-height:82px;max-height:min(16dvh,150px);
+  padding:10px 5px 6px;font-size:var(--type-chat);flex:1 1 auto
+}
+.writing .passageQueue .queueWriting .sharedInput:focus {box-shadow:none;border-color:#afc6ba;background:transparent}
+.writing .passageQueue .queueWriting .sharedInput::placeholder {font-size:var(--type-ui);color:#738379}
+.queueRow[data-mode=auto]:not([data-skip=true]) .queueNote:empty::before {content:"选用途"}
+.passageQueue .queueWriting:has(.sharedInput) .queueDetail {flex:0 1 auto}
+@media (max-height:650px) {
+  .writing .passageQueue .queueWriting .sharedInput {min-height:48px}
+  .writing .passageQueue .queueList:has(+ .queueWriting .sharedInput) {max-height:calc(2 * var(--row-height))}
+}
+
+/* Keep the whole feedback area readable when a reference is attached. */
+.studio .writing .passageQueue .queueMode,
+.studio .writing .passageQueue .queueMode button,
+.studio .writing .passageQueue .queueDetail blockquote,
+.studio .writing .passageQueue .queueTools .queueMode [aria-pressed=true] {
+  border-radius:0;box-shadow:none;background:transparent
+}
+.studio .writing .passageQueue .queueTools .queueMode [aria-pressed=true] {
+  color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--tint)
+}
+.studio .writing .passageQueue .queueDetail blockquote {
+  margin-block:4px 5px;border-inline-start:2px solid var(--tint);padding-block:1px
+}
+.studio .writing .passageQueue .queueList .queueRow {border-radius:0}
+.studio .writing .passageQueue .queueWriting textarea {
+  border:none;border-radius:0;background:transparent;box-shadow:none;
+  border-bottom:1px solid transparent;padding-inline:2px
+}
+.studio .writing .passageQueue .queueWriting textarea:focus {border-bottom-color:var(--tint)}
+.writing .passageQueue .ideaAttachments {padding-block:3px 5px}
+.writing .passageQueue header .ideaTrigger {min-width:26px;justify-content:center;color:var(--tint)}
+.writing .passageQueue header strong {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.writing .passageQueue .ideaAttached {max-height:min(10dvh,76px)}
+.writing .passageQueue .ideaAttachments>small:not([role=alert]) {margin:2px 0}
+.writing .dock .composer.passageQueue>.editGrant:has(.ideaAttached) {
+  max-height:min(55dvh,488px);overflow:auto;overscroll-behavior:contain
+}
+@media(max-height:710px) {
+  .writing .dock .composer.passageQueue>.editGrant:has(.ideaAttached) {max-height:62dvh}
+  .writing .passageQueue .ideaAttached {max-height:8dvh}
+  .writing .passageQueue .queueWriting {min-height:78px;overflow:auto}
+}

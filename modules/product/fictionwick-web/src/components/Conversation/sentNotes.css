@@ -1,0 +1,42 @@
+.writing .sentNotes {
+  background:#f1f6f2;border-radius:16px 16px 4px 16px;
+  padding:8px 10px;margin:16px 0 16px auto;
+  width:min(100%,32rem);font-size:var(--type-ui);color:#254235
+}
+.sentHeading {display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.sentHeading>.messageTime {align-self:center;margin-inline:6px}
+.writing .sentHeading>button {
+  color:var(--ink);opacity:1;font-size:var(--type-ui);font-weight:500;gap:6px;min-height:28px;padding:2px 6px
+}
+.writing .sentHeading>button[aria-expanded=true] svg {transform:rotate(180deg)}
+.sentHeading>button small,.sentHeading summary {font-size:var(--type-caption);color:#557365}
+.sentHeading summary {cursor:pointer;list-style:none;padding:4px 6px;text-align:right}
+.sentHeading details[open] {flex:1 0 100%;min-width:0}
+.writing .sentHeading details p {
+  white-space:pre-wrap;overflow-wrap:anywhere;max-height:18dvh;overflow:auto;
+  line-height:1.7;margin:4px 6px 10px;font-size:var(--type-ui)
+}
+.sentList {position:relative;display:grid;gap:3px;max-height:min(36dvh,320px);overflow:auto;
+  overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:auto}
+.writing .sentList .sentNote {
+  display:flex;align-items:flex-start;gap:9px;min-width:0;width:100%;padding:8px;
+  text-align:left;line-height:1.6;font-size:var(--type-ui);font-weight:400;border-radius:9px
+}
+.writing .sentList .sentNote:hover {background:#e8f0eb}
+.writing .sentList .sentNote[data-active=true] {background:white;box-shadow:inset 0 0 0 1px #a4bfae}
+.sentText {flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.sentText .sentExcerpt,.sentText small,.sentText .sentAnswer {font-size:var(--type-caption);color:#567266}
+.sentText .sentAnswer {font-size:var(--type-hint);margin-top:4px}
+.sentText>span {overflow-wrap:anywhere;white-space:pre-wrap}
+.sentNote:not([data-active=true]) .sentText>span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sentNote:not([data-active=true]) .sentInstruction:has(~.sentInstruction) {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .writing .sentNotes button {transition:none}
+}
+
+.writing .sentText .sentLine {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.writing .sentLine .sentExcerpt {min-width:0;overflow-wrap:anywhere}
+.writing .sentNote:not([data-active=true]) .sentExcerpt {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.writing .sentLine .sentStatus {flex:none;color:var(--muted);white-space:nowrap}
+.writing .sentNote:is([data-status=applied],[data-status=chosen],[data-status=answered]) .sentStatus {color:var(--pin-kind)}
+.writing .sentNote[data-status=chosen] .sentStatus {font-weight:600}

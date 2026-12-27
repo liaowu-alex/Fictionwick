@@ -1,0 +1,15 @@
+.writing .dock .queueSlot>.resumePassages {
+  display:flex;align-items:center;justify-content:flex-start;gap:6px;
+  flex:none;min-height:32px;max-width:100%;width:fit-content;align-self:flex-start;
+  --resume-edge:max(var(--chat-gutter,16px),calc((100% - var(--chat-measure,710px))/2));
+  margin:0 0 0 calc(var(--resume-edge) - 6px);padding:3px 6px;color:var(--tint);font-size:var(--type-hint);
+  font-weight:500;border-radius:var(--fw-control-radius);white-space:nowrap;
+}
+.writing .resumePassages svg {flex:none;width:16px;height:16px}
+.writing .resumePassages .resumeCount {
+  font-size:var(--type-caption);font-variant-numeric:tabular-nums;color:var(--ink);
+  min-width:18px;padding-inline:3px;background:color-mix(in srgb,var(--tint) 10%,transparent);
+  border-radius:var(--fw-control-radius)
+}
+.writing .dock .queueSlot>.resumePassages:hover {background:color-mix(in srgb,var(--tint) 8%,transparent)}
+@media(pointer:coarse){.writing .dock .queueSlot>.resumePassages {min-height:40px}}

@@ -1,0 +1,26 @@
+.writing .workTools {display:flex;margin-left:auto}
+.writing .workTools>button {font-size:var(--type-hint);font-weight:400;gap:5px;white-space:nowrap}
+.writing .workTools:has(:popover-open)>button {background:#e9f3ec}
+.writing .pageTools .workTools+.readingSize {margin-left:0}
+.writing .workOptions {
+  inset:auto;position:fixed;margin:0;width:min(196px,calc(100vw - 24px));padding:6px;background:white;
+  border:1px solid var(--line);border-radius:var(--fw-panel-radius);box-shadow:0 12px 34px #102c201a;color:var(--ink)
+}
+.writing .workOptions button {
+  display:flex;justify-content:flex-start;gap:10px;width:100%;min-height:39px;padding-inline:12px;
+  border-radius:9px;font-size:var(--type-ui);font-weight:400
+}
+.writing .workOptions button:hover {background:#edf4ef}
+.writing .pageTools {container:work-tools / inline-size}
+@container work-tools (max-width:485px) {
+  .workTools>button span {display:none}
+  .writing .workTools>button {padding-inline:3px;min-width:24px}
+  .writing .fileEntry small {display:none}
+}
+@container book-page (max-width:405px) {
+  .writing.split .desk .pageTools {gap:7px;padding-inline:9px}
+}
+@media (max-width:380px) {
+  .writing.split .desk .pageTools {gap:5px;padding-inline:8px}
+  .writing.split .desk .pageTools>button {padding-inline:1px}
+}
