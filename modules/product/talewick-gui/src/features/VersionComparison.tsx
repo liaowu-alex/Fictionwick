@@ -154,6 +154,7 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const comparisonStatus = useRef<HTMLParagraphElement | null>(null);
   const comparisonRow = useRef<HTMLLIElement | null>(null);
   const {detail, followup, comparison} = scan;
+  const comparisonButton = useRef<HTMLButtonElement | null>(null);
   const followupButton = useRef<HTMLButtonElement | null>(null);
   const followupHeading = useRef<HTMLHeadingElement | null>(null);
   const resultNodes = useRef(new Map<string, HTMLElement>());
@@ -216,6 +217,18 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     if (scan.preview) focusTarget(() => previewHeading.current, false);
     else if (scan.plan.items.length) focusTarget(() => selectionButton.current, false);
     else returnToList(Math.min(listPage, lastPage));
+  }
+
+  function cancelFollowup() {
+    if (!followup) return;
+    scan.cancelFollowup(followup.source);
+    const button = followup.source === 'comparison' ? comparisonButton : followupButton;
+    focusTarget(() => button.current, false);
+  }
+
+  function confirmFollowup() {
+    scan.confirmFollowup();
+    focusTarget(() => scanHeading.current, false);
   }
 
   function downloadList() {
@@ -317,14 +330,23 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           comparison={comparison.batch} rows={comparison.rows} expanded={comparison.expanded}
           statusRef={comparisonStatus} selectedId={comparison.selected?.id} selectedRef={comparisonRow}
           filter={comparison.filter} page={comparison.page} attempts={scan.attempts} records={scan.byId} headingRef={comparisonHeading}
-          onToggle={() => {comparison.toggle(); focusTarget(() => comparisonHeading.current, false);}}
-          onFilter={value => {comparison.navigate(value); focusTarget(() => comparisonStatus.current, false);}}
+          onToggle={() => {scan.cancelFollowup('comparison'); comparison.toggle(); focusTarget(() => comparisonHeading.current, false);}}
+          onFilter={value => {scan.cancelFollowup('comparison'); comparison.navigate(value); focusTarget(() => comparisonStatus.current, false);}}
           onPage={page => {comparison.navigate(comparison.filter, page); focusTarget(() => comparisonStatus.current, false);}}
-          onLocate={id => locateBatchResult(id, true)} onDownload={comparison.download} downloadError={comparison.downloadError}/>}
+          onLocate={id => locateBatchResult(id, true)} onDownload={comparison.download} downloadError={comparison.downloadError}
+          available={scan.comparisonAvailable} previewButton={comparisonButton}
+          onPreview={() => {
+            scan.previewComparison();
+            focusTarget(() => followupHeading.current, false);
+          }}>
+          {followup?.source === 'comparison' && <FollowupPreview source="comparison" rows={comparison.rows} leaving={scan.leaving}
+            scope={followup.scope} excluded={followup.excluded} filter={followup.filter}
+            headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
+        </BatchComparisonPanel>}
         {detail && !scan.running && <BatchResultsPanel batch={detail.batch} rows={detail.rows}
           page={detail.page} filter={detail.filter} attempts={scan.attempts} headingRef={batchHeading}
           onList={() => returnToList(Math.min(listPage, lastPage))} onLocate={id => locateBatchResult(id)}
-          onFilter={value => {scan.cancelFollowup(); detail.navigate(value); focusTarget(() => batchHeading.current, false);}}
+          onFilter={value => {scan.cancelFollowup('results'); detail.navigate(value); focusTarget(() => batchHeading.current, false);}}
           onPage={page => {detail.navigate(detail.filter, page); focusTarget(() => batchHeading.current, false);}}
           onDownload={detail.download} downloadError={detail.downloadError}
           available={scan.available} followupButton={followupButton}
@@ -332,16 +354,9 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
             scan.previewFollowup();
             focusTarget(() => followupHeading.current, false);
           }}>
-          {followup && <FollowupPreview scope={followup.scope} excluded={followup.excluded}
+          {followup?.source === 'results' && <FollowupPreview scope={followup.scope} excluded={followup.excluded}
             filter={followup.filter} headingRef={followupHeading} onInclude={scan.include}
-            onCancel={() => {
-              scan.cancelFollowup();
-              focusTarget(() => followupButton.current, false);
-            }}
-            onConfirm={() => {
-              scan.confirmFollowup();
-              focusTarget(() => scanHeading.current, false);
-            }}/>}
+            onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
         </BatchResultsPanel>}
         {list && <ScanList headingRef={listHeading} items={list.items} kind={listKind}
             page={Math.min(listPage, lastPage)} onPage={returnToList}

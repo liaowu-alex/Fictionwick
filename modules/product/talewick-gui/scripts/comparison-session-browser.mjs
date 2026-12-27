@@ -338,8 +338,11 @@ try {
     await stopSecondBatch();
     await press(btn('预览继续核对'));
     assert.match(await follow.textContent(),/首次核对 26、重试 0/);
+    await press(btn('预览对比核对'));
+    assert.equal(await follow.count(),0);
+    assert.match(await pair.textContent(),/首次核对 26、重试 0/);
     if(interrupt==='撤去恢复权限'){
-      await press(btn('确认继续核对'));
+      await press(btn('确认对比核对'));
       assert.equal(await pair.count(),0);
     }
     await press(btn(interrupt));
@@ -366,7 +369,10 @@ try {
   await press(btn('预览继续核对'));
   assert.equal(await batchPreview.count(),0);
   assert.equal(await follow.count(),1);
+  await press(btn('预览对比核对'));
+  assert.equal(await btn('确认对比核对').count(),1);
   await press(btn('同身份替换章名'));
+  assert.equal(await btn('确认对比核对').count(),0);
   assert.equal(await pair.count(),0);
   assert.equal(await follow.count(),0);
   assert.equal(await details.count(),0);

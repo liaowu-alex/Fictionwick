@@ -1,22 +1,34 @@
-import {useEffect, useRef, useState, type Ref} from 'react';
+import {useEffect, useMemo, useRef, useState, type Ref} from 'react';
 import {Button} from '@/components/base/buttons/button';
 import {Checkbox} from '@/components/base/checkbox/checkbox';
 import type {FollowupPlan} from '@/model/scan-followup';
 import {resultLabels, type ResultFilter} from '@/model/scan-results';
+import {changeLabels, type ChangeFilter, type ChangeRow} from '@/model/scan-comparison';
 
 type FollowupPreviewProps = {
   scope: FollowupPlan;
-  filter: ResultFilter;
   excluded: ReadonlySet<string>;
-  onInclude: (ids: string[], checked: boolean) => void;
+  onInclude: (ids: string[], checked: boolean, replace?: boolean) => void;
   onConfirm: () => void;
   onCancel: () => void;
   headingRef: Ref<HTMLHeadingElement>;
-};
+} & ({source?: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter; rows: readonly ChangeRow[]; leaving: number});
 
 const PAGE_SIZE = 8;
 
-export function FollowupPreview({scope, filter, excluded, onInclude, onConfirm, onCancel, headingRef}: FollowupPreviewProps) {
+export function FollowupPreview(props: FollowupPreviewProps) {
+  const {scope, excluded, onInclude, onConfirm, onCancel, headingRef} = props;
+  const comparing = props.source === 'comparison';
+  const action = comparing ? '对比核对' : '继续核对';
+  const title = `${action}预览`;
+  const filterLabel = props.source === 'comparison' ? changeLabels[props.filter] : resultLabels[props.filter];
+  const rows = props.source === 'comparison' ? props.rows : undefined;
+  const comparisonRows = useMemo(() => new Map(rows?.map(row => [row.id, row])), [rows]);
+  const mixed = comparing && scope.available.some(item => item.kind === 'pending') &&
+    scope.available.some(item => item.kind === 'error');
+  function chooseOnly(kind: 'pending' | 'error') {
+    onInclude(scope.available.filter(item => item.kind === kind).map(item => item.id), true, true);
+  }
   const [page, setPage] = useState(0);
   const pageRef = useRef<HTMLParagraphElement>(null);
   const pageFocus = useRef(false);
@@ -43,11 +55,17 @@ export function FollowupPreview({scope, filter, excluded, onInclude, onConfirm, 
     setPage(next);
   }
 
-  return <section aria-label="继续核对预览" className="flex min-w-0 flex-col gap-3 rounded-xl border border-border-button-default p-3">
-    <h5 ref={headingRef} tabIndex={-1} className="text-body-2-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">继续核对预览</h5>
-    <p className="text-caption-1-regular text-text-secondary">按「{resultLabels[filter]}」全部页的原顺序处理，独立于待处理清单。</p>
+  return <section aria-label={title} className="flex min-w-0 flex-col gap-3 rounded-xl border border-border-button-default p-3">
+    <h5 ref={headingRef} tabIndex={-1} className="text-body-2-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">{title}</h5>
+    <p className="text-caption-1-regular text-text-secondary">{comparing
+      ? `按「${filterLabel}」全部页的对比顺序处理，独立于清单勾选。`
+      : `按「${filterLabel}」全部页的原顺序处理，独立于待处理清单。`}</p>
     <p role="status" className="text-body-2-regular">可处理 {scope.available.length} 章 · 本次选择 {scope.plan.items.length} 章（首次核对 {scope.plan.pending}、重试 {scope.plan.errors}）· 本次排除 {excludedCount} 章 · 已跳过 {scope.skipped} 章</p>
     {scope.available.length > 1 && <div className="flex flex-wrap gap-2">
+      {mixed && <>
+        <Button type="button" size="small" variant="secondary" onClick={() => chooseOnly('pending')}>只选首次核对</Button>
+        <Button type="button" size="small" variant="secondary" onClick={() => chooseOnly('error')}>只选重试</Button>
+      </>}
       <Button type="button" size="small" variant="secondary" disabled={!scope.available.length || included === scope.available.length}
         onClick={() => onInclude(scope.available.map(item => item.id), true)}>全选可处理章</Button>
       <Button type="button" size="small" variant="secondary" disabled={included === 0}
@@ -60,16 +78,21 @@ export function FollowupPreview({scope, filter, excluded, onInclude, onConfirm, 
         <Button type="button" size="small" variant="secondary" disabled={currentPage + 1 >= pages} onClick={() => turnPage(currentPage + 1)}>下一页预览</Button>
       </div>
     </>}
-    <div role="group" aria-label="本次继续核对章节" className="flex min-w-0 flex-col gap-2">
+    <div role="group" aria-label={`本次${action}章节`} className="flex min-w-0 flex-col gap-2">
       {visible.map((item, index) => {
         const number = start + index + 1;
         const {before, after, beforeIndex, afterIndex} = item.entry;
-        return <div key={item.id} role="group" aria-label={`继续核对第 ${number} 项详情`}
+        const comparisonRow = comparisonRows.get(item.id);
+        const relevant = comparisonRow?.current ?? comparisonRow?.previous;
+        return <div key={item.id} role="group" aria-label={`${action}第 ${number} 项详情`}
           className="flex min-w-0 shrink-0 flex-col gap-2 rounded-xl border border-border-button-default p-3">
-          <Checkbox aria-label={`继续核对第 ${number} 项`} isSelected={!excluded.has(item.id)}
+          <Checkbox aria-label={`${action}第 ${number} 项`} isSelected={!excluded.has(item.id)}
             onChange={checked => onInclude([item.id], checked)} className="min-w-0">
             <span className="wrap-anywhere">第 {number} 项 · {item.kind === 'pending' ? '首次核对' : '重试'} · 已尝试 {item.attempts} 次</span>
           </Checkbox>
+          {comparing && <div className="flex min-w-0 flex-col gap-1 text-caption-1-regular text-text-secondary">
+            {comparisonRow && relevant && <p>{changeLabels[comparisonRow.kind]} · {comparisonRow.current ? '本次' : '上次'}批次第 {relevant.order} 项为{resultLabels[relevant.status]}</p>}
+          </div>}
           <div className="flex min-w-0 flex-col gap-1 text-caption-1-regular text-text-secondary">
             <p className="whitespace-pre-wrap wrap-anywhere">来源：{before ? `第 ${beforeIndex + 1} 章「${before.title.trim() ? before.title : '未命名章节'}」` : '无此章'}</p>
             <p className="whitespace-pre-wrap wrap-anywhere">目标：{after ? `第 ${afterIndex + 1} 章「${after.title.trim() ? after.title : '未命名章节'}」` : '无此章'}</p>
@@ -78,15 +101,19 @@ export function FollowupPreview({scope, filter, excluded, onInclude, onConfirm, 
         </div>;
       })}
     </div>
-    {!scope.available.length && <p className="text-body-2-regular">当前结果范围已无可继续核对的章节，可取消预览返回明细。</p>}
+    {!scope.available.length && <p className="text-body-2-regular">{comparing ? '当前对比范围已无可处理章节，可取消预览返回对比。' : '当前结果范围已无可继续核对的章节，可取消预览返回明细。'}</p>}
     {scope.available.length > 0 && !scope.plan.items.length && <p className="text-body-2-regular">尚未选择本次要核对的章节，请勾选后确认。</p>}
-    <p className="text-caption-1-regular text-text-secondary">确认后将替换上次明细，需要留档请先下载。每章只试一次，仅取消已执行章的清单勾选。</p>
+    {props.source === 'comparison' && included > 0 && props.leaving > 0 &&
+      <p aria-live="polite" className="text-body-2-medium">确认后，有 {props.leaving} 章待处理内容将移出两轮对比，仍可在待处理清单查找。此数包含筛选外的章节。</p>}
+    <p className="text-caption-1-regular text-text-secondary">{comparing
+      ? '确认后每章只试一次，仅取消已执行章的清单勾选。停止或完成时更新最近两轮，需留档请先下载。'
+      : '确认后将替换上次明细，需要留档请先下载。每章只试一次，仅取消已执行章的清单勾选。'}</p>
     <div className="flex flex-wrap gap-2">
       {currentPage + 1 < pages && <Button type="button" size="small" variant="ghost"
         onClick={() => turnPage(currentPage + 1)}>查看下页待选章</Button>}
-      <Button type="button" size="small" variant="secondary" onClick={onCancel}>取消继续核对</Button>
+      <Button type="button" size="small" variant="secondary" onClick={onCancel}>{comparing ? '取消对比核对' : '取消继续核对'}</Button>
       <Button type="button" size="small" variant="primary" disabled={!scope.plan.items.length}
-        onClick={() => {if (scope.plan.items.length) onConfirm();}}>确认继续核对</Button>
+        onClick={() => {if (scope.plan.items.length) onConfirm();}}>{comparing ? '确认对比核对' : '确认继续核对'}</Button>
       {pages > 1 && <span className="self-center text-caption-1-regular text-text-secondary">将执行全部页已选的 {included} 章</span>}
     </div>
   </section>;

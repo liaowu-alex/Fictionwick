@@ -1,4 +1,4 @@
-import {useId, type Ref} from 'react';
+import {useId, type ReactNode, type Ref} from 'react';
 import {resultsPageSize as comparisonPageSize} from '@/features/useBatchResults';
 import {Button} from '@/components/base/buttons/button';
 import {changeLabels, type BatchComparison, type ChangeFilter, type ChangeKind, type ChangeRow} from '@/model/scan-comparison';
@@ -7,6 +7,10 @@ import {resultLabels, type ResultRow} from '@/model/scan-results';
 
 type BatchComparisonPanelProps = {
   comparison: BatchComparison;
+  available: number;
+  previewButton: Ref<HTMLButtonElement>;
+  onPreview: () => void;
+  children: ReactNode;
   rows: ChangeRow[];
   filter: ChangeFilter;
   page: number;
@@ -43,6 +47,7 @@ function RoundSummary({label, row}: {label: string; row?: ResultRow}) {
 }
 
 export function BatchComparisonPanel({comparison, rows, filter, page, expanded, attempts, records, headingRef,
+  available, previewButton, onPreview, children,
   statusRef, selectedId, selectedRef, onToggle, onFilter, onPage, onLocate, onDownload, downloadError}: BatchComparisonPanelProps) {
   const contentId = useId();
   const pages = Math.max(1, Math.ceil(rows.length / comparisonPageSize));
@@ -82,6 +87,14 @@ export function BatchComparisonPanel({comparison, rows, filter, page, expanded, 
         </div>
         <p className="text-caption-1-regular text-text-secondary">下载当前对比筛选全部页，含两轮章名、状态、次数和原因。下方「当前」提示随核对更新，不写入文件。文件不含正文和查找条件。</p>
         {downloadError && <p role="alert" className="text-body-2-regular text-text-error-primary">未能下载对比明细，请重试。</p>}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" size="small" variant="secondary" ref={previewButton}
+            disabled={!available || Boolean(children)} onClick={onPreview}>预览对比核对</Button>
+          <p className="text-caption-1-regular text-text-secondary">{available
+            ? `当前筛选全部页有 ${available} 章可核对，已跳过 ${rows.length - available} 章。`
+            : '当前筛选没有仍需核对的章节。'}</p>
+        </div>
+        {children}
         {visible.length ? <ol start={start + 1} className="flex min-w-0 flex-col gap-2">
           {visible.map((row, index) => {
             const live = records.get(row.id);

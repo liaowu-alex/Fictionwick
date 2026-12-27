@@ -7,6 +7,8 @@ import {buildScanList, type ListItem, type ListKind} from '@/model/scan-list';
 import {planBatch, sameBatch, selectBatch, type BatchPlan} from '@/model/scan-batch';
 import {captureResults, type BatchResults, type ResultFilter} from '@/model/scan-results';
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
+import {countLeavingComparison, planComparisonFollowup} from '@/model/scan-comparison-followup';
+import type {ChangeFilter} from '@/model/scan-comparison';
 import {useBatchComparison, useBatchResults} from '@/features/useBatchResults';
 
 type Job = {
@@ -19,6 +21,10 @@ type Job = {
   cursor: number;
   target?: string;
 };
+type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
+  {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter}
+);
+
 type Progress = {
   started: boolean;
   view: ScanView;
@@ -27,7 +33,7 @@ type Progress = {
   job?: Job;
   selected: ReadonlySet<string>;
   preview?: BatchPlan;
-  followup?: {scope: FollowupPlan; excluded: ReadonlySet<string>; filter: ResultFilter};
+  followup?: Followup;
   previousBatch?: BatchResults;
   lastBatch?: BatchResults;
   notice: string;
@@ -73,6 +79,9 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     : [], [rows, list, listKind, entries, records, attempts]);
   const scope = useMemo(() => rows && !job ? planFollowup(rows, current, new Set()) : undefined,
     [rows, current, job]);
+  const changes = comparison?.expanded ? comparison.rows : undefined;
+  const comparisonScope = useMemo(() => changes && !job
+    ? planComparisonFollowup(changes, current, new Set()) : undefined, [changes, current, job]);
   const followup = enabled ? progress.followup : undefined;
 
   useEffect(() => {
@@ -142,38 +151,62 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     } : prev);
   }
 
+  function openFollowup(draft: Followup) {
+    if (!draft.scope.available.length || job) return;
+    setProgress(prev => prev === progress ? {...prev, preview:undefined, followup:draft} : prev);
+  }
+
   return {
     list, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
+    comparisonAvailable:comparisonScope?.available.length ?? 0,
+    leaving:comparison && followup?.source === 'comparison'
+      ? countLeavingComparison(comparison.batch.rows, current, followup.scope.plan.items) : 0,
     confirmBatch() {
       if (list && preview && plan.items.length && sameBatch(preview, plan)) runBatch(plan, false);
     },
     previewFollowup() {
-      if (!detail || !scope?.available.length || followup) return;
-      const draft = {filter:detail.filter, scope, excluded:new Set<string>()};
-      setProgress(prev => prev === progress ? {...prev, preview:undefined, followup:draft} : prev);
+      if (detail && scope) openFollowup({source:'results', filter:detail.filter, scope, excluded:new Set()});
     },
-    include(ids: string[], checked: boolean) {
+    previewComparison() {
+      if (comparison && comparisonScope) openFollowup({
+        source:'comparison', filter:comparison.filter, scope:comparisonScope, excluded:new Set(),
+      });
+    },
+    include(ids: string[], checked: boolean, replace = false) {
       if (!rows || !followup) return;
       setProgress(prev => {
-        if (!prev.followup || prev.lastBatch !== lastBatch || prev.followup.filter !== followup.filter) return prev;
-        const excluded = new Set(prev.followup.excluded);
+        if (!prev.followup || prev.lastBatch !== lastBatch || prev.followup.source !== followup.source ||
+            prev.followup.filter !== followup.filter) return prev;
+        const excluded = replace ? new Set(prev.followup.scope.available.map(item => item.id))
+          : new Set(prev.followup.excluded);
         for (const id of ids) {
           if (checked) excluded.delete(id);
           else excluded.add(id);
         }
-        return {...prev, followup:{...prev.followup, excluded, scope:planFollowup(rows, current, excluded)}};
+        // A checkbox changes the selection, never the set of chapters offered by this preview.
+        const {available, skipped} = prev.followup.scope;
+        const included = new Set(available.map(item => item.id).filter(id => !excluded.has(id)));
+        const plan = planBatch(available, included);
+        return {...prev, followup:{...prev.followup, excluded, scope:{available, skipped, plan}}};
       });
     },
-    cancelFollowup() {
-      setProgress(prev => prev.followup ? {...prev, followup:undefined} : prev);
+    cancelFollowup(source: Followup['source']) {
+      setProgress(prev => prev.followup?.source === source ? {...prev, followup:undefined} : prev);
     },
     confirmFollowup() {
       if (!detail || !followup || job || !followup.scope.plan.items.length) return;
-      const fresh = planFollowup(detail.rows, buildScanList(entries, records, attempts, 'all').items, followup.excluded);
-      if (detail.filter !== followup.filter || !sameBatch(followup.scope.plan, fresh.plan) ||
-          fresh.skipped !== followup.scope.skipped) {
+      const live = buildScanList(entries, records, attempts, 'all').items;
+      let fresh: FollowupPlan | undefined;
+      if (followup.source === 'comparison') {
+        if (comparison?.expanded && comparison.filter === followup.filter) {
+          fresh = planComparisonFollowup(comparison.rows, live, followup.excluded);
+        }
+      } else if (detail.filter === followup.filter) {
+        fresh = planFollowup(detail.rows, live, followup.excluded);
+      }
+      if (!fresh || !sameBatch(followup.scope.plan, fresh.plan) || fresh.skipped !== followup.scope.skipped) {
         setProgress(prev => prev === progress
-          ? {...prev, followup:undefined, notice:'章节状态已变化，请重新预览继续核对范围。'} : prev);
+          ? {...prev, followup:undefined, notice:'章节状态已变化，请重新预览核对范围。'} : prev);
         return;
       }
       runBatch(fresh.plan, true);
