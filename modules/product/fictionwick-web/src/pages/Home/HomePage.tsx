@@ -26,6 +26,7 @@ import { clearReturn, returnOpening } from '../../stores/publicAuth'
 import type { Invitation } from '../Access/InvitationForm'
 import { Account } from '../Profile/Account'
 import { signedAuthor } from '../Access/authorSession'
+import { attachmentOnly } from '../../services/attachments'
 import { readWorkspace } from '../../services/workspaces'
 import type { Book } from '../../types/workspace'
 import { currentTrial, startTrial } from '../../stores/opening/trial'
@@ -65,7 +66,7 @@ export function HomePage({ invitation }: { invitation?: HomeInvitation }) {
   const dismiss = useRef<() => void>(null)
   const studioLogin = !!invitation && hash === '#studio-login'
   const prompt = !!invitation && (hash === '#login' || hash === '#shelf-login')
-  const { english, setEnglish, mood, setMood, t: tr } = useLanguage()
+  const { english, mood, setMood, t: tr } = useLanguage()
   const singleLine = (text: string) => english ? <span className="cut" title={text}>{text}</span> : text
   const [params, set] = useSearchParams()
   const navigate = useNavigate()
@@ -82,7 +83,13 @@ export function HomePage({ invitation }: { invitation?: HomeInvitation }) {
   const owner = scoped ? (author ? session : undefined) : signedAuthor()
   const [recent, setRecent] = useState<{ owner: typeof owner; book: Book }>()
   const latest = owner && owner === recent?.owner ? recent.book : undefined
-  const [text, edit] = useState(() => returnOpening() || waitingText() || (!scoped && !signedAuthor() ? currentTrial()?.seed : '') || '')
+  const [text, edit] = useState(() => {
+    const opening = returnOpening() || waitingText()
+    if (opening || scoped || signedAuthor()) return opening || ''
+    const trial = currentTrial()
+    // The attachment marker is an internal placeholder, not an opening line.
+    return trial?.seed && trial.seed !== attachmentOnly ? trial.seed : ''
+  })
   // Going back from login restores the input but cancels the old submission.
   useEffect(() => { abandonEntry() }, [])
   const [bookmarks, update] = useState(readBookmarks)
@@ -381,10 +388,6 @@ export function HomePage({ invitation }: { invitation?: HomeInvitation }) {
               <span>{label}</span>
               <span>{hasSession && author ? tr('工作台', 'Studio') : label}</span>
             </Button>
-            <Button type="button" className="fwLanguage" aria-label={tr('切换至英文', 'Switch to Chinese')}
-              title={tr('English', '简体中文')} onClick={() => {
-                setEnglish(!english); showMenu(undefined)
-              }}>{tr('EN', '中文')}</Button>
           </div>
         </header>
         {start.cue && <Button type="button" className="fwBegin" aria-controls="storyStart">

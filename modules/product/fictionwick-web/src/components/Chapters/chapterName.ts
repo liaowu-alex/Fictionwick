@@ -13,7 +13,7 @@ export function chapterName(title: string, body: string): string {
     .filter(line => /[\p{L}\p{N}]/u.test(line))
   const brief = phrases.find(line => /^.{3,14}$/u.test(line))
   if (brief) return brief
-  if (!phrases.length) return '未命名章节'
+  if (!phrases.length) return 'Untitled chapter'
   const first = Array.from(phrases[0])
   return first.length > 14 ? first.slice(0, 13).join('').trimEnd() + '…' : phrases[0]
 }

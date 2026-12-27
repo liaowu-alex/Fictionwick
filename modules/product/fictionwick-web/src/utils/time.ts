@@ -13,12 +13,12 @@ function localParts(iso: string, english: boolean) {
   }
 }
 
-export function clockText(iso: string, seconds = false, english = false) {
+export function clockText(iso: string, seconds = false, english = true) {
   const p = localParts(iso, english)
   return p ? (p.today ? '' : (p.sameYear ? '' : p.year) + p.day) + p.time + (seconds ? p.seconds : '') : ''
 }
 
-export function fullTime(iso: string, english = false) {
+export function fullTime(iso: string, english = true) {
   const p = localParts(iso, english)
   return p ? p.year + p.day + p.time + p.seconds : ''
 }

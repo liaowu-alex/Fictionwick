@@ -10,6 +10,7 @@ const slot = soloPrefix + '.trial.v1'
 export type Trial = {
   seed: string; follow: string; full: boolean; id: string
   previewLanguage?: 'en'
+  previewVersion?: 2
   startedAt?: string
   owner?: string; createRequest: string; saveRequest: string
   passage?: TrialPassage
@@ -23,7 +24,7 @@ export type Trial = {
 }
 
 export function keepTrial(trial: Trial) {
-  if (scoped) throw new Error('当前入口不支持访客创作。')
+  if (scoped) throw new Error('Guest writing is unavailable in this workspace.')
   const owner = signedAuthor()
   const skills = trial.initialIdeas?.some(item => item.skill) || trial.references?.some(item => item.skill)
   const hasNotes = trial.opinions?.common?.length || trial.opinions?.rows.some(row => row.own?.length)
@@ -33,10 +34,11 @@ export function clearTrial() {
   if (!scoped) sessionStorage.removeItem(slot)
 }
 export function freshTrial(seed = '', full = false): Trial {
-  return { seed, full, startedAt: seed ? new Date().toISOString() : undefined, follow: '', id: crypto.randomUUID(),
+  return { seed, full, previewLanguage: 'en', previewVersion: 2,
+    startedAt: seed ? new Date().toISOString() : undefined, follow: '', id: crypto.randomUUID(),
     createRequest: crypto.randomUUID(), saveRequest: crypto.randomUUID() }
 }
-export function startTrial(seed: string, full: boolean, english = false) {
+export function startTrial(seed: string, full: boolean, english = true) {
   const last = currentTrial()
   if (!last || last.seed !== seed) keepTrial({ ...freshTrial(seed, full), previewLanguage: english ? 'en' : undefined })
   else if (last.full !== full) keepTrial({ ...last, full })
@@ -91,7 +93,7 @@ export async function retainTrial(trial: Trial, title: string, opening: string) 
     const saved = currentTrial()
     if (!owner || scoped || owner !== signedAuthor() || saved?.id !== trial.id ||
         saved.saveRequest !== trial.saveRequest || saved.seed !== trial.seed) {
-      throw new Error('草稿或登录状态已变化，请重新核对。')
+      throw new Error('Your draft or sign-in changed. Check your draft again.')
     }
   }
   check()
@@ -105,12 +107,12 @@ export async function retainTrial(trial: Trial, title: string, opening: string) 
   const { project, version } = await readWorkspace(trial.id)
   check()
   const chapter = project?.revision.chapters[0]
-  if (!chapter || project?.idea !== trial.seed || project.title !== title) throw new Error('作品已变化，请从书架核对。')
+  if (!chapter || project?.idea !== trial.seed || project.title !== title) throw new Error('Your story changed. Check it in your library.')
   const chapterTitle = trial.chapter?.title ?? chapterName('', opening)
   // Resume an acknowledged save if the previous browser response was lost.
   if (!project.revision.initial_placeholder || chapter.body) {
     if (chapter.body === opening && chapter.title === chapterTitle && project.revision.chapters.length === 1) return chapter.id
-    throw new Error('这部作品已有新的正文，请从书架打开。草稿仍在本页。')
+    throw new Error('A newer draft is in your library. Your local draft is still in this tab.')
   }
   await saveWorkspace(trial.id, version, {
     kind: 'save_chapter', chapter: { ...chapter, title: chapterTitle, body: opening },

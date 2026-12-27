@@ -23,7 +23,7 @@ function readLayout(): Layout {
 }
 
 // A local design control. Only the five numbers are saved, never draft text.
-export function LayoutPanel({home, english = false}: {home: RefObject<HTMLDivElement | null>; english?: boolean}) {
+export function LayoutPanel({home, english = true}: {home: RefObject<HTMLDivElement | null>; english?: boolean}) {
   const [layout, setLayout] = useState(readLayout)
   const [temporary, setTemporary] = useState(false)
   const [copy, setCopy] = useState<'idle' | 'copied' | 'manual'>('idle')

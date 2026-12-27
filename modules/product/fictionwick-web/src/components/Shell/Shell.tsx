@@ -142,7 +142,7 @@ export function Shell({ children, shelf, returnId }: {
 
   return <StoryActivity.Provider value={activity}><div ref={setStudio} inert={!!guest && busy} data-writing-scene={admin ? undefined : mood} className={'studio' + (collapsed ? ' collapsed' : '') + (drawer ? ' drawer' : '') + (gathering ? ' gathering' : '')}>
     {drawer && <div aria-hidden className="shade" onClick={() => setDrawer(false)} />}
-    <nav id="studio-rail" inert={hidden} aria-label={admin ? '管理工作区' : t('项目与设置', 'Projects and settings')}>
+    <nav id="studio-rail" inert={hidden} aria-label={admin ? 'Admin workspace' : t('项目与设置', 'Projects and settings')}>
       <div className={admin ? 'rail' : 'rail storyRail'}>
         {admin ? <>
         <div className="brand">
@@ -153,23 +153,23 @@ export function Shell({ children, shelf, returnId }: {
           </Button>
         </div>
         <div className="links management">
-          <h3>管理工作区</h3>
-          <Button aria-current={!tools.tool ? 'page' : undefined} onClick={() => visit()}><RiHomeLine />管理首页</Button>
+          <h3>Admin workspace</h3>
+          <Button aria-current={!tools.tool ? 'page' : undefined} onClick={() => visit()}><RiHomeLine />Admin home</Button>
           <BatchLinks />
           <Button aria-current={tools.tool === 'old' ? 'page' : undefined}
-            onClick={() => { setDrawer(false); tools.visit('old') }}><RiFolderOpenLine />旧库故事卡</Button>
+            onClick={() => { setDrawer(false); tools.visit('old') }}><RiFolderOpenLine />Legacy story cards</Button>
           <Button aria-current={tools.tool === 'legacy' ? 'page' : undefined}
-            onClick={() => { setDrawer(false); tools.visit('legacy') }}><RiFileSearchLine />旧库体检</Button>
+            onClick={() => { setDrawer(false); tools.visit('legacy') }}><RiFileSearchLine />Legacy library checks</Button>
           <Button aria-current={tools.tool === 'evaluations' ? 'page' : undefined}
-            onClick={() => { setDrawer(false); tools.visit('evaluations') }}><RiBarChartBoxLine />题库评估</Button>
+            onClick={() => { setDrawer(false); tools.visit('evaluations') }}><RiBarChartBoxLine />Search evaluation</Button>
         </div>
         <div className="links bottom">
           <Button aria-current={tools.tool === 'models' ? 'page' : undefined}
-            onClick={() => { setDrawer(false); tools.visit('models') }}><RiSettings3Line />模型配置</Button>
+            onClick={() => { setDrawer(false); tools.visit('models') }}><RiSettings3Line />Model settings</Button>
           <Button aria-current={tools.tool === 'cost' ? 'page' : undefined}
-            onClick={() => { setDrawer(false); tools.visit('cost') }}><RiCoinsLine />设置与用量</Button>
-          {session && <Button onClick={session.exit}>切换身份</Button>}
-          <small className="localMode">本机演示　不外发</small>
+            onClick={() => { setDrawer(false); tools.visit('cost') }}><RiCoinsLine />Usage and billing</Button>
+          {session && <Button onClick={session.exit}>Switch accounts</Button>}
+          <small className="localMode">Local demo · No external requests</small>
         </div>
         </> : <>
           <div className="railScroll scroll">

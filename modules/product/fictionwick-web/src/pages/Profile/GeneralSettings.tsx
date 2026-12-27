@@ -25,7 +25,7 @@ function Options<T extends string>({ label, value, change, options, hint }: {
 }
 
 export function GeneralSettings() {
-  const { english, setEnglish, mood, setMood, t } = useLanguage()
+  const { mood, setMood, t } = useLanguage()
   const { prefs, update } = usePreferences()
   const { size, setSize } = useReadingSize()
   const [scale, select] = useState(() => savedScale(preferenceKey()))
@@ -39,8 +39,6 @@ export function GeneralSettings() {
           <img alt="" src={src} /><span>{label}</span>{mood === id && <RiCheckLine aria-hidden />}
         </Button>)}
       </div>
-      <Options label={t('界面语言','Interface language')} value={english ? 'en' : 'zh'}
-        options={{zh:'简体中文',en:'English'}} change={v => setEnglish(v === 'en')} />
       <Options label={t('界面字号','Interface size')} value={scale} change={v => {
         if (setDisplayScale(v)) select(v)
         else window.dispatchEvent(new Event('fictionwick:preference-error'))

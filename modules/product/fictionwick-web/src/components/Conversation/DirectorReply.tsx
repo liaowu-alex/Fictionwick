@@ -64,7 +64,7 @@ export function DirectorReply({ id, text, at, latest, guest, pick, children }: {
     {children}
     {offer && <div className="directions replyDirections" role="group" aria-label={t('选择方向填入对话框', 'Choose a direction to add to your draft')}>
       {choices.map((title, i) => <Button key={i} title={t('填入回复 · ', 'Use reply · ') + title}
-        onClick={() => pick('我想选「' + title + '」这个方向。')}>
+        onClick={() => pick('I’d like to explore “' + title + '”.')}>
         {title}<RiArrowRightUpLine aria-hidden />
       </Button>)}
     </div>}

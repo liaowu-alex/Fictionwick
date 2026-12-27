@@ -1,10 +1,10 @@
-# Fictionwick 中文短篇创作
+# Fictionwick 短篇创作指南
 
 **[打开网页版](https://fictionwick.com/)**　·　[English](../README.md)　·　[读示例故事](https://fictionwick.com/?view=sample)　·　[预览新版前端](#预览新版前端)　·　[运行经典版](#快速开始)
 
-Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写起，和创作总监讨论人物与情节，边读边改，最后由你决定哪些句子留下来。界面和示例故事都可以切换中英文。
+Fictionwick 是一间写短篇小说的 AI 工作室。从一句开头写起，和创作总监讨论人物与情节，边读边改，最后由你决定哪些句子留下来。本指南用中文介绍新版英文界面。下图来自本地预览，线上版本可能有所不同。
 
-[![海岸首页，点一下风景就能写下故事的第一句。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/coast-zh.png)](https://fictionwick.com/)
+[![海岸首页，点一下风景就能写下故事的第一句。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/coast-en.jpg)](https://fictionwick.com/)
 
 ## 一封还没拆开的信
 
@@ -16,12 +16,12 @@ Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写�
 >
 > **定稿**　她把信翻过来，封口那道蓝线还严丝合缝。父亲那天，真的上船了吗？
 
-打开[创作过程](https://fictionwick.com/?view=process)，在第三步点「展开修改对照」，再[回到成稿原段](https://fictionwick.com/?view=sample&at=edit)。林夏能看到的是封口的蓝线。至于父亲那天到底去了哪里，留给读者往下读。
+打开[创作过程](https://fictionwick.com/?view=process)，在第三步点 **Compare drafts**，再[回到成稿原段](https://fictionwick.com/?view=sample&at=edit)。林夏能看到的是封口的蓝线。至于父亲那天到底去了哪里，留给读者往下读。
 
 <details>
 <summary>查看初稿、试读意见和定稿的对照截图</summary>
 
-![《迟到十年的信》创作过程，第三步展开修改对照。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/revision.png)
+![《迟到十年的信》创作过程，第三步展开修改对照。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/revision.png)
 
 </details>
 
@@ -29,13 +29,13 @@ Fictionwick 是一间写中文短篇小说的 AI 工作室。从一句开头写�
 
 ## 自己写一个开头
 
-在[首页](https://fictionwick.com/)轻点风景，试试这一句。
+在[本地预览](#预览新版前端)的首页轻点风景，保留 **Brainstorm** 模式，输入这句开头。
 
-> 我替父亲接了一个电话，电话那头是二十岁的父亲。
+> The tape recorder in the shop window was playing my voice.
 
-选「一起构思」，和创作总监聊聊电话那头的人说了什么，才让你认出他。进入工作台后，左边找作品，中间讨论情节，右边读正文。选中一句话就能提出改写要求，读过对照再决定是否采纳。
+按回车进入工作台，打开样稿 *Eleven Seconds*。修理师傅重放磁带的最后几秒，杂音里传来一个孩子的声音。接下来谁会走进修理铺？试着在右侧 **Draft** 中写下这个人进门的场景。
 
-![工作台演示，左侧是作品列表，中间是创作对话和试读意见，右侧是等待作者采纳的正文。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/studio.png)
+![工作台演示，左侧是作品列表，中间是创作对话，右侧是可编辑的样稿。](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/studio.png)
 
 要保存作品或继续之前的稿件，请[登录网页版](https://fictionwick.com/#login)。**桌面安装包暂未发布**，后续可在 [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases) 下载。
 

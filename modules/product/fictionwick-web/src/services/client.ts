@@ -14,7 +14,7 @@ export class ApiError extends Error {
 export const client = axios.create({
   baseURL,
   // The standalone guest preview never forwards a request to an API.
-  adapter: async () => { throw new ApiError('请在网页版使用在线功能。', 'OFFLINE_PREVIEW') },
+  adapter: async () => { throw new ApiError('Open the web studio to use online features.', 'OFFLINE_PREVIEW') },
   timeout: Number(import.meta.env.VITE_HTTP_TIMEOUT_MS) || 10000,
   allowAbsoluteUrls: false,
 })

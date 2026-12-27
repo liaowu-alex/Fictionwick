@@ -154,7 +154,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
     const next = await readWorkspace(projectId)
     if (active.current && accepted && next.project) {
       try { await carryOtherPins(accepted.project, next.project, accepted.id) }
-      catch { setError('改稿已采纳，未能更新本章待改位置。请重新核对。') }
+      catch { setError('Revision accepted. Check the remaining selections in this chapter. Their positions could not be updated.') }
     }
     setData(last => last && (last.version > next.version || last.config_version > next.config_version) ? last : next)
     if (settledJob) setPendingRun(id => id === settledJob ? '' : id)
@@ -188,7 +188,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
         const [found] = (await readHistory(projectId, 1, request_id)).items
         if (release && kind?.live && pending === local.get('run')) {
           if (!found || found.mode !== 'live' || found.scope !== 'full') {
-            setError('还未查到真实委托的回执，请稍后重查原任务。没有重新提交。')
+            setError('No receipt yet. Check the original task again later. Nothing was resubmitted.')
             return
           }
           local.set('recovered', found.id)
@@ -334,7 +334,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
     let id = projectId
     let version = data!.version
     if (!id) {
-      const created = firstBook.current ??= await commit({ kind: 'create', title: '未命名作品', idea: '' })
+      const created = firstBook.current ??= await commit({ kind: 'create', title: 'Untitled story', idea: '' })
       id = created.id
       const book = (await readWorkspace(id)).project!
       if (!book.revision.initial_placeholder) {
@@ -489,20 +489,20 @@ export function WorkspaceProvider({ projectId, open, children }: {
               return
             }
           }
-          view = { version: current.version, names: [], error: '本作有变化，请重新查找后选择。' }
+          view = { version: current.version, names: [], error: 'This story has changed. Search again before choosing.' }
         } else if (names.includes(request.name) === (request.action === 'select')) {
           view = { version: current.version, names,
-            notice: request.action === 'select' ? '本作已选用。' : '本作已否决，后续不再使用。' }
+            notice: request.action === 'select' ? 'Selected for this story.' : 'Rejected for this story. This technique will no longer be used.' }
         } else {
-          view = { version: current.version, names: [], error: '本作有变化，请重新选择。' }
+          view = { version: current.version, names: [], error: 'This story has changed. Choose again.' }
         }
       } catch (err) {
         if (!active.current) return
         const conflict = err instanceof ApiError && err.code === 'CONFLICT'
         view = { version: data.version, names: [], error: conflict
-          ? '本作有变化，请重新查找后选择。'
-          : request.action === 'search' ? '暂时无法查找手法，可以继续原创。'
-          : '暂时无法确认结果，请重新读取本作。可以继续原创。' }
+          ? 'This story has changed. Search again before choosing.'
+          : request.action === 'search' ? 'Technique search is unavailable. You can keep writing.'
+          : 'Reload the story to check the result. You can keep writing.' }
         if (request.action !== 'search') await refresh()
       }
     })
@@ -539,7 +539,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
     const references: Inspiration[] = (typeof kind === 'string' || full) && sample === undefined && quote === undefined
       ? fromHome === undefined ? inspirations.references : opening?.references ?? [] : []
     if (full && references.some(item => !item.skill || kind.live)) {
-      setError('灵感仅可用于本机讨论，技能仅可用于本机演示。请核对附件与运行模式。')
+      setError('Use ideas in local discussions and skills in local demos only. Check your attachments and mode.')
       return Promise.resolve(false)
     }
     const input = writingChapter ? '' : withInspirations(submitted.trim(), references) ||
@@ -585,7 +585,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
       }
       const book = projectId ? { id: projectId, version: data!.version }
         : await commit({
-            kind: 'create', title: sample ? '迟到十年的信' : submitted.trim() ? workingTitle(submitted.trim()) : '未命名作品',
+            kind: 'create', title: sample ? 'A Letter Ten Years Late' : submitted.trim() ? workingTitle(submitted.trim()) : 'Untitled story',
             idea: submitted.trim(), goal: commissioned ? commissionedGoal : sample ? undefined : storyGoal(submitted, prefs.writingLength),
           }, commissioned)
       if (owner !== draftOwner() || fromHome && opening?.owner?.aborted) return
@@ -778,7 +778,7 @@ export function WorkspaceProvider({ projectId, open, children }: {
     {error && <div role="alert" className="notice">{error} {data?.active_job_id && <Button onClick={openBatch}>{t('返回原任务', 'Back to task')}</Button>}
       <Button onClick={load}>{commission && notes(projectId).get('run') ? t('重查原任务', 'Check original task') : t('重新读取', 'Reload')}</Button>
       {!data && <Button onClick={() => navigate('/')}>{t('返回首页', 'Back home')}</Button>}
-      <Button onClick={() => open(undefined, true)}>{hasRole('admin') ? '管理首页' : t('全部项目', 'All projects')}</Button></div>}
+      <Button onClick={() => open(undefined, true)}>{hasRole('admin') ? 'Admin home' : t('全部项目', 'All projects')}</Button></div>}
     {problem && <div role="alert" className="notice">{problem.warning}
       {problem.remote && <Disclosure><Summary>{t('查看新版', 'View newer version')}</Summary><pre>{JSON.stringify(problem.remote.value, null, 2)}</pre></Disclosure>}
       <Button onClick={() => void retryArchive(problem)}>{problem.remote ? t('按新版重新提交', 'Resubmit') : t('重试', 'Retry')}</Button>

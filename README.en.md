@@ -1,6 +1,6 @@
 # Fictionwick · Classic workspace
 
-[Web studio](https://fictionwick.com/) · [Project overview](README.md) · [简体中文](examples/README.zh-CN.md#快速开始)
+[Web studio](https://fictionwick.com/) · [Project overview](README.md) · [Chinese guide](examples/README.zh-CN.md)
 
 This guide covers the original local workspace. It runs a Node.js server and uses your own model provider. For the new interface, see the [web preview](modules/product/fictionwick-web/). Drafts and accounts are separate.
 
@@ -78,7 +78,7 @@ When the draft is ready, edit it directly or select a passage and request a spec
 
 The public edition contains no private source corpus, analysis dataset, or historical release bundles. See [reading examples](examples/README.md) for six complete stories, including two delivered on 2026-10-09. They are not automatically loaded into the library.
 
-For a complete draft, click **整稿修订** (whole-manuscript revision) in the manuscript toolbar and describe your objective. After starting, review the plan, candidate, differences, and reread risks, then accept the candidate or keep your original. Opening the dialog alone makes no model request.
+For a complete draft, choose the whole-manuscript revision option in the manuscript toolbar and describe your objective. After starting, review the plan, candidate, differences, and reread risks, then accept the candidate or keep your original. Opening the dialog alone makes no model request.
 
 ## Data and model calls
 

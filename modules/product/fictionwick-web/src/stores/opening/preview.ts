@@ -132,12 +132,12 @@ function subjectOf(line: string) {
     .replace(/的?(?:短篇)?(?:小说|故事)(?:[，。！!].*)?$/u, '')).trim()
 }
 
-// Store the choice on creation. Reloading or switching the UI must never
-// regenerate a manuscript, move a passage anchor or alter a Chinese opening.
-export function preview(seed: string, language?: 'en', tags: string[] = [], directions: string[] = []): Preview {
+// An author's opening line can contain any script. Only a restored draft
+// may need the original local examples to reconstruct its manuscript.
+export function preview(seed: string, language: 'en' | 'legacy' = 'en', tags: string[] = [], directions: string[] = []): Preview {
   const line = seed.trim()
-  if (language === 'en' && !/\p{Script=Han}/u.test(line)) {
-    const first = line ? line + (/[.!?…’”]$/u.test(line) ? '' : '.') : 'The envelope was addressed to me.'
+  if (language === 'en') {
+    const first = line ? line + (/[.!?…’”。！？」』]$/u.test(line) ? '' : '.') : 'The envelope was addressed to me.'
     return {
       title: 'Eleven Seconds',
       opening: first + '\n\n“Play it back.”\n\nI heard myself read those words aloud. On the tape, a child read them back to me.\n\nThe repairman took off his headphones. Eleven seconds left, he said. Just static. I emptied my pockets onto his counter. We were two dollars short.\n\nHe smoothed the crumpled tape with his thumb and played it again. Behind the hiss I could hear the bell of an ice cream cart. When it stopped, the child whispered,\n\n“Did I sound like her that time?”',
@@ -156,11 +156,15 @@ export function preview(seed: string, language?: 'en', tags: string[] = [], dire
   const scene = scenes.find(item => item.cue.test(subject)) ??
     scenes.find(item => directions.some(prompt => item.cue.test(prompt))) ??
     scenes.find(item => item.cue.test(example[tags[0]] || ''))
-  const { title, opening, reply, suggestion } = scene ?? tape
+  const { title, opening } = scene ?? tape
   let start = subject
   if (!subject || (request && subject.length < 8 && !/^[她他我]/u.test(subject))) {
     start = scene?.lead ?? (subject ? '“那个关于' + subject + '的问题，我终于想好怎么答了。”' : tape.lead)
   }
   const first = /[。！？…!?.”’」』，,、；：:]$/u.test(start) ? start : start + '。'
-  return { title, opening: first + '\n\n' + opening, reply, suggestion }
+  return {
+    title, opening: first + '\n\n' + opening,
+    reply: 'Your sample is here. What would you like to explore next?',
+    suggestion: 'Continue the scene from the same point of view.',
+  }
 }

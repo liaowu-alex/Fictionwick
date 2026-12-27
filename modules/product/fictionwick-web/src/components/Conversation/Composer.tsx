@@ -13,6 +13,7 @@ import { GrantPreview } from '../Grant/GrantPreview'
 import { useWorkspace } from '../../stores/workspace'
 import { notes } from '../../utils/requests'
 import { ideas } from '../../stores/storyIdeas'
+import { englishIdeas } from '../../pages/Home/homeCopy'
 import { DeliveryBar } from './DeliveryBar'
 import { DeskTools, StartPaths, type Reference } from './DeskTools'
 import './chatPolish.css'
@@ -189,7 +190,7 @@ export function Composer({ input, initial, manuscript, fill, onSend, blocked, st
           submit()
         }} />
       <DeskTools file={file} attach={() => picker.current?.click()} reading={reading} read={readFile} initial={initial} full={full} blocked={busy} manuscript={manuscript}
-        refs={refs} ideas={ideas.slice(0, 3)} pick={pick}
+        refs={refs} ideas={(english ? englishIdeas : ideas).slice(0, 3)} pick={pick}
         onMode={value => {
           if (value && hasFiles) return warnFile('请先发送或移除附件，再切换全权委托。')
           warnFile('')

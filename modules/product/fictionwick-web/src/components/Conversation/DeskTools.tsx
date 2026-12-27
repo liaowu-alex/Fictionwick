@@ -9,8 +9,6 @@ import {
 } from '@remixicon/react'
 import { useInspirations } from '../Inspiration/Inspiration'
 import { skillReference } from '../../stores/inspirations'
-import { ideas as originalIdeas } from '../../stores/storyIdeas'
-import { englishIdeas } from '../../pages/Home/homeCopy'
 import { prompts, inChapter, englishSkills } from '../../pages/Skills/skills'
 import { useLocation, useNavigate } from 'react-router'
 import './deskTools.css'
@@ -70,11 +68,10 @@ interface Props {
 }
 
 export function DeskTools({ file, attach, reading, read, initial, full, onMode, pick, ideas, refs = [], manuscript, blocked, children }: Props) {
-  const { english, t } = useLanguage()
+  const { t } = useLanguage()
   const modeNames = [t('一起构思', 'Brainstorm'), t('全权委托', 'Delegate')]
   const modeLabel = modeNames[full ? 1 : 0]
   const toolsLabel = initial ? t('给我灵感', 'Ideas') : t('创作工具', 'Tools')
-  const ideaText = (text: string) => english ? englishIdeas[originalIdeas.indexOf(text)] ?? text : text
   const here = useLocation()
   const navigate = useNavigate()
   const [menu, show] = useState<Menu>()
@@ -146,7 +143,7 @@ export function DeskTools({ file, attach, reading, read, initial, full, onMode, 
           {!!index && hasIdeas && <small>{t('请先移除灵感参考', 'Remove references first')}</small>}
         </Button>)}
       {menu === 'ideas' && (initial ? ideas.map(text =>
-        <Button key={text} onClick={() => choose(ideaText(text))}>{ideaText(text)}<RiArrowRightUpLine /></Button>) :
+        <Button key={text} onClick={() => choose(text)}>{text}<RiArrowRightUpLine /></Button>) :
         <>{skillPicker}
           {[...(manuscript ? inChapter : []), ...prompts].map(([label, prompt]) =>
           <Button key={label} onClick={() => {
@@ -165,7 +162,7 @@ export function DeskTools({ file, attach, reading, read, initial, full, onMode, 
         <small>{t('可拖入文件或粘贴截图，点击发送才会提交。', 'Drop files or paste screenshots. They stay here until you send.')}</small>
       </>}
       {menu === 'refs' && refs.map(({title, text}, i) => <Button key={i} title={title}
-        onClick={() => choose('「' + title + '」\n' + text)}><span className="cut">{title}</span><RiArrowRightUpLine /></Button>)}
+        onClick={() => choose('“' + title + '”\n' + text)}><span className="cut">{title}</span><RiArrowRightUpLine /></Button>)}
     </div>}
   </div>
 }

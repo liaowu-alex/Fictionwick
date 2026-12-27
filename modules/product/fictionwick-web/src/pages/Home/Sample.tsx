@@ -21,7 +21,7 @@ const steps = [
 ]
 const chineseSample = { keySentence, chapters, steps }
 
-export function Sample({ write, english = false }: { write: () => void; english?: boolean }) {
+export function Sample({ write, english = true }: { write: () => void; english?: boolean }) {
   const { keySentence, chapters, steps } = english ? englishSample : chineseSample
   const processLabel = english ? 'Behind the Story' : '看创作过程'
   const [params, go] = useSearchParams()

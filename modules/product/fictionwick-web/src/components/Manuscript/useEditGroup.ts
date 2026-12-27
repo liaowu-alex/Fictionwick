@@ -209,7 +209,7 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
         redo_of: retry?.reply?.job,
       }))
       if (archiveSync && !await flushAnnotations(project.id)) {
-        say('请先处理未同步的批注。')
+        say('Resolve unsynced notes first.')
         return
       }
       if (owner.signal.aborted) return
@@ -252,7 +252,7 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
         }
         patch(reply.id, row => {
           if (reply.error && row.reply?.candidate) {
-            return { ...row, pending: false, error: reply.error + ' 仍显示上一版。' }
+            return { ...row, pending: false, error: reply.error + ' Showing the previous version.' }
           }
           return { ...row, pending: false, reply, error: reply.error, taken: false,
             references: batch.find(item => item.id === reply.id)?.references,
@@ -273,7 +273,7 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
         const result = { ...snapshot, items: rows }
         const stored = await saveManuscript(project.id, group, result)
         if (owner.signal.aborted) return
-        if (!stored) say('批注未同步，请对照后重试。')
+        if (!stored) say('Notes have not synced. Compare them before trying again.')
         for (const item of rows) if (item.sent !== false) {
           updateSent(group, item.id, { attempts: [...(item.history ?? []), attempt(item, result)] })
         }
@@ -307,7 +307,7 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
       if (failed) {
         say('未能完成全部请求。已返回的建议会保留，请核对任务记录。')
         setRound(old => old && ({ ...old, rows: old.rows.map(row => row.pending ?
-          { ...row, pending: false, error: '未收到建议，请先核对任务记录。' } : row) }))
+          { ...row, pending: false, error: 'No suggestion received. Check the task history.' } : row) }))
       }
       if (!failed && !retry) setCommon([])
       done(!!rewrites.length, failed)
@@ -353,7 +353,7 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
     setRound({ number, id: previous.get(restorable[0].id)!.group, revision: revision.id, source: chapter,
       rows: restorable.map(row => {
         const saved = previous.get(row.id)?.ordinal
-        return { ...row, pending: true, instruction: '上次的建议',
+        return { ...row, pending: true, instruction: 'Previous suggestion',
           ordinal: saved && Number.isSafeInteger(saved) && saved > 0 ? saved : ordinal(row.id) }
       }) })
     try {
@@ -362,16 +362,16 @@ export function useEditGroup(project: Project, draft: Draft, edits: ReturnType<t
         const { job, group } = previous.get(row.id)!
         const restored = archiveSync && restoreSuggestion(project, chapter, group, row.id, span)
         const reply: EditReply = archiveSync ? restored ||
-          { id: row.id, error: '建议已变化，请重新核对。' } :
+          { id: row.id, error: 'The suggestion changed. Review it again.' } :
           await reopenReply(project, row.id, span, job, owner.signal)
-          .catch(() => ({ id: row.id, error: '暂时无法读取这条建议。' }))
+          .catch(() => ({ id: row.id, error: 'Could not load this suggestion.' }))
         if (owner.signal.aborted) return
         const receipt = read().batches.find(batch => batch.group === previous.get(row.id)!.group)
           ?.items.find(item => item.id === row.id)
         patch(row.id, old => ({ ...old, pending: false, reply, error: reply.error,
           taken: !!reply.candidate && reply.candidate === receipt?.chosen,
           references: restored ? restored.references : splitInspirations(reply.instruction ?? '').references,
-          instruction: splitInspirations(reply.instruction ?? '').instruction || '未找到当时的意见' }))
+          instruction: splitInspirations(reply.instruction ?? '').instruction || 'Original feedback unavailable' }))
       }
     } finally {
       active.current = null

@@ -46,6 +46,7 @@ const messages: Record<string, string> = {
   '请先补全引号，再核对意见。': 'Close the quotation marks and review your notes.',
   '还有标记未说明要求，请补充意见。': 'Add instructions for the remaining selections.',
   '有多条统一要求，请合并成一条。': 'Combine the shared instructions into one request.',
+  '这些标记都将保留原样，请说明要处理哪一处。': 'All selections would stay unchanged. Which one should we work on?',
   '标记顺序有变化，请核对并编辑下面的意见。': 'The order has changed. Review and edit your notes.',
   '请核对标记和每处的要求。': 'Check the selections and their instructions.',
   '本章还没保存，意见仍在，请核对后重试。': 'Chapter not saved. Your notes are still here. Review them and try again.',

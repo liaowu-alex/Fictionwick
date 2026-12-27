@@ -40,7 +40,7 @@ export function differenceList(items: string[], english: boolean) {
   return english ? items.map(item => differenceLabels[item] ?? item).join(', ') : items.join('、')
 }
 
-export function amount(m?: Metric, english = false) {
+export function amount(m?: Metric, english = true) {
   if (english) {
     if (m?.value == null) return 'Unknown'
     return m.value + ({ count: m.value === '1' ? ' reader' : ' readers', percent: '%',
@@ -58,7 +58,7 @@ export function firstPaid(wall: Publication['paywall'], revision?: Revision) {
   return end < 0 ? undefined : end + 2
 }
 
-export function boundary(pub: Publication, revision?: Revision, english = false) {
+export function boundary(pub: Publication, revision?: Revision, english = true) {
   const n = firstPaid(pub.paywall, revision)
   if (english) {
     if (n === undefined) return 'Paywall unverified'
@@ -121,7 +121,7 @@ export function midnight(date: string, until = false) {
   return instant.toISOString().slice(0, 10) + 'T00:00:00+08:00'
 }
 
-export function period(row: Observation, english = false) {
+export function period(row: Observation, english = true) {
   const start = taipeiTime(row.period_start)
   const end = taipeiTime(row.period_end, true)
   if (english) return start?.micros === 0 && end?.micros === 0 ? start.date + ' to ' + end.date

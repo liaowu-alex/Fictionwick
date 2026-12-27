@@ -45,7 +45,7 @@ export function WritingSettings() {
         <Select aria-label={language} value={prefs.writingLanguage}
           onChange={e => update({ writingLanguage: e.target.value as Preferences['writingLanguage'] })}>
           <option value="auto">{t('跟随输入', 'Match input')}</option>
-          <option value="zh">中文</option>
+          <option value="zh">Chinese</option>
           <option value="en">English</option>
         </Select>
       </div>

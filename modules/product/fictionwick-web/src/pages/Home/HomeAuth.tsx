@@ -10,7 +10,7 @@ import './homeAuth.css'
 type Motion = 'opening' | 'ready' | 'closing'
 
 // Only the glass travels. The manuscript stays mounted, and the form never stretches.
-export function HomeAuth({ home, enter, entering, close, ref, invitation, draft, english = false }: {
+export function HomeAuth({ home, enter, entering, close, ref, invitation, draft, english = true }: {
   ref: Ref<() => void>
   english?: boolean
   invitation?: Invitation

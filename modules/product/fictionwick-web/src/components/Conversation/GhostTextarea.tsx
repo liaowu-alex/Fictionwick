@@ -62,7 +62,7 @@ export function GhostTextarea({ ref, context, scope, suspended, onChange, onBlur
   const composing = useRef(false)
   const timer = useRef<number>(undefined)
   const [hint, show] = useState<{ prefix: string; tail: string }>()
-  const { t } = useLanguage()
+  const { english, t } = useLanguage()
   const { prefs: { ghost, ghostDelay, sendKey } } = usePreferences()
   const blocked = !ghost || !!(suspended || props.disabled || props.readOnly)
   const tail = !blocked && hint?.prefix === props.value ? hint?.tail : undefined
@@ -81,6 +81,7 @@ export function GhostTextarea({ ref, context, scope, suspended, onChange, onBlur
     timer.current = window.setTimeout(() => {
       if (!atEnd(field) || field.value !== prefix || composing.current) return
       const next = predictContinuation(prefix, context)
+      if (english && /\p{Script=Han}/u.test(next)) return
       if (next && (field.maxLength < 0 || prefix.length + next.length <= field.maxLength)) {
         show({ prefix, tail: next })
       }

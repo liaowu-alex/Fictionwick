@@ -13,6 +13,10 @@ export type EditOrder = {
 }
 export type EditReply = { id: string; startedAt?: string; question?: string; instruction?: string; job?: string; message?: string; candidate?: string; text?: string; error?: string }
 
+function issue(reason: string | null, fallback: string) {
+  return reason && !/\p{Script=Han}/u.test(reason) ? reason : fallback
+}
+
 function sameSpan(a: Span | undefined, b: Span) {
   return a?.revision_id === b.revision_id && a.chapter_id === b.chapter_id &&
     a.start === b.start && a.end === b.end && a.text === b.text
@@ -61,7 +65,7 @@ function readDiscussion(project: Project, job: Job, id: string): EditReply {
   const messages = project.messages.filter(m => ids.has(m.id))
   const answers = messages.filter(m => m.author === 'director')
   if (!['completed', 'ready'].includes(job.status) || answers.length !== 1 || !answers[0].text.trim()) {
-    return { id, job: job.id, error: job.reason || '未收到讨论回复，请核对任务记录。' }
+    return { id, job: job.id, error: issue(job.reason, 'No reply received. Check the task history.') }
   }
   return { id, job: job.id, message: answers[0].id, text: answers[0].text,
     question: messages.find(m => m.author === 'author')?.id }
@@ -70,22 +74,22 @@ function readDiscussion(project: Project, job: Job, id: string): EditReply {
 async function readEdit(project: Project, job: Job, order: EditOrder, body: string): Promise<EditReply> {
   const { id, span } = order
   const error = (message: string) => ({ id, job: job.id, error: message })
-  if (job.status !== 'ready') return error(job.reason || '未能完成改写，请核对任务记录。')
+  if (job.status !== 'ready') return error(issue(job.reason, 'Rewrite incomplete. Check the task history.'))
   const candidate = project.candidates.find(c => c.job_id === job.id)
   if (!candidate || candidate.status !== 'ready' || candidate.parent_candidate_id || candidate.scope ||
       candidate.base_id !== span.revision_id || !sameSpan(candidate.span, span) ||
       !job.results.some(r => r.kind === 'candidate' && r.id === candidate.id && r.revision_id === candidate.revision_id)) {
-    return error('候选与本次选段不符，暂不能采纳。')
+    return error('This revision does not match your selection and cannot be accepted.')
   }
-  if (project.holds?.some(h => h.target_id === candidate.id)) return error('改写依据已变化，请先复核。')
+  if (project.holds?.some(h => h.target_id === candidate.id)) return error('The source of this revision has changed. Review it first.')
   const branch = (await readWorkspace(project.id, candidate.revision_id)).project?.revision
   const after = branch?.chapters.find(ch => ch.id === span.chapter_id)?.body
-  if (branch?.parent_id !== span.revision_id || after === undefined) return error('候选底稿已变化，请重新核对。')
+  if (branch?.parent_id !== span.revision_id || after === undefined) return error('The draft has changed. Check the proposed revision again.')
   // Only the immutable original coordinates identify a replacement. In particular
   // a deletion has no change excerpt and a repeated phrase may occur elsewhere.
   const text = after.slice(span.start, after.length - (body.length - span.end))
-  if (splicePassages(body, [{ ...span, text }]) !== after) return error('候选超出了选段，暂不能采纳。')
-  if (text === span.text) return error('这次没有改动，可以换个要求再试。')
+  if (splicePassages(body, [{ ...span, text }]) !== after) return error('This revision extends beyond the selection and cannot be accepted.')
+  if (text === span.text) return error('No changes were made. Try a different instruction.')
   return { id, job: job.id, candidate: candidate.id, instruction: job.edit_instruction ?? undefined, text, message: job.results.find(r => r.kind === 'message')?.id }
 }
 

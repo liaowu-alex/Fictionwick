@@ -141,7 +141,7 @@ export function useOutcomes(project: Project | null, opening?: string) {
       return { ...entry, stale, status: stale ? '待复核' : entry.source ? '构思副本' : '笔记' }
     })
     const start: Outcome[] = opening ? [{
-      id: 'opening', title: '开篇 · 总监建议', text: opening, status: '开篇', stale: false,
+      id: 'opening', title: 'Opening · Director’s notes', text: opening, status: '开篇', stale: false,
     }] : []
     return [...plans, ...entries, ...start]
   }, [project, saved, opening])

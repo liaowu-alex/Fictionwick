@@ -1,44 +1,48 @@
 # Fictionwick
 
-**[Open the web studio](https://fictionwick.com/)**　·　[简体中文](examples/README.zh-CN.md)　·　[Read a story](https://fictionwick.com/?view=sample)　·　[Run locally](#run-locally)
+**[Open the web studio](https://fictionwick.com/)** · [Read a sample](https://fictionwick.com/?view=sample) · [Run the English preview](#run-locally)
 
-Fictionwick is an AI writing studio for **Chinese short fiction**. Bring a first line, work out a scene with your creative director, then read the draft and decide which changes to keep. The interface and the sample story are available in Chinese and English.
+Fictionwick is an AI writing studio for short fiction. Work out a scene with your story director while the manuscript stays open beside the conversation. Compare revisions line by line and decide what to keep.
 
-[![The Fictionwick home page, with a writing box overlooking a sunlit coast.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/coast-en.png)](https://fictionwick.com/)
+[![The Fictionwick home page with a space to write a first line overlooking a sunlit coast.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/coast-en.jpg)](https://fictionwick.com/)
 
-## A revision you can read
+## Start with one line
 
-In [*A Letter Ten Years Late*](https://fictionwick.com/?view=sample), Lin Xia gets a letter she mailed ten years ago. She won't open it until chapter three. An early draft of chapter two gave away what was inside.
+In the [local preview](#run-locally), click the coast, leave **Brainstorm** selected and enter this line.
 
-> **First draft**　The letter said her father never boarded the ship.
+> The tape recorder in the shop window was playing my voice.
+
+Press Enter to open *Eleven Seconds*. A repairman plays the last few seconds of the tape. Under the hiss, a child whispers, “Did I sound like her that time?”
+
+![The story shelf, the director’s question about the child on the tape and the editable first chapter of Eleven Seconds.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/studio.png)
+
+Who walks into the repair shop next? Try writing their entrance in **Draft**. The preview pairs your opening with a built-in scene and a suggestion so you can try the editor without a model or an API key.
+
+## See what changed between drafts
+
+In [*A Letter Ten Years Late*](https://fictionwick.com/?view=sample), Lin Xia receives a letter she mailed ten years ago. She opens it in chapter three. An early draft of chapter two had already given away what was inside.
+
+> **First draft**<br>
+> The letter said her father never boarded the ship.
 >
-> **Reader’s question**　“The envelope is still sealed. How does she know?”
+> **Reader’s question**<br>
+> “The envelope is still sealed. How does she know?”
 >
-> **Final draft**　She turned the envelope over. The blue thread still held the flap snugly shut. Had her father really boarded the ship that day?
+> **Final draft**<br>
+> She turned the envelope over. The blue thread still held the flap snugly shut. Had her father really boarded the ship that day?
 
-Open [Behind the Story](https://fictionwick.com/?view=process) and expand **Compare drafts** in step three. Then [read the revised paragraph in context](https://fictionwick.com/?view=sample&at=edit). The thread gives Lin Xia something she can see, and the reader a reason to turn the page.
+The blue thread gives Lin Xia something she can see and leaves the reader with a question. Open [Behind the Story](https://fictionwick.com/?view=process), expand **Compare drafts** in step three, then [read the revised paragraph in context](https://fictionwick.com/?view=sample&at=edit).
 
-## Write your own opening
+<details>
+<summary>View the draft comparison</summary>
 
-Try this line on the [coast](https://fictionwick.com/).
+![Behind the Story shows the original line, a reader’s question and the revision in chapter two.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@9aef837973f597c42d8b3c04e3e4c39566b0b342/examples/screens/revision.png)
 
-> I answered a call for my father. At the other end of the line was my father at twenty.
-
-Choose **Brainstorm** to work through the scene. What could the caller say that would convince you it was him? In the studio, you can keep that conversation beside the manuscript, select a passage for revision, and compare the proposed text before accepting it.
-
-![The studio with a story shelf on the left, a conversation and review notes in the middle, and the candidate manuscript on the right. The screenshot uses a built-in Chinese demo.](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@fd1afebbe2a13bd3d394c1580daf27a6aea3d774/examples/screens/studio.png)
-
-[Sign in to the web studio](https://fictionwick.com/#login) to work on saved stories. You can also [read six earlier stories](examples/README.md) here on GitHub.
+</details>
 
 ## Run locally
 
-| What you want to do | Where to start |
-| --- | --- |
-| Use the current studio with an account | [fictionwick.com](https://fictionwick.com/) runs in your browser. |
-| Explore the redesigned interface | The [web preview](modules/product/fictionwick-web/) runs the home page, story reader and guest editor with local samples. |
-| Write with your own model provider | The [classic workspace](README.en.md#quick-start) includes its original UI, local server and review tools. It uses a separate data store. |
-
-For the **web preview**, install Node.js 24 or later with npm, then run the following commands.
+The [web preview](modules/product/fictionwick-web/) includes the English home page, five sample chapters, the revision walkthrough and the guest editor. Install Node.js 24 or later with npm, then run these commands.
 
 ```sh
 git clone https://github.com/liaowu-alex/Fictionwick.git
@@ -47,12 +51,18 @@ npm ci
 npm run dev
 ```
 
-Open [127.0.0.1:5199](http://127.0.0.1:5199/). The preview uses no API key and makes no model calls. Copy your text before closing the tab. Opening the hosted studio will not transfer a local draft. The hosted backend, account data and deployment configuration are kept outside this repository.
+Open [127.0.0.1:5199](http://127.0.0.1:5199/). The controls stay in English, and your manuscript keeps the language you write in. **Copy your draft before closing the tab.** The preview makes no model calls and does not transfer drafts to the hosted studio.
 
-**Desktop download**　An installer hasn't been published yet. Future installers will appear on [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases).
+| Version | Where to start |
+| --- | --- |
+| Web studio | [Sign in](https://fictionwick.com/#login) to continue a saved story. The live site may differ from the preview shown above. |
+| Classic workspace | [Set up a local server and your own model provider](README.en.md#quick-start). The classic version keeps its original interface and separate library. |
+| Desktop app | The installer is still pending. Downloads will appear on [GitHub Releases](https://github.com/liaowu-alex/Fictionwick/releases). |
+
+The hosted backend, account data and deployment configuration are kept outside this repository.
 
 ## Contributing
 
 [Report an issue](https://github.com/liaowu-alex/Fictionwick/issues) or read the [contribution guide](CONTRIBUTING.en.md). Mention which version you used and remove private writing, account details and API keys from reports.
 
-[AGPL-3.0-only](LICENSE)　·　[Third-party notices](THIRD_PARTY_NOTICES.md)　·　[Reading examples and their terms](examples/README.md)
+[Reading examples and terms](examples/README.md) · [Chinese guide](examples/README.zh-CN.md) · [AGPL-3.0-only](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

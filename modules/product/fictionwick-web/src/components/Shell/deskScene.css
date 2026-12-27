@@ -169,7 +169,6 @@
 .studio .storyRail .studioPrefs button svg {width:16px;height:16px}
 .studio .storyRail .studioPrefs .fwSceneTrigger span {display:inline;overflow:hidden;text-overflow:ellipsis}
 .studioPrefs .fwScenePicker {flex:0 1 auto;min-width:0}
-.studioPrefs .deskLanguage {flex:none}
 .studioPrefs .fwSceneOptions {
   left:0;z-index:8;border-radius:var(--fw-dialog-radius);border:1px solid #ffffffc7;
   background:linear-gradient(150deg,#fff,var(--sky));box-shadow:0 0 0 1px var(--edge),0 8px 26px #192d3b20
@@ -281,7 +280,7 @@
 .studio[data-writing-scene=night] .storyRail .brand button:first-child::after {background:#fff9eb}
 .studio[data-writing-scene=night] .storyRail :is(.railLinks .newProject,.writerGuest,.fwSceneTrigger[aria-expanded=true],.accountMore[aria-expanded=true]) {background:#ffffff14}
 .studio[data-writing-scene=night] .storyRail :is(.bookMore,.railAll,.newProject svg,.railTitle svg,.brand .icon) {color:var(--muted)}
-.studio[data-writing-scene=night] .storyRail :is(.railLinks>button,.railAll,.brand .icon,.railGroupToggle,.deskLanguage,.fwSceneTrigger,.writerEntry,.accountMore):hover:enabled,
+.studio[data-writing-scene=night] .storyRail :is(.railLinks>button,.railAll,.brand .icon,.railGroupToggle,.fwSceneTrigger,.writerEntry,.accountMore):hover:enabled,
 .studio[data-writing-scene=night] .storyRail .railBook:not(.isCurrent):is(:hover,:focus-within) {background:#ffffff1a;color:var(--ink)}
 .studio[data-writing-scene=night] .storyRail button:focus-visible {outline-color:var(--tint)}
 /* Every author page shares the same scenery, except the unfiltered welcome.

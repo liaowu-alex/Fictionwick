@@ -154,7 +154,7 @@ export function useJob(project: string, id: string) {
     } catch (err) {
       if (revision && !uncertain(err)) local.set(revisionReceipt, '')
       if (revision || !uncertain(err)) request.current = null
-      setControlError(explain(err) + ' 请核对原任务状态。')
+      setControlError(explain(err) + ' Check the status of the original task.')
     } finally {
       running.current = false
       setPending(undefined)

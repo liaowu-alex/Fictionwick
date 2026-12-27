@@ -72,11 +72,11 @@ html[data-scene] #root:empty::before {
 .fwGroup h2 {font-size:var(--type-ui);letter-spacing:.08em;font-weight:600;color:#16392e;margin-bottom:8px}
 .fwLinks button {min-height:clamp(30px,4.2dvh,40px);color:#45534a;font-size:var(--type-ui);letter-spacing:.035em;white-space:nowrap;gap:4px}
 .fwLinks .fwMenu {display:none}
-.fwHome .fwLinks :is(.fwEnter,.fwLanguage) {
+.fwHome .fwLinks .fwEnter {
   flex:none;min-height:36px;min-width:36px;padding:0;letter-spacing:0;
   color:var(--ink);font-size:var(--type-ui);font-weight:500;background:transparent;border:0;box-shadow:none
 }
-.fwHome .fwLinks :is(.fwEnter,.fwLanguage,.writerEntry):hover:enabled {
+.fwHome .fwLinks :is(.fwEnter,.writerEntry):hover:enabled {
   color:#9f402a;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px
 }
 .fwEnter span:nth-child(2) {display:none}
@@ -373,9 +373,8 @@ html[data-scene=night] .fwSample {
   .fwSignature {width:147px}
   .fwIdentity h1 {font-size:clamp(26px,7.7vw,37px);margin-top:16px}
   .fwLinks {position:absolute;right:0;top:4px;align-items:center;gap:10px}
-  .fwLinks .fwLanguage {order:-1}
   .fwLinks .fwEnter {order:-2}
-  .fwHome .fwLinks :is(.fwEnter,.fwLanguage) {min-height:44px;min-width:40px}
+  .fwHome .fwLinks .fwEnter {min-height:44px;min-width:40px}
   .fwLinks .fwMenu {display:flex;width:44px;min-height:44px;margin-right:-9px}
   .fwLinks .fwMenu svg {width:23px;height:23px}
   .fwColumns {display:none}
@@ -472,7 +471,7 @@ html[data-scene=night] .fwSample {
   background:linear-gradient(#05092285,#0916304a 17%,transparent 29%,transparent 75%,#030f2899)
 }
 .fwHome[data-mood=night] .fwIdentity h1,
-.fwHome[data-mood=night] .fwLinks :is(.fwMenu,.fwLanguage,.fwEnter),
+.fwHome[data-mood=night] .fwLinks :is(.fwMenu,.fwEnter),
 .fwHome[data-mood=night] .fwColumns:not(.isOpen) :is(h2,button) {
   color:#fff8e6;text-shadow:0 1px 6px #09102aa1;outline-color:#ffe6b7
 }
@@ -483,5 +482,5 @@ html[data-scene=night] .fwSample {
 .fwHome[data-mood=night] .fwSignature svg {fill:#fffae8}
 .fwHome[data-mood=night] .fwSignature svg>use:first-of-type:not(:last-of-type),
 .fwHome[data-mood=night] .fwArrival {filter:brightness(1.45) drop-shadow(0 0 4px #b5e5f040)}
-.fwHome[data-mood=night] .fwLinks :is(.fwEnter,.fwLanguage):hover:enabled,
+.fwHome[data-mood=night] .fwLinks .fwEnter:hover:enabled,
 .fwHome[data-mood=night] .fwColumns:not(.isOpen) button:hover:enabled {color:#ffda87}

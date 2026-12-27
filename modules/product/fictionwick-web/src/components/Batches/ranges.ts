@@ -31,7 +31,7 @@ export function unitsFor(doc: BatchDetail, origin: Origin) {
   })
 }
 
-export function locationOf(doc: BatchDetail, range: UnitRange, english = false) {
+export function locationOf(doc: BatchDetail, range: UnitRange, english = true) {
   const source = doc.origins.find(o => o.origin_id === range.origin_id && o.version === range.version)
   const unit = doc.units.find(u => u.unit_id === range.unit_id)
   if (!source || !unit) return english ? 'Location unverified' : '位置待核'

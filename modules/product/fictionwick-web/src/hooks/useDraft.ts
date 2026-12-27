@@ -12,7 +12,7 @@ import { useWorkspace } from '../stores/workspace'
 import type { SentBatch } from '../stores/groupReceipts'
 import type { Chapter } from '../types/workspace'
 
-const empty = { id: '', title: '第一章', body: '' }
+const empty = { id: '', title: 'Chapter 1', body: '' }
 
 export function useDraft() {
   const { data: { project }, save, looseSheet, guest } = useWorkspace()

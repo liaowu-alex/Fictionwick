@@ -1,9 +1,11 @@
 import { activeAccess, scoped, soloPrefix } from '../stores/access'
 import { signedAuthor } from '../pages/Access/authorSession'
 import { ApiError } from '../services/client'
+import { apiErrorText, localErrorText, unknownResult } from './requestErrors'
 
 export function explain(error: unknown) {
-  return error instanceof Error ? error.message : '操作未完成，请稍后重试。'
+  if (error instanceof ApiError) return apiErrorText(error.code, error.message)
+  return error instanceof Error ? localErrorText(error.message) : unknownResult
 }
 
 export function uncertain(error: unknown) {

@@ -61,9 +61,9 @@ import './dialogue.css'
 function Example({ initial = false }: { initial?: boolean }) {
   const { t } = useLanguage()
   const { busy, save, run, data: { project } } = useWorkspace()
-  const idea = '十年后，她在最后一班渡船上，收到了一封寄给自己的信。'
+  const idea = 'Ten years later, on the last ferry home, she received a letter she had mailed to herself.'
   return <Button className={initial ? 'starter' : 'accent'} disabled={busy} onClick={() =>
-    !project ? run('chat', { sample: idea }) : save({ kind: 'create', title: '迟到十年的信', idea })}>
+    !project ? run('chat', { sample: idea }) : save({ kind: 'create', title: 'A Letter Ten Years Late', idea })}>
     {initial ? <><RiBookOpenLine />{t('体验示例故事', 'Try a sample story')}</> : t('另开示例', 'Open a sample')}
   </Button>
 }
@@ -522,7 +522,7 @@ export function WorkspacePage() {
     }} /> : <Composer input={discussion} initial={welcome} manuscript={atBook} fill={fillContext} hasHistory={!!project && history?.pagination.total_items !== 0}
     onSend={() => send('chat')} stop={running ? stop : undefined} refs={references} pick={insertIdea}
     example={welcome && !manual ? guest ? <Button className="starter"
-      onClick={() => insertIdea(t('十年后，她在最后一班渡船上，收到了一封寄给自己的信。', 'Ten years later, a letter in my own handwriting found its way back to town.'))}>
+      onClick={() => insertIdea('Ten years later, a letter in my own handwriting found its way back to town.')}>
       <RiBookOpenLine />{t('填入示例开头', 'Try a sample opening')}</Button> : <Example initial /> : undefined}
     blocked={manuscript.dirty || !!manuscript.copies.length} started={begin} />
   const backLabel = reading ? t('试读', 'Read-through') : showComparison ? t('候选稿', 'Proposal') : hasText ? t('正文', 'Draft') : manual ? t('手稿', 'Manuscript') : t('对话', 'Chat')

@@ -52,7 +52,7 @@ export function useSwallowFlight(scene: FlightScene, clearDrops?: (value: false)
   }
 }
 
-export function HomeSignature({ english = false }: {english?: boolean}) {
+export function HomeSignature({ english = true }: {english?: boolean}) {
   const [sound] = useState(createDropSound)
   const [dripping, drip] = useState(false)
   const { id, root, flight, moving, reduced, loaded, playback } = useSwallowFlight('home', drip)

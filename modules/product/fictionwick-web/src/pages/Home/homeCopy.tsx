@@ -16,8 +16,8 @@ export const englishSheets = {
 export function EnglishNotes({ sheet }: { sheet: string }) {
   if (sheet === 'about') return <>
     <p>It might be the rain on the day you left home, or something a friend once said. Sometimes it takes years to find the words.</p>
-    <p>Fictionwick is a space for writing short fiction in Chinese. Start with the moment you remember best. Your creative director will help you find the characters, the conflict and the ending.</p>
-    <p><small>Chinese lettering in Chenyuluoyan.</small></p>
+    <p>Fictionwick is a studio for writing short fiction. Start with the moment you remember best. Your creative director will help you find the characters, the conflict and the ending.</p>
+    <p><small>Hand lettering in Chenyuluoyan.</small></p>
   </>
   if (sheet === 'privacy') return <>
     <p>This preview keeps the opening and draft in this tab. Saved ideas and preferences may stay in the browser. The sample runs locally without model calls.</p>

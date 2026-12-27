@@ -104,7 +104,7 @@ async function restore(owner: Access, state: State, project?: string) {
         draft.id !== pending.request_id || !pending.id) continue
     const key = slot(pending.archive_kind, pending.id, project)
     const latest = state.rows.get(key)
-    state.problems.set(key, { pending, draft, warning: '这台设备上有未同步的修改，请核对后重试。',
+    state.problems.set(key, { pending, draft, warning: 'Review the unsynced changes on this device before trying again.',
       remote: latest && latest.version !== pending.version ? latest : undefined })
   }
   notify(state)
@@ -122,7 +122,7 @@ export function openArchives(project?: string) {
   }
   const id = bucket(project)
   if (!state.reads.has(id)) {
-    const result = restore(owner, state, project).catch(() => '存档暂时无法读取，请重新载入。')
+    const result = restore(owner, state, project).catch(() => 'Could not read your saved work. Reload the page.')
     state.reads.set(id, result)
   }
   return state.reads.get(id)
@@ -187,9 +187,9 @@ export function saveArchive<K extends Kind>(kind: K, input: ArchiveValues[K] | n
         catch { /* Keep the old version until an authorized comparison is available. */ }
       }
       if (activeAccess() !== access) return false
-      const warning = remote ? '存档冲突，请对照新版后决定是否重新提交。'
-        : conflict ? '存档冲突，暂时无法取得新版。请保留本机修改，重新读取后核对是否已删除。'
-        : protectedCopy ? '未同步。修改已加密保存在这台设备上。' : '未同步，本机也无法暂存，请先复制修改。'
+      const warning = remote ? 'Save conflict. Compare the latest version before deciding whether to resubmit.'
+        : conflict ? 'Save conflict. The latest version is unavailable. Keep your local changes and reload to check whether the item was deleted.'
+        : protectedCopy ? 'Changes have not synced. An encrypted copy is stored on this device.' : 'Changes could not be synced or saved on this device. Copy your changes now.'
       store.problems.set(key, { pending, draft, remote, warning })
       notify(store)
       return false

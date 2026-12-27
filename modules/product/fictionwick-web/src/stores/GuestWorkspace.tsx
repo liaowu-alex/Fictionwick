@@ -63,16 +63,18 @@ function trialPreview(trial: Trial) {
   const tags = [...new Set(trial.initialIdeas?.flatMap(row => row.tags))]
   const noPrompt = trial.materialOnly || trial.seed === attachmentOnly
   const skills = trial.initialIdeas?.filter(row => row.skill) ?? []
-  const scene = preview(noPrompt ? '' : trial.seed, trial.previewLanguage, tags, skills.map(item => item.text))
+  const seed = noPrompt ? '' : trial.seed
+  // Older trials picked a Chinese sample for a mixed-language opening, even
+  // in English. Rebuild that exact text so saved selections stay in place.
+  const legacy = !trial.previewLanguage || (!trial.previewVersion && /\p{Script=Han}/u.test(seed))
+  const scene = preview(seed, legacy ? 'legacy' : 'en', tags, skills.map(item => item.text))
   if (skills.length) {
     const names = skills.map(item => item.summary).join(' · ')
-    scene.reply = (trial.previewLanguage ? 'Attached to your local sample: ' + names + '. ' :
-      '本次试写已附「' + names + '」，下方为本机样例。') + scene.reply
+    scene.reply = 'You attached ' + names + ' to this sample. ' + scene.reply
   }
   if (tags.length) {
-    const labels = tagNames(tags, !!trial.previewLanguage)
-    const lead = trial.previewLanguage ? 'Your direction comes first. The local sample uses ' + labels + ' as a guide. ' :
-      '这次本机试写以你的要求为先，参考了「' + labels + '」的写法。'
+    const labels = tagNames(tags, true)
+    const lead = 'Your direction comes first. The local sample uses ' + labels + ' as a guide. '
     return { ...scene, reply: lead + scene.reply }
   }
   return scene
@@ -87,7 +89,7 @@ function restoreTrial() {
 }
 
 export function GuestWorkspace({ children }: { children: ReactNode }) {
-  const { english, t } = useLanguage()
+  const { t } = useLanguage()
   const navigate = useNavigate()
   const [trial, setTrial] = useState(restoreTrial)
   const files = useFiles('guest-' + trial.id)
@@ -107,7 +109,7 @@ export function GuestWorkspace({ children }: { children: ReactNode }) {
   const looseSheet = useRef('')
   const [stamp] = useState(() => new Date().toISOString())
   const scene = useMemo(() => trial.seed && !trial.manual ? trialPreview(trial) : undefined, [trial])
-  const project = localProject(trial, scene?.title ?? '未命名作品', scene?.opening ?? '', stamp)
+  const project = localProject(trial, scene?.title ?? 'Untitled story', scene?.opening ?? '', stamp)
   const chapter = project?.revision.chapters[0]
   const reply = trial.materialOnly
     ? (initialFiles.length ? t('附件已暂存在本页，还没有识别内容。右边是独立的试写示例。', 'Attachments are in this tab. The sample does not use their contents.') : t('刷新后需要重新选择尚未上传的附件。右边是独立的试写示例。', 'Reselect any unsent attachments after a reload. The sample was written separately.')) : scene?.reply ?? (project ? t('手稿已放在第一章。接下来，主角最不愿让谁知道这件事？', 'I’ve put your draft in chapter one. Who mustn’t find out what happened?') : '')
@@ -262,7 +264,6 @@ export function GuestWorkspace({ children }: { children: ReactNode }) {
     if (!seed || trial.passage || lock.current) return
     if (project) return void proceed('send')
     const next = freshTrial(seed, trial.full)
-    if (english) next.previewLanguage = 'en'
     if (trial.references?.length) {
       next.initialIdeas = trial.references
       // A free opening is a preview. Keep delegated skills visible until the author confirms the task.
