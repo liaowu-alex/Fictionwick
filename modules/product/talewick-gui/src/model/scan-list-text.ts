@@ -1,3 +1,4 @@
+import {historyLabels, matchesHistory, type HistoryKind, type HistoryGroup} from './scan-history.ts';
 import type {ListItem, ListKind} from './scan-list.ts';
 
 export const listLabels: Record<ListKind, string> = {all:'全部待处理', error:'仅列失败', pending:'仅列未核对'};
@@ -11,7 +12,10 @@ function position(chapter: {title: string} | undefined, index: number) {
 }
 
 /** Write only the visible task metadata. Never serialize the comparison or its query. */
-export function scanListText(items: readonly ListItem[], kind: ListKind, beforeLabel: string, afterLabel: string) {
+export function scanListText(
+  items: readonly ListItem[], kind: ListKind, beforeLabel: string, afterLabel: string,
+  history?: {kind: HistoryKind; groupOf: (id: string) => HistoryGroup},
+) {
   if (!items.length || items.some(item => kind !== 'all' && item.kind !== kind)) return null;
   const failures = items.filter(item => item.kind === 'error').length;
   const lines = [
@@ -19,11 +23,17 @@ export function scanListText(items: readonly ListItem[], kind: ListKind, beforeL
     `失败 ${failures} 章 · 未核对 ${items.length - failures} 章`,
     '仅记录下载时当前筛选下的待处理项，未核对不代表没有改动。',
   ];
-  for (const [i, {entry, kind:status, attempts, reason}] of items.entries()) {
+  if (history) lines.push(`批次范围：${historyLabels[history.kind]}（本次核对，含确认后未执行的章节）`);
+  for (const [i, {id, entry, kind:status, attempts, reason}] of items.entries()) {
     lines.push('', `${i + 1}. ${status === 'error' ? '核对失败' : '未核对'} · 已核对 ${attempts} 次`,
       `${line(beforeLabel)}：${position(entry.before, entry.beforeIndex)}`,
       `${line(afterLabel)}：${position(entry.after, entry.afterIndex)}`);
     if (status === 'error') lines.push(`原因：${line(reason) || '本章计算失败'}`);
+    if (history) {
+      const group = history.groupOf(id);
+      if (!matchesHistory(group, history.kind)) return null;
+      lines.push(`批次归属：${historyLabels[group]}`);
+    }
   }
   return lines.join('\n') + '\n';
 }

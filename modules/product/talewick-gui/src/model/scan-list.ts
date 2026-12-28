@@ -1,3 +1,4 @@
+import {matchesHistory, type HistoryGroup, type HistoryKind} from './scan-history.ts';
 import type {ComparisonEntry} from './comparison-overview.ts';
 import type {ScanRecords} from './scan-queue.ts';
 
@@ -32,6 +33,21 @@ export function buildScanList(
     });
   }
 
+  return linkItems(items, neighbors);
+}
+
+/** Keep every search position as an origin, even if its chapter is hidden or already resolved. */
+export function filterScanHistory(
+  list: ReturnType<typeof buildScanList>, kind: HistoryKind, groupOf: (id: string) => HistoryGroup,
+) {
+  if (kind === 'all') return list;
+  const items = list.items.filter(item => matchesHistory(groupOf(item.id), kind));
+  const neighbors = new Map<string, Neighbors>();
+  for (const id of list.neighbors.keys()) neighbors.set(id, {});
+  return linkItems(items, neighbors);
+}
+
+function linkItems(items: ListItem[], neighbors: Map<string, Neighbors>) {
   // The cursor points at the first list item at or after this chapter. Skip self
   // between the two lookups so even chapters outside the list can navigate it.
   let cursor = 0;

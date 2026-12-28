@@ -315,6 +315,10 @@ try {
   assert.equal(await row.count(),0);
   const prepareBatch = async()=>{
     await press(start);await press(btn('暂停核对'));
+    assert.equal(await btn('全部批次范围').getAttribute('aria-pressed'),'true');
+    await press(btn('从未纳入批次'));
+    assert.match(await todo.getByRole('status').textContent(),/1–8 \/ 26 项/);
+    await press(btn('全部批次范围'));
     assert.equal(await todo.getByRole('checkbox',{checked:true}).count(),0);
     await press(btn('全选筛选结果'));await press(btn('预览已选核对'));
     assert.equal(await batchPreview.count(),1);
@@ -336,6 +340,8 @@ try {
     await press(btn('停止已选核对'));
     assert.match(await details.textContent(),/已停止.*未执行 26 章/);
     await stopSecondBatch();
+    await press(btn('从未纳入批次'));
+    assert.ok(await btn('下载待处理清单').isDisabled());
     await press(btn('预览继续核对'));
     assert.match(await follow.textContent(),/首次核对 26、重试 0/);
     await press(btn('预览对比核对'));

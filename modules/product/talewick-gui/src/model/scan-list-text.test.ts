@@ -21,6 +21,18 @@ test('plain text describes both chapter positions and only task metadata', () =>
   assert.doesNotMatch(text, /DO_NOT_EXPORT|[\r\u2028\u202e]/u);
 });
 
+test('download checks both axes and describes actual membership without leaking identifiers', () => {
+  const old = {...failure, id:'DO_NOT_EXPORT_OLD', entry:{...entry, id:'DO_NOT_EXPORT_OLD'}};
+  const groupOf = (key: string) => key === old.id ? 'earlier' as const : 'never' as const;
+  const text = scanListText([old, pending], 'all', '来源', '目标', {kind:'outside', groupOf})!;
+  assert.match(text, /批次范围：最近两批外/);
+  assert.deepEqual(text.match(/批次归属：.+/g), ['批次归属：已移出最近两批', '批次归属：从未纳入批次']);
+  assert.doesNotMatch(text, /DO_NOT_EXPORT/);
+  assert.equal(scanListText([old, pending], 'all', 'A', 'B', {kind:'earlier', groupOf}), null);
+  assert.equal(scanListText([old], 'pending', 'A', 'B', {kind:'earlier', groupOf}), null);
+  assert.equal(scanListText([old], 'error', 'A', 'B', {kind:'outside', groupOf:() => 'recent'}), null);
+});
+
 test('empty and stale lists cannot be saved under a misleading filter', () => {
   assert.equal(scanListText([], 'all', 'A', 'B'), null);
   assert.equal(scanListText([failure,pending], 'pending', 'A', 'B'), null);

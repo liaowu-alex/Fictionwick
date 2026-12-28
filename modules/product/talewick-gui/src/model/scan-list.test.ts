@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {ChapterScan} from './chapter-hit-scan.ts';
 import type {ComparisonEntry} from './comparison-overview.ts';
-import {buildScanList, type ListKind} from './scan-list.ts';
+import {buildScanList, filterScanHistory, type ListKind} from './scan-list.ts';
 
 const failed: ChapterScan = {status: 'error', reason: '本章计算失败。'};
 const matched: ChapterScan = {status: 'matched', after: {count: 1, first: {start: 0, number: 1}}};
@@ -52,6 +52,24 @@ test('filters change destinations for every chapter, including completed and fil
     ['a', {next: 'e'}], ['b', {prev: 'a', next: 'e'}], ['c', {prev: 'a', next: 'e'}],
     ['d', {prev: 'a', next: 'e'}], ['e', {prev: 'a'}],
   ]);
+});
+
+test('history narrows status links even for hidden origins and leaves live tasks intact', () => {
+  const records = new Map<string, ChapterScan>([['a', failed], ['b', context], ['c', failed], ['e', failed]]);
+  const errors = buildScanList(rows('a', 'b', 'c', 'd', 'e'), records, new Map(), 'error');
+  const group = (id: string) => id === 'c' ? 'recent' : id === 'a' ? 'earlier' : 'never';
+  const outside = filterScanHistory(errors, 'outside', group);
+  assert.deepEqual(outside.items.map(item => item.id), ['a', 'e']);
+  assert.deepEqual([...outside.neighbors], [
+    ['a', {next: 'e'}], ['b', {prev: 'a', next: 'e'}], ['c', {prev: 'a', next: 'e'}],
+    ['d', {prev: 'a', next: 'e'}], ['e', {prev: 'a'}],
+  ]);
+  assert.equal(filterScanHistory(errors, 'all', group), errors);
+  assert.equal(errors.neighbors.get('a')?.next, 'c');
+  assert.deepEqual(filterScanHistory(errors, 'earlier', group).neighbors.get('e'), {prev:'a'});
+  const empty = filterScanHistory(errors, 'recent', () => 'never');
+  assert.deepEqual(empty.items, []);
+  assert.deepEqual([...empty.neighbors.values()], [{}, {}, {}, {}, {}]);
 });
 
 test('first occurrence wins for repeated IDs, with no sorting, trimming or self-links', () => {

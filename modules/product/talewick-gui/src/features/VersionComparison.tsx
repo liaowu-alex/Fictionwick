@@ -7,6 +7,7 @@ import {diffVersionText} from '@/model/version-text-diff';
 import type {Chapter, Version} from '@/model/types';
 import {ScanList, listPageSize} from '@/features/ScanList';
 import {downloadText} from '@/features/shared';
+import {historyLabels, type HistoryKind} from '@/model/scan-history';
 import type {ListKind} from '@/model/scan-list';
 import {listLabels, scanListText} from '@/model/scan-list-text';
 import {BatchComparisonPanel} from '@/features/BatchComparisonPanel';
@@ -128,7 +129,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     ? candidates.filter(entry => search.hits.has(entry.id)) : [], [candidates, search]);
   const canScan = Boolean(onRestoreFragments && bodyQuery.text && search.ok && matches.length);
   const [listKind, setListKind] = useState<ListKind>('all');
-  const scan = useChapterScan(matches, bodyQuery, canScan, listKind);
+  const [historyKind, setHistoryKind] = useState<HistoryKind>('all');
+  const scan = useChapterScan(matches, bodyQuery, canScan, listKind, historyKind);
   const [listPage, setListPage] = useState(0);
   const [downloadError, setDownloadError] = useState(false);
   const selectionButton = useRef<HTMLButtonElement | null>(null);
@@ -140,12 +142,13 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   useEffect(() => {
     if (!scan.started) {
       setListKind('all');
+      setHistoryKind('all');
       setListPage(0);
     } else if (showList) {
       setListPage(page => Math.min(page, lastPage));
     }
     setDownloadError(false);
-  }, [scan.started, showList, lastPage, listKind]);
+  }, [scan.started, showList, lastPage, listKind, historyKind]);
   const visibleEntries = scan.visible;
   const selectedIndex = Math.max(0, visibleEntries.findIndex(entry => entry.id === selectedId));
   const scanHeading = useRef<HTMLHeadingElement | null>(null);
@@ -234,7 +237,7 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   function downloadList() {
     if (!list?.items.length) return;
     try {
-      const text = scanListText(list.items, listKind, beforeLabel, afterLabel);
+      const text = scanListText(list.items, listKind, beforeLabel, afterLabel, {kind:historyKind, groupOf:scan.groupOf});
       if (text) downloadText('待处理章节清单.txt', text);
       setDownloadError(!text);
     } catch {
@@ -334,6 +337,12 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           onFilter={value => {scan.cancelFollowup('comparison'); comparison.navigate(value); focusTarget(() => comparisonStatus.current, false);}}
           onPage={page => {comparison.navigate(comparison.filter, page); focusTarget(() => comparisonStatus.current, false);}}
           onLocate={id => locateBatchResult(id, true)} onDownload={comparison.download} downloadError={comparison.downloadError}
+          earlierCount={scan.earlierCount} onEarlier={() => {
+            scan.cancelPreview();
+            setListKind('all');
+            setHistoryKind('earlier');
+            returnToList(0);
+          }}
           available={scan.comparisonAvailable} previewButton={comparisonButton}
           onPreview={() => {
             scan.previewComparison();
@@ -360,6 +369,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
         </BatchResultsPanel>}
         {list && <ScanList headingRef={listHeading} items={list.items} kind={listKind}
             page={Math.min(listPage, lastPage)} onPage={returnToList}
+            historyKind={historyKind} counts={scan.counts} groupOf={scan.groupOf}
+            onHistoryKind={kind => {scan.cancelPreview(); setHistoryKind(kind); returnToList(0);}}
             onKind={kind => {scan.cancelPreview(); setListKind(kind); returnToList(0);}}
             selected={scan.selected} plan={scan.plan} preview={scan.preview}
             onSelect={scan.select} onClearSelection={scan.clearSelection}
@@ -509,9 +520,9 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
                   disabled={scan.running} onClick={() => scan.target(id)}>
                   {result ? '重试本章' : '优先核对本章'}
                 </Button>}
-              {list && scan.view === 'all' && (list.items.length > 0 || scan.completedId === id || listKind !== 'all') &&
+              {list && scan.view === 'all' && (list.items.length > 0 || scan.completedId === id || listKind !== 'all' || historyKind !== 'all') &&
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-caption-1-regular text-text-secondary">{listLabels[listKind]} · {list.items.length} 章</span>
+                  <span className="text-caption-1-regular text-text-secondary">{listLabels[listKind]} · {list.items.length} 章{historyKind !== 'all' && ` · ${historyLabels[historyKind]}`}</span>
                   <Button type="button" variant="secondary" size="small" disabled={!links?.prev}
                     onClick={() => openListItem(links?.prev)}>上一处待处理</Button>
                   <Button type="button" variant="secondary" size="small" disabled={!links?.next}

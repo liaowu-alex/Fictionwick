@@ -3,7 +3,8 @@ import {scanChapterHits, type ChapterScan} from '@/model/chapter-hit-scan';
 import {applyScanResult, scanEntries, scanQueue, type ScanRecords, type ScanView} from '@/model/scan-queue';
 import type {ComparisonEntry} from '@/model/comparison-overview';
 import type {ComparisonQuery} from '@/model/comparison-find';
-import {buildScanList, type ListItem, type ListKind} from '@/model/scan-list';
+import {historyCounts, historyGroup, recentIds, rememberBatch, type HistoryKind} from '@/model/scan-history';
+import {buildScanList, filterScanHistory, type ListItem, type ListKind} from '@/model/scan-list';
 import {planBatch, sameBatch, selectBatch, type BatchPlan} from '@/model/scan-batch';
 import {captureResults, type BatchResults, type ResultFilter} from '@/model/scan-results';
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
@@ -34,12 +35,13 @@ type Progress = {
   selected: ReadonlySet<string>;
   preview?: BatchPlan;
   followup?: Followup;
+  seen: ReadonlySet<string>;
   previousBatch?: BatchResults;
   lastBatch?: BatchResults;
   notice: string;
   completedId?: string;
 };
-const empty: Progress = {started:false, view:'all', selected:new Set(), records:new Map(), attempts:new Map(), notice:''};
+const empty: Progress = {started:false, seen:new Set(), view:'all', selected:new Set(), records:new Map(), attempts:new Map(), notice:''};
 
 function batchSummary(job: Job, stopped = false) {
   const remaining = job.tasks.length - job.cursor;
@@ -57,7 +59,7 @@ function retrySummary(job: Job, stopped: boolean) {
 
 /** The comparison remounts on source changes and clears on every filter edit.
  * Jobs capture IDs once. Failures stay visible but are never enqueued automatically. */
-export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuery, enabled: boolean, listKind: ListKind) {
+export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuery, enabled: boolean, listKind: ListKind, historyKind: HistoryKind) {
   const [progress, setProgress] = useState(empty);
   if (!enabled && progress !== empty) setProgress(empty);
   const {started, view, records, attempts, job, notice, completedId, selected, preview, lastBatch} = enabled ? progress : empty;
@@ -65,18 +67,31 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const results = useMemo(() => Array.from(records.values()), [records]);
   const visible = useMemo(() => scanEntries(entries, records, view), [entries, records, view]);
 
-  const list = useMemo(() => started && !job
+  const {previousBatch, seen} = enabled ? progress : empty;
+  const groupOf = useMemo(() => {
+    const recent = recentIds(previousBatch, lastBatch);
+    return (id: string) => historyGroup(id, seen, recent);
+  }, [previousBatch, lastBatch, seen]);
+  // Count each range under the active status, before narrowing to a batch range.
+  const byStatus = useMemo(() => started && !job
     ? buildScanList(entries, records, attempts, listKind) : undefined,
   [started, job, entries, records, attempts, listKind]);
+  const counts = useMemo(() => historyCounts(byStatus?.items ?? [], groupOf), [byStatus, groupOf]);
+  const list = useMemo(() => byStatus && filterScanHistory(byStatus, historyKind, groupOf),
+    [byStatus, historyKind, groupOf]);
   const plan = useMemo(() => planBatch(list?.items ?? [], selected), [list, selected]);
 
   const detail = useBatchResults(lastBatch);
-  const comparison = useBatchComparison(enabled ? progress.previousBatch : undefined, lastBatch);
+  const comparison = useBatchComparison(previousBatch, lastBatch);
   const rows = detail?.rows;
   // The results filter spans every page and is independent of checklist visibility.
-  const current = useMemo(() => rows && list
-    ? listKind === 'all' ? list.items : buildScanList(entries, records, attempts, 'all').items
-    : [], [rows, list, listKind, entries, records, attempts]);
+  const current = useMemo(() => rows && byStatus
+    ? listKind === 'all' ? byStatus.items : buildScanList(entries, records, attempts, 'all').items
+    : [], [rows, byStatus, listKind, entries, records, attempts]);
+  // The comparison shortcut opens all statuses, independent of the checklist filters.
+  const earlierCount = useMemo(() => comparison
+    ? current.reduce((n, item) => n + Number(groupOf(item.id) === 'earlier'), 0) : 0,
+  [Boolean(comparison), current, groupOf]);
   const scope = useMemo(() => rows && !job ? planFollowup(rows, current, new Set()) : undefined,
     [rows, current, job]);
   const changes = comparison?.expanded ? comparison.rows : undefined;
@@ -146,7 +161,8 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     };
     setProgress(prev => prev === progress ? {
       // Only confirmed batches advance the pair. Finishing or stopping publishes the second side.
-      ...prev, view:'all', job:batch, previousBatch:prev.lastBatch, lastBatch:undefined,
+      ...prev, seen:rememberBatch(prev.seen, confirmed.items),
+      view:'all', job:batch, previousBatch:prev.lastBatch, lastBatch:undefined,
       preview:undefined, followup:undefined, completedId:undefined, notice:batchSummary(batch),
     } : prev);
   }
@@ -157,8 +173,8 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
-    list, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
-    comparisonAvailable:comparisonScope?.available.length ?? 0,
+    list, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
+    earlierCount, comparisonAvailable:comparisonScope?.available.length ?? 0,
     leaving:comparison && followup?.source === 'comparison'
       ? countLeavingComparison(comparison.batch.rows, current, followup.scope.plan.items) : 0,
     confirmBatch() {

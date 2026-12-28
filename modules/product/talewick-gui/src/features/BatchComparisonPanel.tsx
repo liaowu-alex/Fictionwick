@@ -8,6 +8,8 @@ import {resultLabels, type ResultRow} from '@/model/scan-results';
 type BatchComparisonPanelProps = {
   comparison: BatchComparison;
   available: number;
+  earlierCount: number;
+  onEarlier: () => void;
   previewButton: Ref<HTMLButtonElement>;
   onPreview: () => void;
   children: ReactNode;
@@ -47,7 +49,7 @@ function RoundSummary({label, row}: {label: string; row?: ResultRow}) {
 }
 
 export function BatchComparisonPanel({comparison, rows, filter, page, expanded, attempts, records, headingRef,
-  available, previewButton, onPreview, children,
+  available, earlierCount, onEarlier, previewButton, onPreview, children,
   statusRef, selectedId, selectedRef, onToggle, onFilter, onPage, onLocate, onDownload, downloadError}: BatchComparisonPanelProps) {
   const contentId = useId();
   const pages = Math.max(1, Math.ceil(rows.length / comparisonPageSize));
@@ -65,6 +67,10 @@ export function BatchComparisonPanel({comparison, rows, filter, page, expanded, 
       <p className="wrap-anywhere">{kinds.filter(kind => comparison.counts[kind] > 0).map(kind => `${changeLabels[kind]} ${comparison.counts[kind]} 章`).join(' · ')}</p>
       <p>成功仅指文字核对完成。单章重试不会改写两轮记录。</p>
     </div>
+    {earlierCount > 0 && <div className="flex flex-wrap items-center gap-2">
+      <p className="text-caption-1-regular text-text-secondary">更早批次还有 {earlierCount} 章待处理，已移出最近两批。</p>
+      <Button type="button" size="small" variant="secondary" onClick={onEarlier}>查看已移出的待处理章</Button>
+    </div>}
     <div id={contentId} hidden={!expanded} className="min-w-0">
       {expanded && <div className="flex min-w-0 flex-col gap-3">
         <p className="text-caption-1-regular text-text-secondary">按上次顺序排列，本次新增章列在最后。「仍失败」指两轮都失败，「本次失败」仅列其余失败章。未纳入或未执行的章节不计为已解决。</p>
