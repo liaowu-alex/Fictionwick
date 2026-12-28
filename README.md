@@ -1,3 +1,5 @@
+https://github.com/user-attachments/assets/0e8b63b5-4074-46d5-98a9-00fa0629927a
+
 # Fictionwick
 
 **[Open the web studio](https://fictionwick.com/)** · [Read a sample](https://fictionwick.com/?view=sample) · [Run the English preview](#run-locally)
