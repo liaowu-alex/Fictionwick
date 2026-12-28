@@ -1,6 +1,10 @@
 # Fictionwick 短篇创作指南
 
-**[打开网页版](https://fictionwick.com/)**　·　[English](../README.md)　·　[读示例故事](https://fictionwick.com/?view=sample)　·　[预览新版前端](#预览新版前端)　·　[运行经典版](#快速开始)
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/lang-en.svg)](../README.md "Switch to English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/lang-zh-active.svg)](#fictionwick-短篇创作指南 "简体中文") &nbsp; ![经典版工作台 · Node.js 22.13+ · Python 3.10+ · 许可证 AGPL-3.0-only](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/badges.zh-CN.svg "经典版工作台的运行要求。新版前端预览需要 Node.js 24 或更高版本。")
+
+**[打开网页版](https://fictionwick.com/)**　·　[读示例故事](https://fictionwick.com/?view=sample)　·　[预览新版前端](#预览新版前端)　·　[运行经典版](#快速开始)
+
+https://github.com/user-attachments/assets/0e8b63b5-4074-46d5-98a9-00fa0629927a
 
 Fictionwick 是一间写短篇小说的 AI 工作室。从一句开头写起，和创作总监讨论人物与情节，边读边改，最后由你决定哪些句子留下来。本指南用中文介绍新版英文界面。下图来自本地预览，线上版本可能有所不同。
 
