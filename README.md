@@ -1,8 +1,10 @@
 # Fictionwick
 
-https://github.com/user-attachments/assets/0e8b63b5-4074-46d5-98a9-00fa0629927a
+[![English](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/lang-en-active.svg)](#fictionwick "English") [![简体中文](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/lang-zh.svg)](examples/README.zh-CN.md "切换到简体中文") &nbsp; ![Classic workspace · Node.js 22.13+ · Python 3.10+ · License AGPL-3.0-only](https://cdn.jsdelivr.net/gh/liaowu-alex/Fictionwick@aaaffae553370d6f031e9f66e384a90165c0519d/badges.svg "Classic workspace requirements. The web preview uses Node.js 24 or later.")
 
 **[Open the web studio](https://fictionwick.com/)** · [Read a sample](https://fictionwick.com/?view=sample) · [Run the English preview](#run-locally)
+
+https://github.com/user-attachments/assets/0e8b63b5-4074-46d5-98a9-00fa0629927a
 
 Fictionwick is an AI writing studio for short fiction. Work out a scene with your story director while the manuscript stays open beside the conversation. Compare revisions line by line and decide what to keep.
 
