@@ -326,6 +326,7 @@ try {
   const details=page.getByRole('region',{name:'最近批次明细',exact:true});
   const follow=page.getByRole('region',{name:'继续核对预览',exact:true});
   const pair=page.getByRole('region',{name:'两次批次对比',exact:true});
+  const hiddenTasks=page.getByRole('region',{name:'最近批次筛选外待处理',exact:true});
   const stopSecondBatch=async()=>{
     assert.equal(await pair.count(),0);
     await press(btn('预览继续核对'));await press(btn('确认继续核对'));
@@ -342,6 +343,10 @@ try {
     await stopSecondBatch();
     await press(btn('从未纳入批次'));
     assert.ok(await btn('下载待处理清单').isDisabled());
+    assert.match(await hiddenTasks.textContent(),/当前未核对 26 章/);
+    await press(btn('筛选外未核对'));
+    await press(btn('下一页筛选外'));
+    assert.match(await hiddenTasks.getByRole('status').textContent(),/9–16 \/ 26/);
     await press(btn('预览继续核对'));
     assert.match(await follow.textContent(),/首次核对 26、重试 0/);
     await press(btn('预览对比核对'));
@@ -353,6 +358,7 @@ try {
     }
     await press(btn(interrupt));
     await page.clock.runFor(80);
+    assert.equal(await hiddenTasks.count(),0);
     assert.equal(await details.count(),0);
     assert.equal(await follow.count(),0);
     assert.equal(await pair.count(),0);
@@ -377,7 +383,10 @@ try {
   assert.equal(await follow.count(),1);
   await press(btn('预览对比核对'));
   assert.equal(await btn('确认对比核对').count(),1);
+  await press(btn('从未纳入批次'));
+  assert.equal(await hiddenTasks.count(),1);
   await press(btn('同身份替换章名'));
+  assert.equal(await hiddenTasks.count(),0);
   assert.equal(await btn('确认对比核对').count(),0);
   assert.equal(await pair.count(),0);
   assert.equal(await follow.count(),0);

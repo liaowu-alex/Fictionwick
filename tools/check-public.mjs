@@ -56,7 +56,9 @@ for(const rel of new Set(files)){
   if(secrets.test(text))errors.push([rel,'possible secret (value hidden)']);
   if(/\/Users\/[^/\s]+\//.test(text))errors.push([rel,'personal absolute path']);
   if(extension==='.md')for(const match of text.matchAll(/\]\(([^)]+)\)/g)){
-   const target=match[1].split('#')[0];if(!target||target.includes('://'))continue;
+   // A quoted Markdown title belongs to the link, not its filesystem destination.
+   const destination=match[1].trim().replace(/\s+(?:"[^"\n]*"|'[^'\n]*')$/u,'');
+   const target=destination.split('#')[0];if(!target||target.includes('://'))continue;
    try{await lstat(path.resolve(path.dirname(p),target));}catch{errors.push([rel,`missing link: ${target}`]);}
   }
  }

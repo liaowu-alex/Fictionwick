@@ -10,6 +10,7 @@ import {captureResults, type BatchResults, type ResultFilter} from '@/model/scan
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
 import {countLeavingComparison, planComparisonFollowup} from '@/model/scan-comparison-followup';
 import type {ChangeFilter} from '@/model/scan-comparison';
+import {useHiddenTasks} from '@/features/useHiddenTasks';
 import {useBatchComparison, useBatchResults} from '@/features/useBatchResults';
 
 type Job = {
@@ -21,6 +22,7 @@ type Job = {
   ineligible: number;
   cursor: number;
   target?: string;
+  preserveOnFailure?: boolean;
 };
 type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
   {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter}
@@ -88,6 +90,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const current = useMemo(() => rows && byStatus
     ? listKind === 'all' ? byStatus.items : buildScanList(entries, records, attempts, 'all').items
     : [], [rows, byStatus, listKind, entries, records, attempts]);
+  const hidden = useHiddenTasks(lastBatch, current, listKind, historyKind);
   // The comparison shortcut opens all statuses, independent of the checklist filters.
   const earlierCount = useMemo(() => comparison
     ? current.reduce((n, item) => n + Number(groupOf(item.id) === 'earlier'), 0) : 0,
@@ -117,7 +120,11 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
         catch {result = {status:'error', reason:'本章计算失败，请单独重试。'};}
         updated = applyScanResult(updated, id, kind, result);
         counts.set(id, (counts.get(id) ?? 0) + 1);
-        if (result.status === 'error') failed++;
+        if (result.status === 'error') {
+          failed++;
+          // A single check outside the checklist must not consume a still-actionable selection.
+          if (job.preserveOnFailure && selected.has(id)) remaining.add(id);
+        }
         if (result.status === 'ineligible') ineligible++;
         if (performance.now() >= deadline) break;
       }
@@ -150,7 +157,8 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     if (!ids.length) return;
     setProgress(prev => prev === progress ? {
       ...prev, started:true, preview:undefined, followup:undefined, completedId:undefined, notice:'',
-      job:{kind, tasks:ids.map(id => ({id, kind})), target, cursor:0, failed:0, ineligible:0},
+      job:{kind, tasks:ids.map(id => ({id, kind})), target, cursor:0, failed:0, ineligible:0,
+        preserveOnFailure:Boolean(target && hidden.all.some(row => row.item.id === target))},
     } : prev);
   }
 
@@ -173,7 +181,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
-    list, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
+    list, hidden, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
     earlierCount, comparisonAvailable:comparisonScope?.available.length ?? 0,
     leaving:comparison && followup?.source === 'comparison'
       ? countLeavingComparison(comparison.batch.rows, current, followup.scope.plan.items) : 0,
@@ -257,6 +265,9 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       } : prev);
     },
     clear() {setProgress(empty);},
+    revealChapter() {
+      if (started && !job && view !== 'all') setProgress({...progress, view:'all', completedId:undefined});
+    },
     show(next: ScanView) {
       if (started && !job && scanEntries(entries, records, next).length) {
         setProgress({...progress, preview:undefined, followup:undefined, view:next, completedId:undefined, notice:completedId ? '' : notice});

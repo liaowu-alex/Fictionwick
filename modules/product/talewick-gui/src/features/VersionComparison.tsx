@@ -5,6 +5,7 @@ import {Select, SelectItem} from '@/components/base/select/select';
 import {buildComparisonOverview, filterComparisonEntries, type ChangeFilter, type ComparisonEntry} from '@/model/comparison-overview';
 import {diffVersionText} from '@/model/version-text-diff';
 import type {Chapter, Version} from '@/model/types';
+import {HiddenTasks} from '@/features/HiddenTasks';
 import {ScanList, listPageSize} from '@/features/ScanList';
 import {downloadText} from '@/features/shared';
 import {historyLabels, type HistoryKind} from '@/model/scan-history';
@@ -136,7 +137,10 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const selectionButton = useRef<HTMLButtonElement | null>(null);
   const previewHeading = useRef<HTMLHeadingElement | null>(null);
   const listHeading = useRef<HTMLHeadingElement | null>(null);
-  const {list} = scan;
+  const {list, hidden} = scan;
+  const hiddenHeading = useRef<HTMLHeadingElement | null>(null);
+  const hiddenRow = useRef<HTMLLIElement | null>(null);
+  const hiddenErrors = hidden.all.filter(row => row.item.kind === 'error').length;
   const showList = Boolean(list);
   const lastPage = Math.max(0, Math.ceil((list?.items.length ?? 0) / listPageSize) - 1);
   useEffect(() => {
@@ -199,6 +203,27 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     if (scan.view !== 'all') scan.show('all');
     setSelectedId(id);
     focusTarget(() => resultNodes.current.get(id), true);
+  }
+
+  function navigateHidden(filter: ListKind, page = 0) {
+    hidden.navigate(filter, page);
+    focusTarget(() => hiddenHeading.current, false);
+  }
+
+  function locateHidden(id: string, fromSummary = false) {
+    if (scan.running || !hidden.locate(id, fromSummary)) return;
+    scan.revealChapter();
+    setSelectedId(id);
+    focusTarget(() => resultNodes.current.get(id), true);
+  }
+
+  function returnToHidden() {
+    if (!hidden.all.length) returnToList(Math.min(listPage, lastPage));
+    else {
+      const target = hidden.selected ?? hidden.next ?? hidden.prev;
+      if (target) hidden.locate(target.item.id);
+      focusTarget(() => hiddenRow.current ?? hiddenHeading.current, false);
+    }
   }
 
   function openListItem(id?: string) {
@@ -329,6 +354,13 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           started={scan.started} batching={scan.batching} retrying={scan.retrying} targeting={scan.targeting} notice={scan.notice}
           view={scan.view} onLocate={locateFirstChapter} onView={view => changeScanView(view)} onRetry={scan.retry}
           onStart={scan.start} onPause={scan.pause} onClear={() => changeScanView('all', true)}/>}
+        {list && hidden.all.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <p aria-live="polite" className="text-body-2-regular">最近批次有 {hidden.all.length} 章被清单筛选隐藏，仍有 {hiddenErrors} 章失败、{hidden.all.length - hiddenErrors} 章未核对。</p>
+          <Button type="button" variant="secondary" size="small"
+            onClick={() => navigateHidden('all')}>查看筛选外待处理</Button>
+          <Button type="button" variant="secondary" size="small"
+            onClick={() => locateHidden(hidden.all[0].item.id, true)}>定位首个筛选外章节</Button>
+        </div>}
         {comparison && !scan.running && <BatchComparisonPanel
           comparison={comparison.batch} rows={comparison.rows} expanded={comparison.expanded}
           statusRef={comparisonStatus} selectedId={comparison.selected?.id} selectedRef={comparisonRow}
@@ -367,6 +399,10 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
             filter={followup.filter} headingRef={followupHeading} onInclude={scan.include}
             onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
         </BatchResultsPanel>}
+        {list && <HiddenTasks all={hidden.all} rows={hidden.rows} filter={hidden.filter} page={hidden.page}
+          headingRef={hiddenHeading} selectedRef={hiddenRow} selectedId={hidden.selected?.item.id}
+          onFilter={navigateHidden} onPage={page => navigateHidden(hidden.filter, page)}
+          onLocate={locateHidden} onDownload={hidden.download} downloadError={hidden.downloadError}/>}
         {list && <ScanList headingRef={listHeading} items={list.items} kind={listKind}
             page={Math.min(listPage, lastPage)} onPage={returnToList}
             historyKind={historyKind} counts={scan.counts} groupOf={scan.groupOf}
@@ -510,6 +546,20 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
                     onClick={() => detail.next && locateBatchResult(detail.next.id)}>下一项结果</Button>
                   <Button type="button" variant="ghost" size="small"
                     onClick={() => focusTarget(() => batchHeading.current, false)}>返回批次明细</Button>
+                </div>
+              </div>}
+              {list && hidden.anchor?.id === id && <div className="flex min-w-0 flex-col gap-2">
+                <p className="text-caption-1-regular text-text-secondary">
+                  最近批次第 {hidden.anchor.order} 项 · 当时为{resultLabels[hidden.anchor.status]}
+                  {!hidden.selected && (result && result.status !== 'error'
+                    ? ' · 本章已从待处理清单移除' : ' · 本章已离开当前筛选')}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button type="button" variant="secondary" size="small" disabled={!hidden.prev}
+                    onClick={() => hidden.prev && locateHidden(hidden.prev.item.id)}>上一处筛选外</Button>
+                  <Button type="button" variant="secondary" size="small" disabled={!hidden.next}
+                    onClick={() => hidden.next && locateHidden(hidden.next.item.id)}>下一处筛选外</Button>
+                  <Button type="button" variant="ghost" size="small" onClick={returnToHidden}>返回筛选外清单</Button>
                 </div>
               </div>}
               {scan.completedId === id && <p className="text-body-2-medium">{scan.notice}</p>}
