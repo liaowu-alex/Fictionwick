@@ -52,6 +52,9 @@ function useResultNavigation<B, F extends string, R extends {id: string}>(
       setNav({...nav, index:position, page:Math.floor(position / resultsPageSize)});
       return true;
     },
+    openFilter(value: F) {
+      setNav({...fresh, filter:value, expanded:true});
+    },
     navigate(value: F, targetPage = 0) {
       setNav({...nav, filter:value, page:targetPage, index:undefined, downloadError:false});
     },

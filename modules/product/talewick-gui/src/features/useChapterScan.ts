@@ -10,6 +10,9 @@ import {captureResults, type BatchResults, type ResultFilter} from '@/model/scan
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
 import {countLeavingComparison, planComparisonFollowup} from '@/model/scan-comparison-followup';
 import type {ChangeFilter} from '@/model/scan-comparison';
+import {hiddenRows} from '@/model/scan-hidden';
+import {planHiddenFollowup, sameHiddenScope} from '@/model/scan-hidden-followup';
+import {remainingByOutcome} from '@/model/scan-remaining';
 import {useHiddenTasks} from '@/features/useHiddenTasks';
 import {useBatchComparison, useBatchResults} from '@/features/useBatchResults';
 
@@ -25,7 +28,8 @@ type Job = {
   preserveOnFailure?: boolean;
 };
 type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
-  {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter}
+  {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter} |
+  {source: 'hidden'; filter: ListKind; kind: ListKind; history: HistoryKind}
 );
 
 type Progress = {
@@ -40,6 +44,7 @@ type Progress = {
   seen: ReadonlySet<string>;
   previousBatch?: BatchResults;
   lastBatch?: BatchResults;
+  fromHidden?: boolean;
   notice: string;
   completedId?: string;
 };
@@ -101,6 +106,9 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const comparisonScope = useMemo(() => changes && !job
     ? planComparisonFollowup(changes, current, new Set()) : undefined, [changes, current, job]);
   const followup = enabled ? progress.followup : undefined;
+  const recovery = useMemo(() => progress.fromHidden && comparison && !job
+    ? remainingByOutcome(comparison.batch.rows, current) : undefined,
+  [progress.fromHidden, comparison?.batch, job, current]);
 
   useEffect(() => {
     if (!job || !enabled) return;
@@ -162,14 +170,15 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     } : prev);
   }
 
-  function runBatch(confirmed: BatchPlan, fromResults: boolean) {
+  function runBatch(confirmed: BatchPlan, source: Followup['source'] | 'checklist') {
     // Freeze both ID and intent. A newly failed first attempt never becomes a retry in this run.
     const batch: Job = {
-      kind:'selected', plan:confirmed, tasks:confirmed.items, fromResults, cursor:0, failed:0, ineligible:0,
+      kind:'selected', plan:confirmed, tasks:confirmed.items, cursor:0, failed:0, ineligible:0,
+      fromResults:source !== 'checklist', preserveOnFailure:source === 'hidden',
     };
     setProgress(prev => prev === progress ? {
       // Only confirmed batches advance the pair. Finishing or stopping publishes the second side.
-      ...prev, seen:rememberBatch(prev.seen, confirmed.items),
+      ...prev, fromHidden:source === 'hidden', seen:rememberBatch(prev.seen, confirmed.items),
       view:'all', job:batch, previousBatch:prev.lastBatch, lastBatch:undefined,
       preview:undefined, followup:undefined, completedId:undefined, notice:batchSummary(batch),
     } : prev);
@@ -181,15 +190,22 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
-    list, hidden, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
+    list, hidden, recovery, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
     earlierCount, comparisonAvailable:comparisonScope?.available.length ?? 0,
-    leaving:comparison && followup?.source === 'comparison'
+    leaving:comparison && followup && followup.source !== 'results'
       ? countLeavingComparison(comparison.batch.rows, current, followup.scope.plan.items) : 0,
     confirmBatch() {
-      if (list && preview && plan.items.length && sameBatch(preview, plan)) runBatch(plan, false);
+      if (list && preview && plan.items.length && sameBatch(preview, plan)) runBatch(plan, 'checklist');
     },
     previewFollowup() {
       if (detail && scope) openFollowup({source:'results', filter:detail.filter, scope, excluded:new Set()});
+    },
+    previewHidden() {
+      if (!lastBatch || !list || !hidden.rows.length) return;
+      openFollowup({
+        source:'hidden', filter:hidden.filter, kind:listKind, history:historyKind, excluded:new Set(),
+        scope:planHiddenFollowup(hidden.all, hidden.filter, new Set()),
+      });
     },
     previewComparison() {
       if (comparison && comparisonScope) openFollowup({
@@ -221,7 +237,14 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       if (!detail || !followup || job || !followup.scope.plan.items.length) return;
       const live = buildScanList(entries, records, attempts, 'all').items;
       let fresh: FollowupPlan | undefined;
-      if (followup.source === 'comparison') {
+      if (followup.source === 'hidden') {
+        if (lastBatch && followup.kind === listKind && followup.history === historyKind &&
+            followup.filter === hidden.filter) {
+          const candidates = hiddenRows(lastBatch.rows, live, listKind, historyKind);
+          const updated = planHiddenFollowup(candidates, hidden.filter, followup.excluded);
+          if (sameHiddenScope(followup.scope, updated)) fresh = updated;
+        }
+      } else if (followup.source === 'comparison') {
         if (comparison?.expanded && comparison.filter === followup.filter) {
           fresh = planComparisonFollowup(comparison.rows, live, followup.excluded);
         }
@@ -233,7 +256,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
           ? {...prev, followup:undefined, notice:'章节状态已变化，请重新预览核对范围。'} : prev);
         return;
       }
-      runBatch(fresh.plan, true);
+      runBatch(fresh.plan, followup.source);
     },
     batching:job?.kind === 'selected',
     select(items: readonly ListItem[], checked: boolean) {

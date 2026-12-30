@@ -137,7 +137,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const selectionButton = useRef<HTMLButtonElement | null>(null);
   const previewHeading = useRef<HTMLHeadingElement | null>(null);
   const listHeading = useRef<HTMLHeadingElement | null>(null);
-  const {list, hidden} = scan;
+  const {list, hidden, recovery} = scan;
+  const hiddenButton = useRef<HTMLButtonElement | null>(null);
   const hiddenHeading = useRef<HTMLHeadingElement | null>(null);
   const hiddenRow = useRef<HTMLLIElement | null>(null);
   const hiddenErrors = hidden.all.filter(row => row.item.kind === 'error').length;
@@ -206,12 +207,14 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   }
 
   function navigateHidden(filter: ListKind, page = 0) {
+    if (filter !== hidden.filter) scan.cancelFollowup('hidden');
     hidden.navigate(filter, page);
     focusTarget(() => hiddenHeading.current, false);
   }
 
   function locateHidden(id: string, fromSummary = false) {
     if (scan.running || !hidden.locate(id, fromSummary)) return;
+    if (fromSummary && hidden.filter !== 'all') scan.cancelFollowup('hidden');
     scan.revealChapter();
     setSelectedId(id);
     focusTarget(() => resultNodes.current.get(id), true);
@@ -250,8 +253,30 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   function cancelFollowup() {
     if (!followup) return;
     scan.cancelFollowup(followup.source);
-    const button = followup.source === 'comparison' ? comparisonButton : followupButton;
+    const button = followup.source === 'hidden' ? hiddenButton
+      : followup.source === 'comparison' ? comparisonButton : followupButton;
     focusTarget(() => button.current, false);
+  }
+
+  function changeListScope(kind: ListKind, history: HistoryKind) {
+    scan.cancelPreview();
+    scan.cancelFollowup('hidden');
+    setListKind(kind);
+    setHistoryKind(history);
+    returnToList(0);
+  }
+
+  function showRemaining(outcome: 'omitted' | 'unprocessed' | 'error') {
+    if (!recovery?.[outcome] || !comparison || !detail) return;
+    if (outcome === 'omitted') {
+      scan.cancelFollowup('comparison');
+      comparison.openFilter('omitted');
+      focusTarget(() => comparisonStatus.current, false);
+    } else {
+      scan.cancelFollowup('results');
+      detail.navigate(outcome);
+      focusTarget(() => batchHeading.current, false);
+    }
   }
 
   function confirmFollowup() {
@@ -354,6 +379,21 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           started={scan.started} batching={scan.batching} retrying={scan.retrying} targeting={scan.targeting} notice={scan.notice}
           view={scan.view} onLocate={locateFirstChapter} onView={view => changeScanView(view)} onRetry={scan.retry}
           onStart={scan.start} onPause={scan.pause} onClear={() => changeScanView('all', true)}/>}
+        {recovery && <section aria-label="筛选外核对去向" className="flex min-w-0 flex-col gap-2 rounded-xl border border-border-button-default p-3">
+          <h5 className="text-body-2-medium">筛选外核对去向</h5>
+          <p aria-live="polite" className="text-body-2-regular">按本次批次记录归类，目前仍待处理的章节中，本次失败 {recovery.error} 章、未执行 {recovery.unprocessed} 章、上批有而本次未纳入 {recovery.omitted} 章。</p>
+          {recovery.error + recovery.unprocessed + recovery.omitted > 0 && <>
+            <p className="text-caption-1-regular text-text-secondary">打开原记录可查看当时的全部章节。再次预览时会跳过已处理的章。</p>
+            <div className="flex flex-wrap gap-2">
+              {recovery.error > 0 && <Button type="button" size="small" variant="secondary"
+                onClick={() => showRemaining('error')}>查看本次失败</Button>}
+              {recovery.unprocessed > 0 && <Button type="button" size="small" variant="secondary"
+                onClick={() => showRemaining('unprocessed')}>查看本次未执行</Button>}
+              {recovery.omitted > 0 && <Button type="button" size="small" variant="secondary"
+                onClick={() => showRemaining('omitted')}>查看本次未纳入</Button>}
+            </div>
+          </>}
+        </section>}
         {list && hidden.all.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p aria-live="polite" className="text-body-2-regular">最近批次有 {hidden.all.length} 章被清单筛选隐藏，仍有 {hiddenErrors} 章失败、{hidden.all.length - hiddenErrors} 章未核对。</p>
           <Button type="button" variant="secondary" size="small"
@@ -369,12 +409,7 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           onFilter={value => {scan.cancelFollowup('comparison'); comparison.navigate(value); focusTarget(() => comparisonStatus.current, false);}}
           onPage={page => {comparison.navigate(comparison.filter, page); focusTarget(() => comparisonStatus.current, false);}}
           onLocate={id => locateBatchResult(id, true)} onDownload={comparison.download} downloadError={comparison.downloadError}
-          earlierCount={scan.earlierCount} onEarlier={() => {
-            scan.cancelPreview();
-            setListKind('all');
-            setHistoryKind('earlier');
-            returnToList(0);
-          }}
+          earlierCount={scan.earlierCount} onEarlier={() => changeListScope('all', 'earlier')}
           available={scan.comparisonAvailable} previewButton={comparisonButton}
           onPreview={() => {
             scan.previewComparison();
@@ -402,12 +437,20 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
         {list && <HiddenTasks all={hidden.all} rows={hidden.rows} filter={hidden.filter} page={hidden.page}
           headingRef={hiddenHeading} selectedRef={hiddenRow} selectedId={hidden.selected?.item.id}
           onFilter={navigateHidden} onPage={page => navigateHidden(hidden.filter, page)}
-          onLocate={locateHidden} onDownload={hidden.download} downloadError={hidden.downloadError}/>}
+          onLocate={locateHidden} onDownload={hidden.download} downloadError={hidden.downloadError}
+          previewButton={hiddenButton} onPreview={() => {
+            scan.previewHidden();
+            focusTarget(() => followupHeading.current, false);
+          }}>
+          {followup?.source === 'hidden' && <FollowupPreview source="hidden" rows={hidden.rows} leaving={scan.leaving}
+            scope={followup.scope} excluded={followup.excluded} filter={followup.filter}
+            headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
+        </HiddenTasks>}
         {list && <ScanList headingRef={listHeading} items={list.items} kind={listKind}
             page={Math.min(listPage, lastPage)} onPage={returnToList}
             historyKind={historyKind} counts={scan.counts} groupOf={scan.groupOf}
-            onHistoryKind={kind => {scan.cancelPreview(); setHistoryKind(kind); returnToList(0);}}
-            onKind={kind => {scan.cancelPreview(); setListKind(kind); returnToList(0);}}
+            onHistoryKind={kind => changeListScope(listKind, kind)}
+            onKind={kind => changeListScope(kind, historyKind)}
             selected={scan.selected} plan={scan.plan} preview={scan.preview}
             onSelect={scan.select} onClearSelection={scan.clearSelection}
             previewHeadingRef={previewHeading} selectionRef={selectionButton} onReturnToSelection={returnToSelection}

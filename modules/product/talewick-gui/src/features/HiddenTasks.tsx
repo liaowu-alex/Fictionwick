@@ -1,10 +1,13 @@
-import type {Ref} from 'react';
+import type {ReactNode, Ref} from 'react';
 import {Button} from '@/components/base/buttons/button';
 import type {HiddenRow} from '@/model/scan-hidden';
 import type {ListKind} from '@/model/scan-list';
 import {resultLabels} from '@/model/scan-results';
 
 type HiddenTasksProps = {
+  previewButton: Ref<HTMLButtonElement>;
+  onPreview: () => void;
+  children: ReactNode;
   all: HiddenRow[];
   rows: HiddenRow[];
   filter: ListKind;
@@ -26,7 +29,7 @@ const filterLabels: Record<ListKind, string> = {
 const filters: ListKind[] = ['all', 'error', 'pending'];
 
 export function HiddenTasks({all, rows, filter, page, onFilter, onPage, onLocate, onDownload,
-  downloadError, headingRef, selectedId, selectedRef}: HiddenTasksProps) {
+  downloadError, headingRef, selectedId, selectedRef, previewButton, onPreview, children}: HiddenTasksProps) {
   if (!all.length) return null;
   const errors = all.filter(row => row.item.kind === 'error').length;
   const pending = all.length - errors;
@@ -54,6 +57,12 @@ export function HiddenTasks({all, rows, filter, page, onFilter, onPage, onLocate
     </div>
     <p className="text-caption-1-regular text-text-secondary">下载当前筛选的全部页，含章名、当时和现在的状态、次数与原因，不含正文、查找条件或内部标识。</p>
     {downloadError && <p role="alert" className="text-body-2-regular text-text-error-primary">未能下载筛选外清单，请重试。</p>}
+    <div className="flex flex-wrap items-center gap-2">
+      <Button type="button" size="small" variant="secondary" ref={previewButton} disabled={!rows.length || Boolean(children)}
+        onClick={() => {if (rows.length && !children) onPreview();}}>预览筛选外核对</Button>
+      <p className="text-caption-1-regular text-text-secondary">预览当前子筛选全部页，可排除章节。仅确认后执行，不改原清单筛选。</p>
+    </div>
+    {children}
     {visible.length ? <ol start={start + 1} className="flex min-w-0 flex-col gap-2">
       {visible.map(({snapshot, item, byStatus, byHistory}, index) => {
         const {before, after, beforeIndex, afterIndex} = item.entry;
