@@ -14,23 +14,25 @@ type FollowupPreviewProps = {
   onConfirm: () => void;
   onCancel: () => void;
   headingRef: Ref<HTMLHeadingElement>;
-} & ({source?: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter; rows: readonly ChangeRow[]; leaving: number} | {source: 'hidden'; filter: ListKind; rows: readonly HiddenRow[]; leaving: number});
+} & ({source?: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter; rows: readonly ChangeRow[]; leaving: number} | {source: 'hidden'; filter: ListKind; rows: readonly HiddenRow[]; leaving: number} | {source: 'pinned'; filter: ListKind; leaving: number});
 
 const PAGE_SIZE = 8;
+const pinnedLabels: Record<ListKind, string> = {all: '全部固定待处理', error: '固定失败', pending: '固定未核对'};
 const hiddenLabels: Record<ListKind, string> = {all: '全部筛选外', error: '筛选外失败', pending: '筛选外未核对'};
 
 export function FollowupPreview(props: FollowupPreviewProps) {
   const {scope, excluded, onInclude, onConfirm, onCancel, headingRef} = props;
   const comparing = props.source === 'comparison';
   const hidden = props.source === 'hidden';
-  const action = hidden ? '筛选外核对' : comparing ? '对比核对' : '继续核对';
+  const pinned = props.source === 'pinned';
+  const action = pinned ? '固定核对' : hidden ? '筛选外核对' : comparing ? '对比核对' : '继续核对';
   const title = `${action}预览`;
-  const filterLabel = props.source === 'hidden' ? hiddenLabels[props.filter] : props.source === 'comparison' ? changeLabels[props.filter] : resultLabels[props.filter];
+  const filterLabel = props.source === 'pinned' ? pinnedLabels[props.filter] : props.source === 'hidden' ? hiddenLabels[props.filter] : props.source === 'comparison' ? changeLabels[props.filter] : resultLabels[props.filter];
   const rows = props.source === 'comparison' ? props.rows : undefined;
   const comparisonRows = useMemo(() => new Map(rows?.map(row => [row.id, row])), [rows]);
   const hiddenSourceRows = props.source === 'hidden' ? props.rows : undefined;
   const hiddenRows = useMemo(() => new Map(hiddenSourceRows?.map(row => [row.item.id, row])), [hiddenSourceRows]);
-  const mixed = (comparing || hidden) && scope.available.some(item => item.kind === 'pending') &&
+  const mixed = (comparing || hidden || pinned) && scope.available.some(item => item.kind === 'pending') &&
     scope.available.some(item => item.kind === 'error');
   function chooseOnly(kind: 'pending' | 'error') {
     onInclude(scope.available.filter(item => item.kind === kind).map(item => item.id), true, true);
@@ -63,7 +65,9 @@ export function FollowupPreview(props: FollowupPreviewProps) {
 
   return <section aria-label={title} className="flex min-w-0 flex-col gap-3 rounded-xl border border-border-button-default p-3">
     <h5 ref={headingRef} tabIndex={-1} className="text-body-2-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">{title}</h5>
-    <p className="text-caption-1-regular text-text-secondary">{hidden
+    <p className="text-caption-1-regular text-text-secondary">{pinned
+      ? `按「${filterLabel}」全部页的固定顺序处理，依实时状态决定首次核对或重试。独立于原清单筛选和勾选。取消不会执行或解除固定。跳过数包含已核对、不适用和当前筛选外的章节。`
+      : hidden
       ? `按「${filterLabel}」全部页的原批次顺序处理，依当前状态决定首次核对或重试。主清单勾选不影响本次范围。取消会保留原页和勾选。`
       : comparing
       ? `按「${filterLabel}」全部页的对比顺序处理，独立于清单勾选。`
@@ -116,11 +120,13 @@ export function FollowupPreview(props: FollowupPreviewProps) {
         </div>;
       })}
     </div>
-    {!scope.available.length && <p className="text-body-2-regular">{hidden ? '当前筛选外范围已无可处理章节，可取消预览返回。' : comparing ? '当前对比范围已无可处理章节，可取消预览返回对比。' : '当前结果范围已无可继续核对的章节，可取消预览返回明细。'}</p>}
+    {!scope.available.length && <p className="text-body-2-regular">{pinned ? '当前固定范围已无可处理章节，可取消预览返回固定范围。' : hidden ? '当前筛选外范围已无可处理章节，可取消预览返回。' : comparing ? '当前对比范围已无可处理章节，可取消预览返回对比。' : '当前结果范围已无可继续核对的章节，可取消预览返回明细。'}</p>}
     {scope.available.length > 0 && !scope.plan.items.length && <p className="text-body-2-regular">尚未选择本次要核对的章节，请勾选后确认。</p>}
-    {(props.source === 'comparison' || props.source === 'hidden') && included > 0 && props.leaving > 0 &&
+    {(props.source === 'comparison' || props.source === 'hidden' || props.source === 'pinned') && included > 0 && props.leaving > 0 &&
       <p aria-live="polite" className="text-body-2-medium">确认后，有 {props.leaving} 章待处理内容将移出两轮对比，仍可在待处理清单查找。此数包含筛选外的章节。</p>}
-    <p className="text-caption-1-regular text-text-secondary">{hidden
+    <p className="text-caption-1-regular text-text-secondary">{pinned
+      ? '确认后每章只试一次，停止或结束时更新最近批次。排除、未执行和仍失败章保留原清单勾选。已完成或不适用章退出固定待处理。固定范围不因主清单筛选或勾选变化而改变。'
+      : hidden
       ? '确认后每章只试一次。停止或结束后，已解决章取消勾选，其余保留原勾选。未执行的章可从最近批次明细继续，未纳入的章可在两次批次对比中找回。原清单筛选保留，筛选外页码和子筛选重置。'
       : comparing
       ? '确认后每章只试一次，仅取消已执行章的清单勾选。停止或完成时更新最近两轮，需留档请先下载。'

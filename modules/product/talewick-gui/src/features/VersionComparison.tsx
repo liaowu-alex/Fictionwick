@@ -5,12 +5,13 @@ import {Select, SelectItem} from '@/components/base/select/select';
 import {buildComparisonOverview, filterComparisonEntries, type ChangeFilter, type ComparisonEntry} from '@/model/comparison-overview';
 import {diffVersionText} from '@/model/version-text-diff';
 import type {Chapter, Version} from '@/model/types';
+import {PinnedTasks} from '@/features/PinnedTasks';
 import {HiddenTasks} from '@/features/HiddenTasks';
 import {ScanList, listPageSize} from '@/features/ScanList';
 import {downloadText} from '@/features/shared';
 import {historyLabels, type HistoryKind} from '@/model/scan-history';
 import type {ListKind} from '@/model/scan-list';
-import {listLabels, scanListText} from '@/model/scan-list-text';
+import {listLabels, pinnedListText, scanListText} from '@/model/scan-list-text';
 import {BatchComparisonPanel} from '@/features/BatchComparisonPanel';
 import {changeLabels} from '@/model/scan-comparison';
 import {BatchResultsPanel} from '@/features/BatchResultsPanel';
@@ -137,7 +138,10 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const selectionButton = useRef<HTMLButtonElement | null>(null);
   const previewHeading = useRef<HTMLHeadingElement | null>(null);
   const listHeading = useRef<HTMLHeadingElement | null>(null);
-  const {list, hidden, recovery} = scan;
+  const {list, hidden, recovery, pinned} = scan;
+  const pinHeading = useRef<HTMLHeadingElement | null>(null);
+  const pinRow = useRef<HTMLLIElement | null>(null);
+  const pinButton = useRef<HTMLButtonElement | null>(null);
   const hiddenButton = useRef<HTMLButtonElement | null>(null);
   const hiddenHeading = useRef<HTMLHeadingElement | null>(null);
   const hiddenRow = useRef<HTMLLIElement | null>(null);
@@ -206,6 +210,36 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     focusTarget(() => resultNodes.current.get(id), true);
   }
 
+  function navigatePin(filter: ListKind, page = 0) {
+    if (filter !== pinned.filter) scan.cancelFollowup('pinned');
+    pinned.navigate(filter, page);
+    focusTarget(() => pinHeading.current, false);
+  }
+
+  function locatePin(id: string) {
+    if (scan.running || !pinned.locate(id)) return;
+    scan.revealChapter();
+    setSelectedId(id);
+    focusTarget(() => resultNodes.current.get(id), true);
+  }
+
+  function returnToPin() {
+    const target = pinned.selected ?? pinned.next ?? pinned.prev;
+    if (target) pinned.locate(target.id);
+    focusTarget(() => pinRow.current ?? pinHeading.current, false);
+  }
+
+  function downloadPinned() {
+    if (!pinned.state) return;
+    try {
+      const text = pinnedListText(pinned.state, pinned.filter, beforeLabel, afterLabel);
+      if (text) downloadText('固定待处理清单.txt', text);
+      pinned.setDownloadError(!text);
+    } catch {
+      pinned.setDownloadError(true);
+    }
+  }
+
   function navigateHidden(filter: ListKind, page = 0) {
     if (filter !== hidden.filter) scan.cancelFollowup('hidden');
     hidden.navigate(filter, page);
@@ -253,7 +287,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   function cancelFollowup() {
     if (!followup) return;
     scan.cancelFollowup(followup.source);
-    const button = followup.source === 'hidden' ? hiddenButton
+    const button = followup.source === 'pinned' ? pinButton
+      : followup.source === 'hidden' ? hiddenButton
       : followup.source === 'comparison' ? comparisonButton : followupButton;
     focusTarget(() => button.current, false);
   }
@@ -379,6 +414,19 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
           started={scan.started} batching={scan.batching} retrying={scan.retrying} targeting={scan.targeting} notice={scan.notice}
           view={scan.view} onLocate={locateFirstChapter} onView={view => changeScanView(view)} onRetry={scan.retry}
           onStart={scan.start} onPause={scan.pause} onClear={() => changeScanView('all', true)}/>}
+        {list && pinned.state && <PinnedTasks state={pinned.state} rows={pinned.rows} filter={pinned.filter} page={pinned.page}
+          headingRef={pinHeading} selectedRef={pinRow} selectedId={pinned.selected?.id}
+          onFilter={navigatePin} onPage={page => navigatePin(pinned.filter, page)} onLocate={locatePin}
+          onDownload={downloadPinned} downloadError={pinned.downloadError}
+          onRelease={() => {scan.releasePin(); returnToList(Math.min(listPage, lastPage));}}
+          previewButton={pinButton} onPreview={() => {
+            scan.previewPinned();
+            focusTarget(() => followupHeading.current, false);
+          }}>
+          {followup?.source === 'pinned' && <FollowupPreview source="pinned" filter={followup.filter}
+            leaving={scan.leaving} scope={followup.scope} excluded={followup.excluded}
+            headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
+        </PinnedTasks>}
         {recovery && <section aria-label="筛选外核对去向" className="flex min-w-0 flex-col gap-2 rounded-xl border border-border-button-default p-3">
           <h5 className="text-body-2-medium">筛选外核对去向</h5>
           <p aria-live="polite" className="text-body-2-regular">按本次批次记录归类，目前仍待处理的章节中，本次失败 {recovery.error} 章、未执行 {recovery.unprocessed} 章、上批有而本次未纳入 {recovery.omitted} 章。</p>
@@ -452,6 +500,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
             onHistoryKind={kind => changeListScope(listKind, kind)}
             onKind={kind => changeListScope(kind, historyKind)}
             selected={scan.selected} plan={scan.plan} preview={scan.preview}
+            onPin={pinned.state ? undefined : () => {scan.pin(); focusTarget(() => pinHeading.current, false);}}
+            onShowPin={() => focusTarget(() => pinHeading.current, false)}
             onSelect={scan.select} onClearSelection={scan.clearSelection}
             previewHeadingRef={previewHeading} selectionRef={selectionButton} onReturnToSelection={returnToSelection}
             onCancel={() => {
@@ -590,6 +640,13 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
                   <Button type="button" variant="ghost" size="small"
                     onClick={() => focusTarget(() => batchHeading.current, false)}>返回批次明细</Button>
                 </div>
+              </div>}
+              {list && pinned.anchor === id && <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="secondary" size="small" disabled={!pinned.prev}
+                  onClick={() => pinned.prev && locatePin(pinned.prev.id)}>上一处固定</Button>
+                <Button type="button" variant="secondary" size="small" disabled={!pinned.next}
+                  onClick={() => pinned.next && locatePin(pinned.next.id)}>下一处固定</Button>
+                <Button type="button" variant="ghost" size="small" onClick={returnToPin}>返回固定范围</Button>
               </div>}
               {list && hidden.anchor?.id === id && <div className="flex min-w-0 flex-col gap-2">
                 <p className="text-caption-1-regular text-text-secondary">

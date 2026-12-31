@@ -13,6 +13,8 @@ import type {ChangeFilter} from '@/model/scan-comparison';
 import {hiddenRows} from '@/model/scan-hidden';
 import {planHiddenFollowup, sameHiddenScope} from '@/model/scan-hidden-followup';
 import {remainingByOutcome} from '@/model/scan-remaining';
+import {usePinnedTasks} from '@/features/usePinnedTasks';
+import {pinSelection, pinnedState, planPinned} from '@/model/scan-pinned';
 import {useHiddenTasks} from '@/features/useHiddenTasks';
 import {useBatchComparison, useBatchResults} from '@/features/useBatchResults';
 
@@ -29,6 +31,7 @@ type Job = {
 };
 type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
   {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter} |
+  {source: 'pinned'; filter: ListKind; ids: readonly string[]} |
   {source: 'hidden'; filter: ListKind; kind: ListKind; history: HistoryKind}
 );
 
@@ -39,6 +42,7 @@ type Progress = {
   attempts: ReadonlyMap<string, number>;
   job?: Job;
   selected: ReadonlySet<string>;
+  pinnedIds?: readonly string[];
   preview?: BatchPlan;
   followup?: Followup;
   seen: ReadonlySet<string>;
@@ -74,7 +78,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const results = useMemo(() => Array.from(records.values()), [records]);
   const visible = useMemo(() => scanEntries(entries, records, view), [entries, records, view]);
 
-  const {previousBatch, seen} = enabled ? progress : empty;
+  const {previousBatch, seen, pinnedIds} = enabled ? progress : empty;
   const groupOf = useMemo(() => {
     const recent = recentIds(previousBatch, lastBatch);
     return (id: string) => historyGroup(id, seen, recent);
@@ -92,9 +96,10 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const comparison = useBatchComparison(previousBatch, lastBatch);
   const rows = detail?.rows;
   // The results filter spans every page and is independent of checklist visibility.
-  const current = useMemo(() => rows && byStatus
+  const current = useMemo(() => (lastBatch || pinnedIds) && byStatus
     ? listKind === 'all' ? byStatus.items : buildScanList(entries, records, attempts, 'all').items
-    : [], [rows, byStatus, listKind, entries, records, attempts]);
+    : [], [lastBatch, pinnedIds, byStatus, listKind, entries, records, attempts]);
+  const pinned = usePinnedTasks(pinnedIds, current, records);
   const hidden = useHiddenTasks(lastBatch, current, listKind, historyKind);
   // The comparison shortcut opens all statuses, independent of the checklist filters.
   const earlierCount = useMemo(() => comparison
@@ -166,7 +171,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     setProgress(prev => prev === progress ? {
       ...prev, started:true, preview:undefined, followup:undefined, completedId:undefined, notice:'',
       job:{kind, tasks:ids.map(id => ({id, kind})), target, cursor:0, failed:0, ineligible:0,
-        preserveOnFailure:Boolean(target && hidden.all.some(row => row.item.id === target))},
+        preserveOnFailure:Boolean(target && (pinnedIds?.includes(target) || hidden.all.some(row => row.item.id === target)))},
     } : prev);
   }
 
@@ -174,7 +179,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     // Freeze both ID and intent. A newly failed first attempt never becomes a retry in this run.
     const batch: Job = {
       kind:'selected', plan:confirmed, tasks:confirmed.items, cursor:0, failed:0, ineligible:0,
-      fromResults:source !== 'checklist', preserveOnFailure:source === 'hidden',
+      fromResults:source !== 'checklist', preserveOnFailure:source === 'hidden' || source === 'pinned',
     };
     setProgress(prev => prev === progress ? {
       // Only confirmed batches advance the pair. Finishing or stopping publishes the second side.
@@ -190,7 +195,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
-    list, hidden, recovery, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
+    list, pinned, hidden, recovery, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
     earlierCount, comparisonAvailable:comparisonScope?.available.length ?? 0,
     leaving:comparison && followup && followup.source !== 'results'
       ? countLeavingComparison(comparison.batch.rows, current, followup.scope.plan.items) : 0,
@@ -199,6 +204,23 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     },
     previewFollowup() {
       if (detail && scope) openFollowup({source:'results', filter:detail.filter, scope, excluded:new Set()});
+    },
+    pin() {
+      if (pinnedIds || !list || !plan.items.length || job) return;
+      const ids = pinSelection(plan.items);
+      if (ids.length) setProgress(prev => prev === progress
+        ? {...prev, pinnedIds:ids, preview:undefined, followup:undefined} : prev);
+    },
+    releasePin() {
+      setProgress(prev => prev.pinnedIds === pinnedIds && !prev.job
+        ? {...prev, pinnedIds:undefined, followup:prev.followup?.source === 'pinned' ? undefined : prev.followup} : prev);
+    },
+    previewPinned() {
+      if (!list || !pinnedIds || !pinned.state) return;
+      openFollowup({
+        source:'pinned', ids:pinnedIds, filter:pinned.filter, excluded:new Set(),
+        scope:planPinned(pinned.state, pinned.filter, new Set()),
+      });
     },
     previewHidden() {
       if (!lastBatch || !list || !hidden.rows.length) return;
@@ -213,9 +235,10 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       });
     },
     include(ids: string[], checked: boolean, replace = false) {
-      if (!rows || !followup) return;
+      if (!list || !followup) return;
       setProgress(prev => {
-        if (!prev.followup || prev.lastBatch !== lastBatch || prev.followup.source !== followup.source ||
+        if (!prev.followup || prev.lastBatch !== lastBatch || prev.pinnedIds !== pinnedIds ||
+            prev.followup.source !== followup.source ||
             prev.followup.filter !== followup.filter) return prev;
         const excluded = replace ? new Set(prev.followup.scope.available.map(item => item.id))
           : new Set(prev.followup.excluded);
@@ -234,10 +257,15 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       setProgress(prev => prev.followup?.source === source ? {...prev, followup:undefined} : prev);
     },
     confirmFollowup() {
-      if (!detail || !followup || job || !followup.scope.plan.items.length) return;
+      if (!list || !followup || job || !followup.scope.plan.items.length) return;
       const live = buildScanList(entries, records, attempts, 'all').items;
       let fresh: FollowupPlan | undefined;
-      if (followup.source === 'hidden') {
+      if (followup.source === 'pinned') {
+        if (pinnedIds === followup.ids && pinned.filter === followup.filter) {
+          const updated = planPinned(pinnedState(pinnedIds, live, records), pinned.filter, followup.excluded);
+          if (sameHiddenScope(followup.scope, updated)) fresh = updated;
+        }
+      } else if (followup.source === 'hidden') {
         if (lastBatch && followup.kind === listKind && followup.history === historyKind &&
             followup.filter === hidden.filter) {
           const candidates = hiddenRows(lastBatch.rows, live, listKind, historyKind);
@@ -248,7 +276,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
         if (comparison?.expanded && comparison.filter === followup.filter) {
           fresh = planComparisonFollowup(comparison.rows, live, followup.excluded);
         }
-      } else if (detail.filter === followup.filter) {
+      } else if (detail && detail.filter === followup.filter) {
         fresh = planFollowup(detail.rows, live, followup.excluded);
       }
       if (!fresh || !sameBatch(followup.scope.plan, fresh.plan) || fresh.skipped !== followup.scope.skipped) {

@@ -1,4 +1,5 @@
 import {historyLabels, matchesHistory, type HistoryKind, type HistoryGroup} from './scan-history.ts';
+import type {PinState} from './scan-pinned.ts';
 import type {ListItem, ListKind} from './scan-list.ts';
 
 export const listLabels: Record<ListKind, string> = {all:'全部待处理', error:'仅列失败', pending:'仅列未核对'};
@@ -36,4 +37,19 @@ export function scanListText(
     }
   }
   return lines.join('\n') + '\n';
+}
+
+export function pinnedListText(state: PinState, kind: ListKind, beforeLabel: string, afterLabel: string) {
+  const {items, total, completed, ineligible, missing} = state;
+  if (missing || total !== completed + ineligible + items.length ||
+      new Set(items.map(item => item.id)).size !== items.length) return null;
+  const rows = items.filter(item => kind === 'all' || item.kind === kind);
+  const text = scanListText(rows, kind, beforeLabel, afterLabel);
+  if (!text) return null;
+  return [
+    '固定待处理清单',
+    `固定总数 ${total} 章 · 已核对 ${completed} 章 · 不适用 ${ineligible} 章`,
+    '仅列固定范围中符合当前筛选的待处理章节。已核对仅表示完成核对。',
+    '', text,
+  ].join('\n');
 }

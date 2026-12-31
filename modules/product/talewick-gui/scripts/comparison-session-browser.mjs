@@ -313,6 +313,8 @@ try {
   await page.clock.runFor(100);
   assert.equal(await changes.count(),26);
   assert.equal(await row.count(),0);
+  const pinned=page.getByRole('region',{name:'固定核对范围',exact:true});
+  const pinnedPreview=page.getByRole('region',{name:'固定核对预览',exact:true});
   const prepareBatch = async()=>{
     await press(start);await press(btn('暂停核对'));
     assert.equal(await btn('全部批次范围').getAttribute('aria-pressed'),'true');
@@ -320,7 +322,10 @@ try {
     assert.match(await todo.getByRole('status').textContent(),/1–8 \/ 26 项/);
     await press(btn('全部批次范围'));
     assert.equal(await todo.getByRole('checkbox',{checked:true}).count(),0);
-    await press(btn('全选筛选结果'));await press(btn('预览已选核对'));
+    await press(btn('全选筛选结果'));await press(btn('固定已选范围'));
+    assert.match(await pinned.textContent(),/固定总数 26 章.*未核对 26 章/);
+    await press(btn('预览固定核对'));assert.equal(await pinnedPreview.count(),1);
+    await press(btn('预览已选核对'));assert.equal(await pinnedPreview.count(),0);
     assert.equal(await batchPreview.count(),1);
   };
   const details=page.getByRole('region',{name:'最近批次明细',exact:true});
@@ -366,6 +371,7 @@ try {
     }
     await press(btn(interrupt));
     await page.clock.runFor(80);
+    assert.equal(await pinned.count(),0);
     assert.equal(await hiddenTasks.count(),0);
     assert.equal(await details.count(),0);
     assert.equal(await follow.count(),0);
@@ -409,7 +415,9 @@ try {
   assert.equal(await hiddenTasks.count(),1);
   await press(btn('预览筛选外核对'));
   assert.equal(await outsidePreview.count(),1);
+  assert.match(await pinned.textContent(),/固定总数 26 章/);
   await press(btn('同身份替换章名'));
+  assert.equal(await pinned.count(),0);
   assert.equal(await outsidePreview.count(),0);
   assert.equal(await hiddenTasks.count(),0);
   assert.equal(await btn('确认对比核对').count(),0);

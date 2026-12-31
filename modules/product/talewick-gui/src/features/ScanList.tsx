@@ -27,6 +27,8 @@ type ScanListProps = {
   preview?: BatchPlan;
   onSelect: (items: readonly ListItem[], checked: boolean) => void;
   onClearSelection: () => void;
+  onPin?: () => void;
+  onShowPin: () => void;
   onPreview: () => void;
   onCancel: () => void;
   onConfirm: () => void;
@@ -38,7 +40,7 @@ const historyKinds: HistoryKind[] = ['all', 'recent', 'outside', 'earlier', 'nev
 export function ScanList({
   items, kind, onKind, page, onPage, onLocate, onDownload, downloadError, headingRef,
   previewHeadingRef, selected, plan, preview, onSelect, onClearSelection, onPreview,
-  onCancel, onConfirm, onReturnToSelection, selectionRef, historyKind, onHistoryKind, counts, groupOf,
+  onPin, onShowPin, onCancel, onConfirm, onReturnToSelection, selectionRef, historyKind, onHistoryKind, counts, groupOf,
 }: ScanListProps) {
   // The parent owns page clamping, source validity and focus restoration.
   const pages = Math.max(1, Math.ceil(items.length / listPageSize));
@@ -95,11 +97,18 @@ export function ScanList({
         onClick={() => onSelect(items, true)}>全选筛选结果</Button>
       <Button type="button" size="small" variant="secondary" disabled={selected.size === 0}
         onClick={onClearSelection}>清空勾选</Button>
+      {onPin
+        ? <Button type="button" size="small" variant="secondary" disabled={!plan.items.length}
+          onClick={onPin}>固定已选范围</Button>
+        : <Button type="button" size="small" variant="secondary" onClick={onShowPin}>查看固定范围</Button>}
       <Button type="button" size="small" variant="primary" ref={selectionRef} disabled={!plan.items.length || Boolean(preview)}
         onClick={() => {if (plan.items.length && !preview) onPreview();}}>预览已选核对</Button>
     </div>
     <p aria-live="polite" className="text-caption-1-regular text-text-secondary">共勾选 {selected.size} 章 · 当前筛选内 {plan.items.length} 章（未核对 {plan.pending}、失败 {plan.errors}）· 筛选外跳过 {plan.hidden} 章</p>
     <p className="text-caption-1-regular text-text-secondary">翻页、切换状态和批次范围保留勾选。只核对当前交叉筛选内的已选章，筛选外勾选保留但跳过。「清空勾选」会取消所有页、状态和批次范围的选择。</p>
+    {onPin && plan.items.length > 0 && <p className="text-caption-1-regular text-text-secondary">
+      可固定当前筛选内已选的 {plan.items.length} 章，跨页保留到本次比较结束。固定不会启动核对。
+    </p>}
     {preview && <section aria-label="已选核对预览" className="flex min-w-0 flex-col gap-2 rounded-xl border border-border-button-default p-3">
       <h6 tabIndex={-1} ref={previewHeadingRef} className="text-body-2-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">已选核对预览</h6>
       <p className="text-caption-1-regular text-text-secondary">批次范围：{historyLabels[historyKind]} · {scope}</p>

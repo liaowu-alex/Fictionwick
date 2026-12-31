@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {scanListText} from './scan-list-text.ts';
+import {pinnedListText, scanListText} from './scan-list-text.ts';
 import type {ListItem} from './scan-list.ts';
 
 const id = 'DO_NOT_EXPORT_ID';
@@ -31,6 +31,19 @@ test('download checks both axes and describes actual membership without leaking 
   assert.equal(scanListText([old, pending], 'all', 'A', 'B', {kind:'earlier', groupOf}), null);
   assert.equal(scanListText([old], 'pending', 'A', 'B', {kind:'earlier', groupOf}), null);
   assert.equal(scanListText([old], 'error', 'A', 'B', {kind:'outside', groupOf:() => 'recent'}), null);
+});
+
+test('pinned downloads distinguish resolved counts and limit metadata to the filtered IDs', () => {
+  const other = {...pending, id:'DO_NOT_EXPORT_PENDING', entry:{...pending.entry, id:'DO_NOT_EXPORT_PENDING'}};
+  const state = {items:[failure, other], total:5, completed:2, ineligible:1, missing:0};
+  const text = pinnedListText(state, 'pending', '存稿', '当前稿')!;
+  assert.match(text, /固定总数 5 章 · 已核对 2 章 · 不适用 1 章/);
+  assert.match(text, /仅列未核对 · 共 1 章/);
+  assert.doesNotMatch(text, /DO_NOT_EXPORT|旧名|计算|新名/);
+  assert.equal(pinnedListText({...state, total:6}, 'all', 'A', 'B'), null);
+  assert.equal(pinnedListText({...state, missing:1, total:6}, 'all', 'A', 'B'), null);
+  assert.equal(pinnedListText({...state, items:[failure, failure]}, 'error', 'A', 'B'), null);
+  assert.equal(pinnedListText({...state, total:4, items:[other]}, 'error', 'A', 'B'), null);
 });
 
 test('empty and stale lists cannot be saved under a misleading filter', () => {
