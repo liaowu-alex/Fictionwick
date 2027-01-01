@@ -5,6 +5,8 @@ import {Select, SelectItem} from '@/components/base/select/select';
 import {buildComparisonOverview, filterComparisonEntries, type ChangeFilter, type ComparisonEntry} from '@/model/comparison-overview';
 import {diffVersionText} from '@/model/version-text-diff';
 import type {Chapter, Version} from '@/model/types';
+import {PinReviewPanel} from '@/features/PinReviewPanel';
+import {pinReviewText} from '@/model/scan-pin-review-text';
 import {PinnedTasks} from '@/features/PinnedTasks';
 import {HiddenTasks} from '@/features/HiddenTasks';
 import {ScanList, listPageSize} from '@/features/ScanList';
@@ -138,7 +140,10 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const selectionButton = useRef<HTMLButtonElement | null>(null);
   const previewHeading = useRef<HTMLHeadingElement | null>(null);
   const listHeading = useRef<HTMLHeadingElement | null>(null);
-  const {list, hidden, recovery, pinned} = scan;
+  const {list, hidden, recovery, pinned, review, reviewFilter} = scan;
+  const reviewButton = useRef<HTMLButtonElement | null>(null);
+  const [reviewError, setReviewError] = useState(false);
+  if (reviewError && !review) setReviewError(false);
   const pinHeading = useRef<HTMLHeadingElement | null>(null);
   const pinRow = useRef<HTMLLIElement | null>(null);
   const pinButton = useRef<HTMLButtonElement | null>(null);
@@ -229,6 +234,17 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     focusTarget(() => pinRow.current ?? pinHeading.current, false);
   }
 
+  function downloadReview() {
+    if (!review) return;
+    try {
+      const text = pinReviewText(review, reviewFilter);
+      if (text) downloadText('上次固定核对.txt', text);
+      setReviewError(!text);
+    } catch {
+      setReviewError(true);
+    }
+  }
+
   function downloadPinned() {
     if (!pinned.state) return;
     try {
@@ -287,7 +303,8 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   function cancelFollowup() {
     if (!followup) return;
     scan.cancelFollowup(followup.source);
-    const button = followup.source === 'pinned' ? pinButton
+    const button = followup.source === 'review' ? reviewButton
+      : followup.source === 'pinned' ? pinButton
       : followup.source === 'hidden' ? hiddenButton
       : followup.source === 'comparison' ? comparisonButton : followupButton;
     focusTarget(() => button.current, false);
@@ -427,6 +444,17 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
             leaving={scan.leaving} scope={followup.scope} excluded={followup.excluded}
             headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
         </PinnedTasks>}
+        {review && <PinReviewPanel review={review} filter={reviewFilter}
+          onFilter={value => {scan.filterReview(value); setReviewError(false);}}
+          downloadError={reviewError} onDownload={downloadReview}
+          previewButton={reviewButton} onPreview={() => {
+            scan.previewReview();
+            focusTarget(() => followupHeading.current, false);
+          }}>
+          {followup?.source === 'review' && <FollowupPreview source="review" rows={review.rows}
+            filter={followup.filter} leaving={scan.leaving} scope={followup.scope} excluded={followup.excluded}
+            headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
+        </PinReviewPanel>}
         {recovery && <section aria-label="筛选外核对去向" className="flex min-w-0 flex-col gap-2 rounded-xl border border-border-button-default p-3">
           <h5 className="text-body-2-medium">筛选外核对去向</h5>
           <p aria-live="polite" className="text-body-2-regular">按本次批次记录归类，目前仍待处理的章节中，本次失败 {recovery.error} 章、未执行 {recovery.unprocessed} 章、上批有而本次未纳入 {recovery.omitted} 章。</p>

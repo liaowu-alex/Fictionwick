@@ -6,7 +6,8 @@ import type {ComparisonQuery} from '@/model/comparison-find';
 import {historyCounts, historyGroup, recentIds, rememberBatch, type HistoryKind} from '@/model/scan-history';
 import {buildScanList, filterScanHistory, type ListItem, type ListKind} from '@/model/scan-list';
 import {planBatch, sameBatch, selectBatch, type BatchPlan} from '@/model/scan-batch';
-import {captureResults, type BatchResults, type ResultFilter} from '@/model/scan-results';
+import {buildPinReview, capturePinReview, planPinReview, type ReviewFilter, type ReviewSnapshot} from '@/model/scan-pin-review';
+import {captureResults, type BatchResults, type ResultFilter, type ResultRow} from '@/model/scan-results';
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
 import {countLeavingComparison, planComparisonFollowup} from '@/model/scan-comparison-followup';
 import type {ChangeFilter} from '@/model/scan-comparison';
@@ -22,6 +23,7 @@ type Job = {
   kind: 'pending' | 'error' | 'selected';
   tasks: Pick<ListItem, 'id' | 'kind'>[];
   plan?: BatchPlan;
+  pinBaseline?: ResultRow[];
   fromResults?: boolean;
   failed: number;
   ineligible: number;
@@ -31,6 +33,7 @@ type Job = {
 };
 type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
   {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter} |
+  {source: 'review'; filter: ReviewFilter; snapshot: ReviewSnapshot} |
   {source: 'pinned'; filter: ListKind; ids: readonly string[]} |
   {source: 'hidden'; filter: ListKind; kind: ListKind; history: HistoryKind}
 );
@@ -43,6 +46,7 @@ type Progress = {
   job?: Job;
   selected: ReadonlySet<string>;
   pinnedIds?: readonly string[];
+  pinRun?: {snapshot: ReviewSnapshot; stopped: boolean; filter: ReviewFilter};
   preview?: BatchPlan;
   followup?: Followup;
   seen: ReadonlySet<string>;
@@ -53,6 +57,18 @@ type Progress = {
   completedId?: string;
 };
 const empty: Progress = {started:false, seen:new Set(), view:'all', selected:new Set(), records:new Map(), attempts:new Map(), notice:''};
+
+// Both stopping before the first slice and completing the last one publish exactly once.
+// Ordinary batches advance history without replacing the last dedicated pin run.
+function publishBatch(job: Job, records: ScanRecords, attempts: ReadonlyMap<string, number>): Partial<Progress> {
+  if (!job.plan) return {};
+  const lastBatch = captureResults(job.plan, job.cursor, records, attempts);
+  if (!job.pinBaseline) return {lastBatch};
+  return {
+    lastBatch,
+    pinRun:{snapshot:capturePinReview(job.pinBaseline, lastBatch), stopped:lastBatch.stopped, filter:'all'},
+  };
+}
 
 function batchSummary(job: Job, stopped = false) {
   const remaining = job.tasks.length - job.cursor;
@@ -78,7 +94,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   const results = useMemo(() => Array.from(records.values()), [records]);
   const visible = useMemo(() => scanEntries(entries, records, view), [entries, records, view]);
 
-  const {previousBatch, seen, pinnedIds} = enabled ? progress : empty;
+  const {previousBatch, seen, pinnedIds, pinRun} = enabled ? progress : empty;
   const groupOf = useMemo(() => {
     const recent = recentIds(previousBatch, lastBatch);
     return (id: string) => historyGroup(id, seen, recent);
@@ -100,6 +116,9 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     ? listKind === 'all' ? byStatus.items : buildScanList(entries, records, attempts, 'all').items
     : [], [lastBatch, pinnedIds, byStatus, listKind, entries, records, attempts]);
   const pinned = usePinnedTasks(pinnedIds, current, records);
+  const review = useMemo(() => pinRun && byStatus
+    ? buildPinReview(pinRun.snapshot, pinRun.stopped, current, records, attempts) : undefined,
+    [pinRun, byStatus, current, records, attempts]);
   const hidden = useHiddenTasks(lastBatch, current, listKind, historyKind);
   // The comparison shortcut opens all statuses, independent of the checklist filters.
   const earlierCount = useMemo(() => comparison
@@ -157,7 +176,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       setProgress(prev => prev === progress ? {
         ...prev, selected:remaining, records:updated, attempts:counts, job:finished ? undefined : next,
         // Store the result alongside the final slice, before any later retries.
-        lastBatch:finished && job.plan ? captureResults(job.plan, cursor, updated, counts) : prev.lastBatch,
+        ...(finished ? publishBatch(next, updated, counts) : {}),
         view:job.target ? 'all' : view, notice:message, completedId:job.target,
       } : prev);
     }, 16);
@@ -177,9 +196,16 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
 
   function runBatch(confirmed: BatchPlan, source: Followup['source'] | 'checklist') {
     // Freeze both ID and intent. A newly failed first attempt never becomes a retry in this run.
+    const fixed = source === 'pinned' || source === 'review';
+    if (fixed && (!pinned.state || pinned.state.missing)) return;
+    // Snapshot all outstanding members before filtering or exclusions. Keep metadata only.
+    const pinBaseline = fixed && pinned.state
+      ? captureResults(planPinned(pinned.state, 'all', new Set()).plan, 0, records, attempts).rows
+      : undefined;
     const batch: Job = {
+      pinBaseline,
       kind:'selected', plan:confirmed, tasks:confirmed.items, cursor:0, failed:0, ineligible:0,
-      fromResults:source !== 'checklist', preserveOnFailure:source === 'hidden' || source === 'pinned',
+      fromResults:source !== 'checklist', preserveOnFailure:source === 'hidden' || fixed,
     };
     setProgress(prev => prev === progress ? {
       // Only confirmed batches advance the pair. Finishing or stopping publishes the second side.
@@ -195,6 +221,22 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
+    review, reviewFilter:pinRun?.filter ?? 'all' as const,
+    filterReview(filter: ReviewFilter) {
+      if (!pinRun || pinRun.filter === filter || job) return;
+      setProgress(prev => prev === progress ? {
+        ...prev, pinRun:{...pinRun, filter},
+        followup:prev.followup?.source === 'review' ? undefined : prev.followup,
+      } : prev);
+    },
+    previewReview() {
+      if (!pinRun || !review || !pinned.state || pinned.state.missing) return;
+      const excluded = new Set<string>();
+      openFollowup({
+        source:'review', filter:pinRun.filter, snapshot:pinRun.snapshot, excluded,
+        scope:planPinReview(review, pinRun.filter, excluded),
+      });
+    },
     list, pinned, hidden, recovery, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
     earlierCount, comparisonAvailable:comparisonScope?.available.length ?? 0,
     leaving:comparison && followup && followup.source !== 'results'
@@ -213,7 +255,9 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     },
     releasePin() {
       setProgress(prev => prev.pinnedIds === pinnedIds && !prev.job
-        ? {...prev, pinnedIds:undefined, followup:prev.followup?.source === 'pinned' ? undefined : prev.followup} : prev);
+        ? {...prev, pinnedIds:undefined, pinRun:undefined,
+          followup:prev.followup?.source === 'pinned' || prev.followup?.source === 'review' ? undefined : prev.followup}
+        : prev);
     },
     previewPinned() {
       if (!list || !pinnedIds || !pinned.state) return;
@@ -260,7 +304,14 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       if (!list || !followup || job || !followup.scope.plan.items.length) return;
       const live = buildScanList(entries, records, attempts, 'all').items;
       let fresh: FollowupPlan | undefined;
-      if (followup.source === 'pinned') {
+      if (followup.source === 'review') {
+        if (pinRun && pinnedIds && pinRun.snapshot === followup.snapshot && pinRun.filter === followup.filter &&
+            !pinnedState(pinnedIds, live, records).missing) {
+          const latest = buildPinReview(pinRun.snapshot, pinRun.stopped, live, records, attempts);
+          const updated = planPinReview(latest, pinRun.filter, followup.excluded);
+          if (sameHiddenScope(followup.scope, updated)) fresh = updated;
+        }
+      } else if (followup.source === 'pinned') {
         if (pinnedIds === followup.ids && pinned.filter === followup.filter) {
           const updated = planPinned(pinnedState(pinnedIds, live, records), pinned.filter, followup.excluded);
           if (sameHiddenScope(followup.scope, updated)) fresh = updated;
@@ -309,8 +360,7 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     pause() {
       setProgress(prev => prev.job ? {
         ...prev, job:undefined,
-        lastBatch:prev.job.plan
-          ? captureResults(prev.job.plan, prev.job.cursor, prev.records, prev.attempts) : prev.lastBatch,
+        ...publishBatch(prev.job, prev.records, prev.attempts),
         notice:prev.job.kind === 'selected' ? batchSummary(prev.job, true)
           : prev.job.kind === 'error' ? retrySummary(prev.job, true) : '',
       } : prev);

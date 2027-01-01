@@ -386,6 +386,28 @@ try {
     assert.equal(await row.count(),0);
     if(interrupt==='撤去恢复权限')await press(btn('恢复权限'));
   }
+  // A stopped, zero-execution confirmation has a review. A cancelled preview never does.
+  const pinReview=page.getByRole('region',{name:'上次固定核对',exact:true});
+  const remaining=page.getByRole('region',{name:'剩余核对预览',exact:true});
+  for(const action of ['清除核对','撤去恢复权限','改查询']){
+    await prepareBatch();
+    assert.equal(await pinReview.count(),0);
+    await press(btn('预览固定核对'));await press(btn('确认固定核对'));await press(btn('停止已选核对'));
+    assert.match(await pinReview.textContent(),/已执行 0 章 · 未执行 26 章 · 未纳入 0 章/);
+    await press(btn('预览剩余核对'));
+    assert.match(await remaining.textContent(),/首次核对 26、重试 0/);
+    await press(btn('预览固定核对'));assert.equal(await remaining.count(),0);
+    await press(btn('预览剩余核对'));assert.equal(await pinnedPreview.count(),0);
+    if(action==='撤去恢复权限')await press(btn('确认剩余核对'));
+    if(action==='改查询')await body.fill('旧句');
+    else await press(btn(action));
+    await page.clock.runFor(200);
+    assert.equal(await remaining.count(),0);assert.equal(await pinReview.count(),0);
+    assert.equal(await pinned.count(),0);assert.equal(await row.count(),0);
+    if(action==='改查询')await body.fill('旧');
+    if(action==='撤去恢复权限')await press(btn('恢复权限'));
+    assert.equal(await pinReview.count(),0);
+  }
   // Clear before the first slice; revoke permission while the hidden preview is still open.
   for (const interrupt of ['清除核对','撤去恢复权限']) {
     await prepareBatch();
@@ -401,9 +423,10 @@ try {
     if(interrupt==='撤去恢复权限')await press(btn('恢复权限'));
   }
   await prepareBatch();
-  await press(btn('确认核对已选'));
+  await press(btn('预览固定核对'));await press(btn('确认固定核对'));
   await press(btn('停止已选核对'));
   await stopSecondBatch();
+  assert.equal(await pinReview.count(),1);
   await press(btn('预览已选核对'));
   assert.equal(await details.count(),1);
   await press(btn('预览继续核对'));
@@ -417,6 +440,7 @@ try {
   assert.equal(await outsidePreview.count(),1);
   assert.match(await pinned.textContent(),/固定总数 26 章/);
   await press(btn('同身份替换章名'));
+  assert.equal(await pinReview.count(),0);
   assert.equal(await pinned.count(),0);
   assert.equal(await outsidePreview.count(),0);
   assert.equal(await hiddenTasks.count(),0);
