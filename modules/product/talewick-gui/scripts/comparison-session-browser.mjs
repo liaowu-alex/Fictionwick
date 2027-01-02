@@ -394,6 +394,10 @@ try {
     assert.equal(await pinReview.count(),0);
     await press(btn('预览固定核对'));await press(btn('确认固定核对'));await press(btn('停止已选核对'));
     assert.match(await pinReview.textContent(),/已执行 0 章 · 未执行 26 章 · 未纳入 0 章/);
+    assert.equal(await btn('全部当前状态').getAttribute('aria-pressed'),'true');
+    await press(btn('当前待处理'));await press(btn('下一页记录'));
+    await press(pinReview.getByRole('button',{name:'定位记录章节',exact:true}).first());
+    assert.equal(await btn('返回上次记录').count(),1);
     await press(btn('预览剩余核对'));
     assert.match(await remaining.textContent(),/首次核对 26、重试 0/);
     await press(btn('预览固定核对'));assert.equal(await remaining.count(),0);
@@ -404,6 +408,7 @@ try {
     await page.clock.runFor(200);
     assert.equal(await remaining.count(),0);assert.equal(await pinReview.count(),0);
     assert.equal(await pinned.count(),0);assert.equal(await row.count(),0);
+    assert.equal(await btn('返回上次记录').count(),0);
     if(action==='改查询')await body.fill('旧');
     if(action==='撤去恢复权限')await press(btn('恢复权限'));
     assert.equal(await pinReview.count(),0);
@@ -425,8 +430,16 @@ try {
   await prepareBatch();
   await press(btn('预览固定核对'));await press(btn('确认固定核对'));
   await press(btn('停止已选核对'));
+  await press(btn('上次未执行'));await press(btn('当前待处理'));await press(btn('下一页记录'));
+  await press(pinReview.getByRole('button',{name:'定位记录章节',exact:true}).first());
+  await press(btn('收起上次固定核对'));
   await stopSecondBatch();
   assert.equal(await pinReview.count(),1);
+  assert.equal(await btn('展开上次固定核对').count(),1);
+  await press(btn('返回上次记录'));await page.clock.runFor(50);
+  assert.equal(await btn('当前待处理').getAttribute('aria-pressed'),'true');
+  assert.match(await pinReview.getByRole('status').textContent(),/上次未执行.*第 2 \/ 4 页/);
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'上次固定第 9 项记录');
   await press(btn('预览已选核对'));
   assert.equal(await details.count(),1);
   await press(btn('预览继续核对'));
@@ -440,6 +453,7 @@ try {
   assert.equal(await outsidePreview.count(),1);
   assert.match(await pinned.textContent(),/固定总数 26 章/);
   await press(btn('同身份替换章名'));
+  assert.equal(await btn('返回上次记录').count(),0);
   assert.equal(await pinReview.count(),0);
   assert.equal(await pinned.count(),0);
   assert.equal(await outsidePreview.count(),0);

@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState, type Ref} from 'react';
 import {Button} from '@/components/base/buttons/button';
 import {Checkbox} from '@/components/base/checkbox/checkbox';
+import {liveLabels, type LiveFilter} from '@/model/scan-review-navigation';
 import {reviewLabels, type ReviewFilter, type ReviewRow} from '@/model/scan-pin-review';
 import type {HiddenRow} from '@/model/scan-hidden';
 import type {ListKind} from '@/model/scan-list';
@@ -17,7 +18,7 @@ type FollowupPreviewProps = {
   headingRef: Ref<HTMLHeadingElement>;
 } & ({source?: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter; rows: readonly ChangeRow[]; leaving: number} | {source: 'hidden'; filter: ListKind; rows: readonly HiddenRow[]; leaving: number} |
   {source: 'pinned'; filter: ListKind; leaving: number} |
-  {source: 'review'; filter: ReviewFilter; rows: readonly ReviewRow[]; leaving: number});
+  {source: 'review'; filter: ReviewFilter; live: LiveFilter; rows: readonly ReviewRow[]; leaving: number});
 
 const PAGE_SIZE = 8;
 const pinnedLabels: Record<ListKind, string> = {all: '全部固定待处理', error: '固定失败', pending: '固定未核对'};
@@ -33,7 +34,7 @@ export function FollowupPreview(props: FollowupPreviewProps) {
   const title = `${action}预览`;
   const reviewSource = props.source === 'review' ? props.rows : undefined;
   const reviewRows = useMemo(() => new Map(reviewSource?.map(row => [row.snapshot.id, row.snapshot])), [reviewSource]);
-  const filterLabel = props.source === 'review' ? reviewLabels[props.filter]
+  const filterLabel = props.source === 'review' ? `${reviewLabels[props.filter]} · ${liveLabels[props.live]}`
     : props.source === 'pinned' ? pinnedLabels[props.filter] : props.source === 'hidden' ? hiddenLabels[props.filter] : props.source === 'comparison' ? changeLabels[props.filter] : resultLabels[props.filter];
   const rows = props.source === 'comparison' ? props.rows : undefined;
   const comparisonRows = useMemo(() => new Map(rows?.map(row => [row.id, row])), [rows]);

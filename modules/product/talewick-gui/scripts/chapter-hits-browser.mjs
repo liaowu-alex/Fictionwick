@@ -517,6 +517,18 @@ async function exercise(page) {
   const remainingChoice=pinReview.getByRole('checkbox',{name:'剩余核对第 1 项',exact:true});
   await remainingChoice.focus();await page.keyboard.press('Space');
   assert.ok(await reviewControl('确认剩余核对').isDisabled());
+  // Keyboard navigation must not implicitly reselect the unchecked chapter.
+  const reviewJump=reviewControl('定位记录章节');
+  await reviewJump.focus();await page.keyboard.press('Enter');
+  const chapterNav=comparison.getByRole('group',{name:'上次记录导航',exact:true});
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='本章核对结果');
+  assert.equal(await chapterNav.count(),1);
+  for(const name of ['上一条记录','下一条记录'])assert.ok(await chapterNav.getByRole('button',{name,exact:true}).isDisabled());
+  const backToReview=chapterNav.getByRole('button',{name:'返回上次记录',exact:true});
+  await backToReview.click();
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='上次固定第 1 项记录');
+  assert.equal(await remainingChoice.isChecked(),false);
+  assert.ok(await reviewControl('确认剩余核对').isDisabled());
   await reviewControl('收起上次固定核对').click();
   assert.equal(await remainingChoice.isVisible(),false);
   await reviewControl('展开上次固定核对').click();
@@ -533,6 +545,39 @@ async function exercise(page) {
   await reviewRow.filter({hasText:'当时累计尝试 10 次'}).waitFor();
   assert.match(await todo.getByRole('listitem').textContent(),/核对失败 · 已尝试 10 次.*超限章/);
   assert.equal(await reviewControl('全部上次记录').getAttribute('aria-pressed'),'true');
+  assert.equal(await chapterNav.count(),0);
+  await control('只看失败章节').click();assert.equal(await rows.count(),1);
+  await reviewControl('上次失败').click();await reviewControl('当前待处理').click();
+  await reviewJump.click();
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='本章核对结果');
+  assert.equal(await rows.count(),5);
+  assert.match(await chapterNav.textContent(),/当时累计尝试 10 次.*现在：失败 · 累计尝试 10 次/);
+  // Verify the focused first line before any screenshot helper scrolls the dialog.
+  const visibleFocus=async suffix=>{
+    assert.ok(await page.evaluate(()=>{
+      const node=document.activeElement;
+      const r=node.getBoundingClientRect();
+      return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+12)) &&
+        node.scrollWidth<=node.clientWidth+1 && document.documentElement.scrollWidth<=innerWidth+1;
+    }),suffix);
+    if(process.env.TALEWICK_SCREENSHOT)await page.screenshot({path:process.env.TALEWICK_SCREENSHOT.replace(/\.png$/,'-'+suffix+'.png')});
+  };
+  await visibleFocus('review-nav');
+  const origin=rows.filter({has:page.getByRole('group',{name:'上次记录导航',exact:true})});
+  await origin.getByRole('button',{name:'重试本章',exact:true}).click();
+  await chapterNav.filter({hasText:'现在：失败 · 累计尝试 11 次'}).waitFor();
+  await backToReview.click();
+  await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='上次固定第 1 项记录');
+  await visibleFocus('review-return');
+  assert.match(await reviewRow.textContent(),/当时累计尝试 10 次.*超限章.*现在：失败 · 累计尝试 11 次/);
+  await reviewControl('此后已再核对').click();assert.equal(await chapterNav.count(),0);
+  await capture(pinReview.getByRole('status'),'review-live');
+  await reviewControl('预览剩余核对').click();
+  assert.match(await pinReview.getByRole('region',{name:'剩余核对预览'}).textContent(),/上次失败 · 此后已再核对.*重试 1/);
+  await reviewControl('当前已核对').click();
+  assert.equal(await remainingChoice.count(),0);assert.equal(await reviewRow.count(),0);
+  assert.ok(await reviewControl('下载核对记录').isDisabled());
+  assert.ok(await reviewControl('预览剩余核对').isDisabled());
   await unchanged();
   await pinButton('解除固定').click();
   assert.equal(await pinReview.count(),0);

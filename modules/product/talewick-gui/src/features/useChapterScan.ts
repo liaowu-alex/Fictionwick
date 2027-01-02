@@ -6,6 +6,7 @@ import type {ComparisonQuery} from '@/model/comparison-find';
 import {historyCounts, historyGroup, recentIds, rememberBatch, type HistoryKind} from '@/model/scan-history';
 import {buildScanList, filterScanHistory, type ListItem, type ListKind} from '@/model/scan-list';
 import {planBatch, sameBatch, selectBatch, type BatchPlan} from '@/model/scan-batch';
+import {reviewNavigation, reviewPageSize, type LiveFilter} from '@/model/scan-review-navigation';
 import {buildPinReview, capturePinReview, planPinReview, type ReviewFilter, type ReviewSnapshot} from '@/model/scan-pin-review';
 import {captureResults, type BatchResults, type ResultFilter, type ResultRow} from '@/model/scan-results';
 import {planFollowup, type FollowupPlan} from '@/model/scan-followup';
@@ -33,7 +34,7 @@ type Job = {
 };
 type Followup = {scope: FollowupPlan; excluded: ReadonlySet<string>} & (
   {source: 'results'; filter: ResultFilter} | {source: 'comparison'; filter: ChangeFilter} |
-  {source: 'review'; filter: ReviewFilter; snapshot: ReviewSnapshot} |
+  {source: 'review'; filter: ReviewFilter; live: LiveFilter; snapshot: ReviewSnapshot} |
   {source: 'pinned'; filter: ListKind; ids: readonly string[]} |
   {source: 'hidden'; filter: ListKind; kind: ListKind; history: HistoryKind}
 );
@@ -46,7 +47,15 @@ type Progress = {
   job?: Job;
   selected: ReadonlySet<string>;
   pinnedIds?: readonly string[];
-  pinRun?: {snapshot: ReviewSnapshot; stopped: boolean; filter: ReviewFilter};
+  pinRun?: {
+    snapshot: ReviewSnapshot;
+    stopped: boolean;
+    filter: ReviewFilter;
+    live: LiveFilter;
+    page: number;
+    expanded: boolean;
+    anchor?: string;
+  };
   preview?: BatchPlan;
   followup?: Followup;
   seen: ReadonlySet<string>;
@@ -66,7 +75,8 @@ function publishBatch(job: Job, records: ScanRecords, attempts: ReadonlyMap<stri
   if (!job.pinBaseline) return {lastBatch};
   return {
     lastBatch,
-    pinRun:{snapshot:capturePinReview(job.pinBaseline, lastBatch), stopped:lastBatch.stopped, filter:'all'},
+    pinRun:{snapshot:capturePinReview(job.pinBaseline, lastBatch), stopped:lastBatch.stopped,
+      filter:'all', live:'all', page:0, expanded:true},
   };
 }
 
@@ -116,9 +126,16 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
     ? listKind === 'all' ? byStatus.items : buildScanList(entries, records, attempts, 'all').items
     : [], [lastBatch, pinnedIds, byStatus, listKind, entries, records, attempts]);
   const pinned = usePinnedTasks(pinnedIds, current, records);
-  const review = useMemo(() => pinRun && byStatus
-    ? buildPinReview(pinRun.snapshot, pinRun.stopped, current, records, attempts) : undefined,
-    [pinRun, byStatus, current, records, attempts]);
+  const snapshot = pinRun?.snapshot;
+  const stopped = pinRun?.stopped ?? false;
+  const review = useMemo(() => snapshot && byStatus
+    ? buildPinReview(snapshot, stopped, current, records, attempts) : undefined,
+    [snapshot, stopped, byStatus, current, records, attempts]);
+  const reviewNav = useMemo(() => pinRun && review
+    ? reviewNavigation(review.rows, pinRun.filter, pinRun.live, pinRun.anchor) : undefined,
+    [review, pinRun]);
+  const reviewPage = pinRun && reviewNav
+    ? Math.min(pinRun.page, Math.max(0, Math.ceil(reviewNav.rows.length / reviewPageSize) - 1)) : 0;
   const hidden = useHiddenTasks(lastBatch, current, listKind, historyKind);
   // The comparison shortcut opens all statuses, independent of the checklist filters.
   const earlierCount = useMemo(() => comparison
@@ -221,20 +238,45 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
   }
 
   return {
-    review, reviewFilter:pinRun?.filter ?? 'all' as const,
-    filterReview(filter: ReviewFilter) {
-      if (!pinRun || pinRun.filter === filter || job) return;
+    review, reviewNav, reviewPage, reviewFilter:pinRun?.filter ?? 'all' as const,
+    reviewLive:pinRun?.live ?? 'all' as const, reviewExpanded:pinRun?.expanded ?? false,
+    filterReview(filter: ReviewFilter, live: LiveFilter) {
+      if (!pinRun || job || (pinRun.filter === filter && pinRun.live === live)) return;
       setProgress(prev => prev === progress ? {
-        ...prev, pinRun:{...pinRun, filter},
+        ...prev, pinRun:{...pinRun, filter, live, page:0, anchor:undefined},
         followup:prev.followup?.source === 'review' ? undefined : prev.followup,
       } : prev);
     },
+    pageReview(page: number) {
+      if (!pinRun || !reviewNav || !Number.isInteger(page) || page < 0 || page * reviewPageSize >= reviewNav.rows.length) return;
+      setProgress(prev => prev === progress ? {...prev, pinRun:{...pinRun, page, anchor:undefined}} : prev);
+    },
+    expandReview(expanded: boolean) {
+      if (pinRun && !job) setProgress(prev => prev === progress ? {...prev, pinRun:{...pinRun, expanded}} : prev);
+    },
+    locateReview(id: string) {
+      if (!pinRun || !reviewNav || !chapters.has(id)) return false;
+      const index = reviewNav.rows.findIndex(row => row.snapshot.id === id && row.now !== 'missing');
+      if (index < 0) return false;
+      // Reveal the chapter without discarding any preview or changing its selection.
+      setProgress(prev => prev === progress ? {
+        ...prev, view:'all', completedId:undefined,
+        pinRun:{...pinRun, page:Math.floor(index / reviewPageSize), anchor:id},
+      } : prev);
+      return true;
+    },
+    returnToReview() {
+      if (!pinRun || !reviewNav) return;
+      setProgress(prev => prev === progress ? {
+        ...prev, pinRun:{...pinRun, expanded:true, page:reviewNav.page, anchor:reviewNav.target?.snapshot.id},
+      } : prev);
+    },
     previewReview() {
-      if (!pinRun || !review || !pinned.state || pinned.state.missing) return;
+      if (!pinRun || !review || !reviewNav || !pinned.state || pinned.state.missing) return;
       const excluded = new Set<string>();
       openFollowup({
-        source:'review', filter:pinRun.filter, snapshot:pinRun.snapshot, excluded,
-        scope:planPinReview(review, pinRun.filter, excluded),
+        source:'review', filter:pinRun.filter, live:pinRun.live, snapshot:pinRun.snapshot, excluded,
+        scope:planPinReview({...review, rows:reviewNav.rows}, 'all', excluded),
       });
     },
     list, pinned, hidden, recovery, counts, groupOf, selected, plan, preview, detail, comparison, followup, available:scope?.available.length ?? 0,
@@ -306,9 +348,11 @@ export function useChapterScan(entries: ComparisonEntry[], query: ComparisonQuer
       let fresh: FollowupPlan | undefined;
       if (followup.source === 'review') {
         if (pinRun && pinnedIds && pinRun.snapshot === followup.snapshot && pinRun.filter === followup.filter &&
+            pinRun.live === followup.live &&
             !pinnedState(pinnedIds, live, records).missing) {
           const latest = buildPinReview(pinRun.snapshot, pinRun.stopped, live, records, attempts);
-          const updated = planPinReview(latest, pinRun.filter, followup.excluded);
+          const {rows} = reviewNavigation(latest.rows, pinRun.filter, pinRun.live);
+          const updated = planPinReview({...latest, rows}, 'all', followup.excluded);
           if (sameHiddenScope(followup.scope, updated)) fresh = updated;
         }
       } else if (followup.source === 'pinned') {

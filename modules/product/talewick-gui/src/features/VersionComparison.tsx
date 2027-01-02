@@ -5,6 +5,7 @@ import {Select, SelectItem} from '@/components/base/select/select';
 import {buildComparisonOverview, filterComparisonEntries, type ChangeFilter, type ComparisonEntry} from '@/model/comparison-overview';
 import {diffVersionText} from '@/model/version-text-diff';
 import type {Chapter, Version} from '@/model/types';
+import {ReviewChapterNav} from '@/features/ReviewChapterNav';
 import {PinReviewPanel} from '@/features/PinReviewPanel';
 import {pinReviewText} from '@/model/scan-pin-review-text';
 import {PinnedTasks} from '@/features/PinnedTasks';
@@ -140,7 +141,9 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
   const selectionButton = useRef<HTMLButtonElement | null>(null);
   const previewHeading = useRef<HTMLHeadingElement | null>(null);
   const listHeading = useRef<HTMLHeadingElement | null>(null);
-  const {list, hidden, recovery, pinned, review, reviewFilter} = scan;
+  const {list, hidden, recovery, pinned, review, reviewNav, reviewFilter, reviewLive} = scan;
+  const reviewStatus = useRef<HTMLParagraphElement | null>(null);
+  const reviewRow = useRef<HTMLLIElement | null>(null);
   const reviewButton = useRef<HTMLButtonElement | null>(null);
   const [reviewError, setReviewError] = useState(false);
   if (reviewError && !review) setReviewError(false);
@@ -234,10 +237,25 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
     focusTarget(() => pinRow.current ?? pinHeading.current, false);
   }
 
+  function locateReview(id: string) {
+    if (!scan.locateReview(id)) return;
+    setSelectedId(id);
+    focusTarget(() => resultNodes.current.get(id), true);
+  }
+
+  function returnToReview() {
+    scan.returnToReview();
+    focusTarget(() => reviewRow.current ?? reviewStatus.current, false);
+  }
+
+  function focusReviewStatus() {
+    focusTarget(() => reviewStatus.current, false);
+  }
+
   function downloadReview() {
     if (!review) return;
     try {
-      const text = pinReviewText(review, reviewFilter);
+      const text = pinReviewText(review, reviewFilter, reviewLive);
       if (text) downloadText('上次固定核对.txt', text);
       setReviewError(!text);
     } catch {
@@ -444,14 +462,20 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
             leaving={scan.leaving} scope={followup.scope} excluded={followup.excluded}
             headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
         </PinnedTasks>}
-        {review && <PinReviewPanel review={review} filter={reviewFilter}
-          onFilter={value => {scan.filterReview(value); setReviewError(false);}}
+        {review && reviewNav && <PinReviewPanel summary={review} review={{...review, rows:reviewNav.rows}}
+          filter={reviewFilter} live={reviewLive} page={scan.reviewPage} expanded={scan.reviewExpanded}
+          selectedId={reviewNav.selected?.snapshot.id} selectedRef={reviewRow} statusRef={reviewStatus}
+          onLocate={locateReview}
+          onFilter={value => {scan.filterReview(value, reviewLive); setReviewError(false); focusReviewStatus();}}
+          onLive={value => {scan.filterReview(reviewFilter, value); setReviewError(false); focusReviewStatus();}}
+          onPage={page => {scan.pageReview(page); focusReviewStatus();}}
+          onExpand={expanded => {scan.expandReview(expanded); if (expanded) focusReviewStatus();}}
           downloadError={reviewError} onDownload={downloadReview}
           previewButton={reviewButton} onPreview={() => {
             scan.previewReview();
             focusTarget(() => followupHeading.current, false);
           }}>
-          {followup?.source === 'review' && <FollowupPreview source="review" rows={review.rows}
+          {followup?.source === 'review' && <FollowupPreview source="review" rows={reviewNav.rows} live={reviewLive}
             filter={followup.filter} leaving={scan.leaving} scope={followup.scope} excluded={followup.excluded}
             headingRef={followupHeading} onInclude={scan.include} onCancel={cancelFollowup} onConfirm={confirmFollowup}/>}
         </PinReviewPanel>}
@@ -641,6 +665,11 @@ function ComparisonSession({previous, current, currentTitle, compareTitles = cur
                       </div>;
                     })}
                   </>}
+              {reviewNav?.anchor?.snapshot.id === id && <ReviewChapterNav row={reviewNav.anchor}
+                inScope={Boolean(reviewNav.selected)} hasPrev={Boolean(reviewNav.prev)} hasNext={Boolean(reviewNav.next)}
+                onPrev={() => reviewNav.prev && locateReview(reviewNav.prev.snapshot.id)}
+                onNext={() => reviewNav.next && locateReview(reviewNav.next.snapshot.id)}
+                onReturn={returnToReview}/>}
               {!scan.running && comparison?.selected?.id === id && <div className="flex min-w-0 flex-col gap-2">
                 <p className="text-caption-1-regular text-text-secondary">
                   两次批次对比 · {changeLabels[comparison.selected.kind]} ·

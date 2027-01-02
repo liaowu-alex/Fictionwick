@@ -26,6 +26,24 @@ test('export spans all filtered pages and keeps the original order after later r
   assert.equal(pinReviewText(review, 'completed'), null);
 });
 
+test('live filters intersect the historical group, keep sparse row numbers and do not expose discarded rows', () => {
+  const failed = snapshot[1].id;
+  const {rows} = buildPinReview(snapshot, true, current.map(item => item.id === failed
+    ? {...item, kind:'error' as const, attempts:2, reason:'仍失败'} : item),
+    new Map([[failed, {status:'error', reason:'仍失败'}], [last, {status:'context'}]]),
+    new Map([[failed,2], [last,1]]));
+  const text = pinReviewText({...review, rows}, 'unprocessed', 'changed')!;
+  assert.match(text, /上次未执行 · 共 2 章 · 当前待处理 1 章/);
+  assert.match(text, /当前范围 · 此后已再核对/);
+  assert.deepEqual(text.match(/^\d+\. 上次/gm), ['2. 上次', '12. 上次']);
+  assert.doesNotMatch(text, /旧名0|旧名5|PRIVATE/);
+  assert.equal(pinReviewText(review, 'omitted', 'completed'), null);
+  assert.equal(pinReviewText({...review, missing:1}, 'unprocessed', 'completed'), null);
+  const completed = pinReviewText(review, 'unprocessed', 'completed')!;
+  assert.match(completed, /12\. 上次：未执行/);
+  assert.match(completed, /共 1 章 · 当前待处理 0 章/);
+});
+
 test('inconsistent or incomplete review cannot yield a misleading partial file', () => {
   assert.equal(pinReviewText({...review, missing:1}, 'omitted'), null);
   const first = review.rows[0];
